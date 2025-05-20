@@ -32,7 +32,7 @@
 
 ### Technology
 
-**List of Technologies:
+**List of Technologies:**
 - `Example: React, ...`
 
 ## UML-Diagramms
