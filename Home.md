@@ -2,7 +2,7 @@
 
 ## Documentation of the structures
 
-- [Documentation structure of GitRay](https://github.com/jonasyr/gitray/wiki/Documentation-structure-of-GitRay)
+- [Documentation structure of GitRay-Wiki](https://github.com/jonasyr/gitray/wiki/Documentation-structure-of-GitRay%E2%80%90Wiki)
 
 ## Documentation of the components
 
