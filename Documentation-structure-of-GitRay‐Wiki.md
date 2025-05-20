@@ -1,3 +1,4 @@
+**Documentation of features or components:**
 # {{Name of the feature/component}}
 
 ## Description
@@ -56,3 +57,20 @@
 
 ```plantuml
 ```
+
+---
+
+**Documentation of structures:**
+# Structure of {{Name of the structure}}
+
+## Description
+
+This is a structure of `...`
+
+## Structure
+
+`Here is the structure of this topic.`
+
+## Explanation (optional)
+
+`Why did we choose this structure?`
