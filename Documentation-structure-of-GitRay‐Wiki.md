@@ -11,10 +11,7 @@
 
 ## Implementation
 
-`What does this feature/component exactliy?`
-`What is the trigger of this feature/component?`
-`What happens with the GUI?`
-`What happens in the background/Backend?`
+`What does this feature/component exactliy? What is the trigger of this feature/component? What happens with the GUI? What happens in the background/Backend?`
 
 ## Structure
 
