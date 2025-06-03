@@ -1,3 +1,13 @@
+## Table of Contents
+
+- [Description](#description)
+- [Structure](#structure)
+    - [Frontend Technologies](#frontend-technologies)
+    - [Backend Technologies](#backend-technologies)
+    - [Package Manager](#package-manager)
+    - [Other Tools and Libraries](#other-tools-and-libraries)
+- [Explanation](#explanation)
+
 ## Description
 
 This is the structure of the `frontend` and `backend` technologies, as well as the used `package manager` and `other tools and libraries`.
@@ -48,7 +58,7 @@ This is the structure of the `frontend` and `backend` technologies, as well as t
 - `D3.js` / `visx` (planned)
 	- for data visualizations.
 
-## Explanation (optional)
+## Explanation
 
 - **Performance & DX:** `Vite` & `pnpm` speed up feedback loops.
 - **Type Safety:** `TypeScript` prevents a whole class of runtime errors.
