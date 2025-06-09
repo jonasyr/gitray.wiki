@@ -1,6 +1,20 @@
 **Documentation of features or components:**
 # {{Name of the feature/component}}
 
+## Table of Contents
+
+- [Description](#description)
+- [Implementation](#implementation)
+- [Structure](#structure)
+    - [Project path and file name](#project-path-and-file-name)
+    - [Related files](#related-files)
+    - [Technology](#technology)
+- [UML-Diagrams](#umldiagrams)
+    - [Package diagram](#package-diagram)
+    - [Activity diagram](#activity-diagram)
+    - [Object diagram](#object-diagram)
+    - [Class diagram](#class-diagram)
+
 ## Description
 
 **Overview of {{the feature/component}}:**
@@ -36,7 +50,7 @@
 **List of Technologies:**
 - `Example: React, ...`
 
-## UML-Diagramms
+## UML-Diagrams
 
 ### Package diagram
 
@@ -62,6 +76,12 @@
 
 **Documentation of structures:**
 # Structure of {{Name of the structure}}
+
+## Table of Contents
+
+- [Description](#description)
+- [Structure](#structure)
+- [Explanation](#explanation)
 
 ## Description
 
