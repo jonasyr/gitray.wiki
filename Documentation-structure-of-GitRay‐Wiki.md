@@ -9,7 +9,7 @@
     - [Project path and file name](#project-path-and-file-name)
     - [Related files](#related-files)
     - [Technology](#technology)
-- [UML-Diagrams](#umldiagrams)
+- [UML-Diagrams](#uml-diagrams)
     - [Package diagram](#package-diagram)
     - [Activity diagram](#activity-diagram)
     - [Object diagram](#object-diagram)
