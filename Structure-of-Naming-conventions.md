@@ -20,4 +20,6 @@ This is a structure for Naming conventions.
 - using camelCase for variables and functions keeps them visually distinct from types and components and matches the broader JavaScript ecosystem
 - employing kebab-case for filenames avoids import mismatches across different file systems and keeps URLs and paths clean
 
-> Altogether, this consistency reduces cognitive load, prevents errors, and lets tooling work out of the box.
+```
+Altogether, this consistency reduces cognitive load, prevents errors, and lets tooling work out of the box.
+```
