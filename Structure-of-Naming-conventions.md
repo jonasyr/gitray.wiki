@@ -1,3 +1,9 @@
+## Table of Contents
+
+- [Description](#description)
+- [Structure](#structure)
+- [Explanation](#explanation)
+
 ## Description
 
 This is a structure for Naming conventions.
