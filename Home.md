@@ -5,6 +5,7 @@
 - [Documentation structure of GitRay-Wiki](https://github.com/jonasyr/gitray/wiki/Documentation-structure-of-GitRay%E2%80%90Wiki)
 - [Structure of Technologies](https://github.com/jonasyr/gitray/wiki/Structure-of-Technologies)
 - [Structure of Naming conventions](https://github.com/jonasyr/gitray/wiki/Structure-of-Naming-conventions)
+- [Folder structure from GitRay](https://github.com/jonasyr/gitray/wiki/Folder-structure-from-GitRay)
 
 ## Documentation of the components
 
