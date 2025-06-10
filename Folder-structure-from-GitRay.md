@@ -9,6 +9,7 @@ This is a structure of folder structure from GitRay. It is constantly updated.
 
 ## Structure
 
+```
 gitray/
 ├── package.json
 ├── tsconfig.json
@@ -265,3 +266,4 @@ gitray/
     │   └── best-practice-issue-template.md
     └── workflows/
         └── ci.yml
+```
