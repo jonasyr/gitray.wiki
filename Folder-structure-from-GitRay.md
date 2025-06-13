@@ -7,6 +7,14 @@
 
 This is a structure of folder structure from GitRay. It is constantly updated.
 
+**Each file deals with:**
+
+- Purpose of the folder / file
+- Content & Responsibilities
+- Important functions & variables
+- Dependencies
+- Note comments in the code
+
 ## Structure
 
 ```
