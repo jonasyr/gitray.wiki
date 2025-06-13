@@ -133,6 +133,7 @@ This is the structure of the `frontend` and `backend` technologies, as well as t
 
 ## Explanation
 
-- **Performance & DX:** `Vite` & `pnpm` speed up feedback loops.
-- **Type Safety:** `TypeScript` prevents a whole class of runtime errors.
-- **Ecosystem:** `React` & `Express` have vast community support.
+- _Vitest:_ fast, TypeScript-native and Vite-compatible testing framework.
+- _Performance & DX:_ `Vite` & `pnpm` speed up feedback loops.
+- _Type Safety:_ `TypeScript` prevents a whole class of runtime errors.
+- _Ecosystem:_ `React` & `Express` have vast community support.
