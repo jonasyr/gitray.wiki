@@ -61,7 +61,6 @@ The AAA pattern is a fundamental structuring method for unit tests in test autom
 
 ## Explanation
 
-- Vitest because its fast, TypeScript-native and Vite-compatible testing framework.
 - Having consistent file names and dedicated `__tests__` folders for backend and frontend makes tests easy to find and keeps contexts cleanly separated.
 - Enforcing ≥80% coverage ensures critical logic is exercised and signals when new code needs proper tests rather than letting gaps accumulate.
 - The Arrange-Act-Assert pattern gives every test a uniform, three-step structure—setup, execution, and verification—so readers immediately understand what’s being tested and why.
