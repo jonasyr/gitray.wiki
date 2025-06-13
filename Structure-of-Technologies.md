@@ -4,6 +4,13 @@
 - [Structure](#structure)
     - [Frontend Technologies](#frontend-technologies)
     - [Backend Technologies](#backend-technologies)
+    - [Unit Testing Technologies](#unit-testing-technologies)
+        - [Primary Testing Framework](#primary-testing-framework)
+        - [Frontend Testing Stack](#frontend-testing-stack)
+        - [Backend Testing Stack](#backend-testing-stack)
+        - [Additional Testing Tools](#additional-testing-tools)
+        - [Code Coverage](#code-coverage)
+        - [Performance Testing](#performance-testing)
     - [Package Manager](#package-manager)
     - [Other Tools and Libraries](#other-tools-and-libraries)
 - [Explanation](#explanation)
@@ -41,6 +48,10 @@ This is the structure of the `frontend` and `backend` technologies, as well as t
 	- Manages environment variables securely.
 - `cors`
 	- Enables cross‑origin API access.
+
+### Unit Testing Technologies
+
+...
 
 ### Package Manager
 
