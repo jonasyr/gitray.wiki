@@ -22,8 +22,8 @@ This is a structure for Naming conventions.
 
 ## Explanation
 
-- using PascalCase for components and interfaces makes their roles immediately clear and aligns with React and TypeScript community standards.
-- using camelCase for variables and functions keeps them visually distinct from types and components and matches the broader JavaScript ecosystem
-- employing kebab-case for filenames avoids import mismatches across different file systems and keeps URLs and paths clean
+- using `PascalCase` for components and interfaces makes their roles immediately clear and aligns with React and TypeScript community standards.
+- using `camelCase` for variables and functions keeps them visually distinct from types and components and matches the broader JavaScript ecosystem
+- employing `kebab-case` for filenames avoids import mismatches across different file systems and keeps URLs and paths clean
 
 **Altogether, this consistency reduces cognitive load, prevents errors, and lets tooling work out of the box.**
