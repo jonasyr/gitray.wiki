@@ -6,6 +6,7 @@
 - [Structure of Technologies](https://github.com/jonasyr/gitray/wiki/Structure-of-Technologies)
 - [Structure of Naming conventions](https://github.com/jonasyr/gitray/wiki/Structure-of-Naming-conventions)
 - [Folder structure from GitRay](https://github.com/jonasyr/gitray/wiki/Folder-structure-from-GitRay)
+- [Structure of Unit Testing](https://github.com/jonasyr/gitray/wiki/Structure-of-Unit-Testing)
 
 ## Documentation of the components
 
