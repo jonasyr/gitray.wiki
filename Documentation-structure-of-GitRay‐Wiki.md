@@ -91,6 +91,6 @@ This is a structure of `...`
 
 `Here is the structure of this topic.`
 
-## Explanation (optional)
+## Explanation
 
 `Why did we choose this structure?`
