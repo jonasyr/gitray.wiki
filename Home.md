@@ -14,15 +14,15 @@
 
 ## Architecture Diagrams
 
-This wiki now includes automatically generated PlantUML diagrams that visualize the GitRay architecture and workflows:
+This wiki includes PlantUML diagrams that visualize the GitRay architecture and workflows:
 
 ### GitRay Wiki Architecture
-![GitRay Architecture](images/diagrams/diagrams/architecture.png)
+![GitRay Architecture](images/architecture.png)
 
-### Documentation Workflow
-![Documentation Workflow](images/diagrams/diagrams/workflow.png)
+### Documentation Workflow  
+![Documentation Workflow](images/workflow.png)
 
-> **Note**: These diagrams are automatically generated from PlantUML source files whenever changes are pushed to the repository. See [PlantUML Integration Guide](README-PlantUML.md) for more details.
+> **Note**: These diagrams are generated from PlantUML source files using the local render script. See [PlantUML Integration Guide](README-PlantUML.md) for more details.
 
 ## Documentation of the features
 
