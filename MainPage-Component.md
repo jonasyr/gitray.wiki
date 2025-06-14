@@ -88,16 +88,16 @@
 
 ### Package diagram
 
-![MainPage Package Diagram](images/MainPagePackageDiagram.png)
+![MainPage Package Diagram](images/MainPage Package Diagram.png)
 
 ### Activity diagram
 
-![MainPage Activity Diagram](images/MainPageActivityDiagram.png)
+![MainPage Activity Diagram](images/MainPage Activity Diagram.png)
 
 ### Object diagram
 
-![MainPage Object Diagram](images/MainPageObjectDiagram.png)
+![MainPage Object Diagram](images/MainPage Object Diagram.png)
 
 ### Class diagram
 
-![MainPage Class Diagram](images/MainPageClassDiagram.svg)
+![MainPage Class Diagram](images/MainPage Class Diagram.svg)
