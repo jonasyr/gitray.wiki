@@ -1,0 +1,161 @@
+@startuml MainPage Class Diagram
+!theme plain
+
+' React base classes
+abstract class React.FC<T> {
+  +props: T
+  +render(): JSX.Element
+}
+
+' Main component
+class MainPage {
+  -commits: Commit[]
+  -isLoading: boolean
+  -error: string | null
+  -repoUrl: string
+  -showHeatmap: boolean
+  +handleVisualize(inputRepoUrl: string): Promise<void>
+  +render(): JSX.Element
+}
+
+' Child components
+class RepoInput {
+  +onVisualize: (url: string) => void
+  +render(): JSX.Element
+}
+
+class CommitList {
+  +commits: Commit[]
+  +render(): JSX.Element
+}
+
+class ActivityHeatmap {
+  +repoUrl: string
+  +commits: Commit[]
+  +render(): JSX.Element
+}
+
+class RiveLoader {
+  +size: number
+  +message: string
+  +className?: string
+  +render(): JSX.Element
+}
+
+class RiveLogo {
+  +size: number
+  +className?: string
+  +render(): JSX.Element
+}
+
+' Data interfaces
+interface Commit {
+  +sha: string
+  +message: string
+  +date: string
+  +authorName: string
+  +authorEmail: string
+}
+
+interface CommitHeatmapData {
+  +timePeriod: TimePeriod
+  +data: HeatmapEntry[]
+  +metadata: HeatmapMetadata
+}
+
+interface RepositoryFullData {
+  +commits: Commit[]
+  +heatmapData: CommitHeatmapData
+}
+
+interface HeatmapMetadata {
+  +maxCommitCount: number
+  +totalCommits: number
+}
+
+interface HeatmapEntry {
+  +date: string
+  +commitCount: number
+}
+
+' Enums and types
+enum TimePeriod {
+  DAY = "day"
+  WEEK = "week"
+  MONTH = "month"
+  YEAR = "year"
+}
+
+' Service classes
+class ApiService {
+  -apiClient: AxiosInstance
+  +getRepositoryFullData(repoUrl: string, timePeriod: TimePeriod): Promise<RepositoryFullData>
+  +getWorkspaceCommits(repoUrl: string): Promise<Commit[]>
+  +getHeatmapData(repoUrl: string, timePeriod: TimePeriod): Promise<CommitHeatmapData>
+}
+
+' Hook interfaces
+interface UseStateHook<T> {
+  +state: T
+  +setState: (value: T) => void
+}
+
+' External dependencies
+class AxiosInstance {
+  +post(url: string, data: any): Promise<any>
+  +get(url: string, config?: any): Promise<any>
+}
+
+' Relationships
+React.FC ||-- MainPage : extends
+React.FC ||-- RepoInput : extends
+React.FC ||-- CommitList : extends
+React.FC ||-- ActivityHeatmap : extends
+React.FC ||-- RiveLoader : extends
+React.FC ||-- RiveLogo : extends
+
+MainPage *-- RepoInput : renders
+MainPage *-- CommitList : conditionally renders
+MainPage *-- ActivityHeatmap : conditionally renders
+MainPage *-- RiveLoader : conditionally renders
+MainPage *-- RiveLogo : renders
+
+MainPage --> ApiService : uses
+MainPage --> Commit : manages array of
+MainPage --> UseStateHook : uses for state management
+
+CommitList --> Commit : displays array of
+ActivityHeatmap --> Commit : visualizes array of
+
+ApiService --> AxiosInstance : uses
+ApiService --> RepositoryFullData : returns
+ApiService --> Commit : returns array of
+ApiService --> CommitHeatmapData : returns
+
+RepositoryFullData *-- Commit : contains array of
+RepositoryFullData *-- CommitHeatmapData : contains
+
+CommitHeatmapData --> TimePeriod : uses
+CommitHeatmapData *-- HeatmapEntry : contains array of
+CommitHeatmapData *-- HeatmapMetadata : contains
+
+RepoInput --> MainPage : calls handleVisualize
+
+note top of MainPage
+  Main orchestrator component
+  Manages all state and coordinates
+  between child components
+end note
+
+note right of ApiService
+  Singleton service for API calls
+  Handles HTTP communication
+  with backend endpoints
+end note
+
+note bottom of Commit
+  Shared type from @gitray/shared-types
+  Used across frontend and backend
+end note
+
+@enduml

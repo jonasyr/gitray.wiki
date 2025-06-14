@@ -1,0 +1,70 @@
+@startuml MainPage Activity Diagram
+!theme plain
+
+start
+
+:User lands on MainPage;
+
+:Display header with logo and login/signup buttons;
+:Show RepoInput component;
+:Show placeholder explanation buttons;
+
+:User enters repository URL;
+
+if (User clicks "Visualize" button?) then (yes)
+  :Set loading state to true;
+  :Clear previous errors;
+  :Display RiveLoader with "Loading repository data..." message;
+  
+  :Call getRepositoryFullData API;
+  note right: POST to /api/repositories with repoUrl and 'day' period
+  
+  if (API call successful?) then (yes)
+    :Set commits data from response;
+    :Set showHeatmap to true (default view);
+    :Set loading state to false;
+    
+    :Hide loader;
+    :Show visualization selector buttons;
+    note right: "Commit List" and "Activity Heatmap" buttons
+    
+    if (User selects view?) then (Commit List)
+      :Set showHeatmap to false;
+      :Display CommitList component;
+      :Pass commits array as props;
+    else (Activity Heatmap)
+      :Set showHeatmap to true;
+      :Display ActivityHeatmap component;
+      :Pass repoUrl and commits as props;
+    endif
+    
+    :User can switch between views;
+    note right: Toggle buttons remain active
+    
+  else (API call failed)
+    :Set error message;
+    :Clear commits data;
+    :Set showHeatmap to false;
+    :Set loading state to false;
+    
+    :Display error message in red container;
+    :Show placeholder explanation buttons;
+  endif
+  
+else (no)
+  :Continue showing initial state;
+endif
+
+:Display footer with links;
+
+if (User enters new repository URL?) then (yes)
+  :Reset all states;
+  note right: Ready for new visualization
+  goto start
+else (no)
+  :Maintain current state;
+endif
+
+stop
+
+@enduml

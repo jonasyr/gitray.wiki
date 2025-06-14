@@ -1,0 +1,85 @@
+@startuml MainPage Package Diagram
+!theme plain
+
+package "Frontend Application" {
+  package "Pages" {
+    [MainPage]
+  }
+  
+  package "Components" {
+    [RepoInput]
+    [CommitList]
+    [ActivityHeatmap]
+    [RiveLoader]
+    [RiveLogo]
+  }
+  
+  package "Services" {
+    [API Service]
+  }
+  
+  package "Types" {
+    [Local Types]
+  }
+}
+
+package "Shared Packages" {
+  package "@gitray/shared-types" {
+    [Commit Interface]
+    [TimePeriod Type]
+    [CommitFilterOptions]
+    [CommitHeatmapData]
+  }
+}
+
+package "External Libraries" {
+  [React]
+  [React Hooks]
+  [Axios]
+  [Rive]
+}
+
+package "Backend API" {
+  [Repository Endpoint]
+  [Heatmap Endpoint]
+}
+
+' Dependencies
+[MainPage] --> [RepoInput] : uses
+[MainPage] --> [CommitList] : uses
+[MainPage] --> [ActivityHeatmap] : uses
+[MainPage] --> [RiveLoader] : uses
+[MainPage] --> [RiveLogo] : uses
+[MainPage] --> [API Service] : calls getRepositoryFullData
+[MainPage] --> [React] : extends React.FC
+[MainPage] --> [React Hooks] : useState
+
+[API Service] --> [Axios] : HTTP requests
+[API Service] --> [Repository Endpoint] : POST /api/repositories
+[API Service] --> [Heatmap Endpoint] : GET /api/heatmap
+
+[MainPage] --> [Commit Interface] : uses for state typing
+[CommitList] --> [Commit Interface] : receives as props
+[ActivityHeatmap] --> [Commit Interface] : receives as props
+[API Service] --> [Commit Interface] : returns in response
+[API Service] --> [TimePeriod Type] : uses for parameters
+[API Service] --> [CommitHeatmapData] : returns in response
+
+[RiveLoader] --> [Rive] : animation engine
+[RiveLogo] --> [Rive] : animation engine
+
+note right of [MainPage]
+  Main orchestrator component
+  - Manages repository state
+  - Handles user interactions
+  - Controls view switching
+  - Error handling
+end note
+
+note right of [API Service]
+  Optimized endpoint that fetches
+  both commits and heatmap data
+  in a single request
+end note
+
+@enduml

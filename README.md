@@ -1,15 +1,15 @@
-# PlantUML Integration for GitRay Wiki
+## PlantUML Integration for GitRay Wiki
 
 This wiki uses a simple local script approach to render PlantUML diagrams.
 
-## 🚀 Quick Start
+### 🚀 Quick Start
 
-1. **Create your PlantUML diagrams** in the `diagrams/` folder with `.puml` extension
-2. **Run the render script**: `./render-diagrams.sh`
-3. **Commit and push** the generated images
-4. **Reference images** in your wiki pages
+1. _Create your PlantUML diagrams_ in the `diagrams/` folder with `.puml` extension
+2. _Run the render script:_ `./render-diagrams.sh`
+3. _Commit and push_ the generated images
+4. _Reference images_ in your wiki pages
 
-## 📁 Directory Structure
+### 📁 Directory Structure
 
 ```
 gitray.wiki/
@@ -19,16 +19,17 @@ gitray.wiki/
 └── README-PlantUML.md # This file
 ```
 
-## 🛠️ Prerequisites
+### 🛠️ Prerequisites
 
-- **Java Runtime Environment** (for PlantUML)
+- _Java Runtime Environment_ (for PlantUML)
   ```bash
   sudo apt install default-jre
   ```
 
-## 📝 Usage
+### 📝 Usage
 
-### Step 1: Create PlantUML Files
+#### Step 1: Create PlantUML Files
+
 Create your diagrams in the `diagrams/` folder:
 
 ```plantuml
@@ -39,7 +40,8 @@ Bob -> Alice: Hi!
 @enduml
 ```
 
-### Step 2: Render Diagrams
+#### Step 2: Render Diagrams
+
 Run the render script:
 ```bash
 ./render-diagrams.sh
@@ -50,37 +52,43 @@ This will:
 - Find all `.puml` files in `diagrams/`
 - Generate PNG and SVG versions in `images/`
 
-### Step 3: Commit Images
+#### Step 3: Commit Images
+
 ```bash
 git add images/
 git commit -m "Update PlantUML diagrams"
 git push
 ```
 
-### Step 4: Use in Wiki Pages
+#### Step 4: Use in Wiki Pages
+
 Reference the generated images in your markdown:
 
+**Examples:**
 ```markdown
 ![Architecture Diagram](images/architecture.png)
 ![Workflow Diagram](images/workflow.svg)
 ```
 
-## 🎨 PlantUML Tips
+### 🎨 PlantUML Tips
 
 - Use `!theme plain` for consistent styling
 - Keep diagrams reasonably sized for web display
 - Use descriptive filenames
 - Comment complex diagrams in the source
 
-## 🔧 Troubleshooting
+### 🔧 Troubleshooting
 
-**Java not found**: Install Java with `sudo apt install default-jre`
+**Java not found:**
+- Install Java with `sudo apt install default-jre`
 
-**No diagrams found**: Make sure your `.puml` files are in the `diagrams/` folder
+**No diagrams found:**
+- Make sure your `.puml` files are in the `diagrams/` folder
 
-**Rendering failed**: Check PlantUML syntax in your diagrams
+**Rendering failed:**
+- Check PlantUML syntax in your diagrams
 
-## 📚 Resources
+### 📚 Resources
 
 - [PlantUML Documentation](https://plantuml.com/)
 - [PlantUML Language Reference](https://plantuml.com/guide)

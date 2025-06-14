@@ -12,18 +12,6 @@
 
 - [MainPage Component](https://github.com/jonasyr/gitray/wiki/MainPage-Component)
 
-## Architecture Diagrams
-
-This wiki includes PlantUML diagrams that visualize the GitRay architecture and workflows:
-
-### GitRay Wiki Architecture
-![GitRay Architecture](images/architecture.png)
-
-### Documentation Workflow  
-![Documentation Workflow](images/workflow.png)
-
-> **Note**: These diagrams are generated from PlantUML source files using the local render script. See [PlantUML Integration Guide](README-PlantUML.md) for more details.
-
 ## Documentation of the features
 
 - `Document-Link`
