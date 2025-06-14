@@ -1,1 +1,1 @@
-2025 GitRay
+| 2025 - GitRay | Official Wiki of the GitRay Repository |
