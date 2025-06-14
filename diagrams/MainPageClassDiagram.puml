@@ -1,115 +1,143 @@
 @startuml MainPage Class Diagram
 !theme plain
 skinparam linetype ortho
-skinparam nodesep 100
-skinparam ranksep 100
+skinparam nodesep 80
+skinparam ranksep 80
+skinparam defaultFontSize 10
+skinparam classFontSize 11
+skinparam packageFontSize 12
+skinparam backgroundColor white
+skinparam classBackgroundColor #F8F9FA
+skinparam classBorderColor #6C757D
+skinparam abstractBackgroundColor #E9ECEF
+skinparam abstractBorderColor #495057
+skinparam interfaceBackgroundColor #E3F2FD
+skinparam interfaceBorderColor #1976D2
+skinparam enumBackgroundColor #FFF3E0
+skinparam enumBorderColor #F57C00
+skinparam arrowColor #495057
+skinparam arrowThickness 1
 
 ' React base classes
-abstract class React.FC<T> {
+abstract class React.FC<T> #LightGray {
   +props: T
   +render(): JSX.Element
 }
 
-' Main component
-class MainPage {
-  -commits: Commit[]
-  -isLoading: boolean
-  -error: string | null
-  -repoUrl: string
-  -showHeatmap: boolean
-  +handleVisualize(inputRepoUrl: string): Promise<void>
-  +render(): JSX.Element
+package "Main Components" #LightBlue {
+  ' Main component
+  class MainPage #White {
+    -commits: Commit[]
+    -isLoading: boolean
+    -error: string | null
+    -repoUrl: string
+    -showHeatmap: boolean
+    +handleVisualize(inputRepoUrl: string): Promise<void>
+    +render(): JSX.Element
+  }
 }
 
-' Child components
-class RepoInput {
-  +onVisualize: (url: string) => void
-  +render(): JSX.Element
+package "UI Components" #LightGreen {
+  ' Child components
+  class RepoInput #White {
+    +onVisualize: (url: string) => void
+    +render(): JSX.Element
+  }
+
+  class CommitList #White {
+    +commits: Commit[]
+    +render(): JSX.Element
+  }
+
+  class ActivityHeatmap #White {
+    +repoUrl: string
+    +commits: Commit[]
+    +render(): JSX.Element
+  }
 }
 
-class CommitList {
-  +commits: Commit[]
-  +render(): JSX.Element
+package "Animation Components" #Wheat {
+  class RiveLoader #White {
+    +size: number
+    +message: string
+    +className?: string
+    +render(): JSX.Element
+  }
+
+  class RiveLogo #White {
+    +size: number
+    +className?: string
+    +render(): JSX.Element
+  }
 }
 
-class ActivityHeatmap {
-  +repoUrl: string
-  +commits: Commit[]
-  +render(): JSX.Element
+package "Data Interfaces" #LightCyan {
+  ' Data interfaces
+  interface Commit #White {
+    +sha: string
+    +message: string
+    +date: string
+    +authorName: string
+    +authorEmail: string
+  }
+
+  interface CommitHeatmapData #White {
+    +timePeriod: TimePeriod
+    +data: HeatmapEntry[]
+    +metadata: HeatmapMetadata
+  }
+
+  interface RepositoryFullData #White {
+    +commits: Commit[]
+    +heatmapData: CommitHeatmapData
+  }
+
+  interface HeatmapMetadata #White {
+    +maxCommitCount: number
+    +totalCommits: number
+  }
+
+  interface HeatmapEntry #White {
+    +date: string
+    +commitCount: number
+  }
 }
 
-class RiveLoader {
-  +size: number
-  +message: string
-  +className?: string
-  +render(): JSX.Element
+package "Types & Enums" #LightYellow {
+  ' Enums and types
+  enum TimePeriod #White {
+    DAY = "day"
+    WEEK = "week"
+    MONTH = "month"
+    YEAR = "year"
+  }
 }
 
-class RiveLogo {
-  +size: number
-  +className?: string
-  +render(): JSX.Element
+package "Services" #LightSalmon {
+  ' Service classes
+  class ApiService #White {
+    -apiClient: AxiosInstance
+    +getRepositoryFullData(repoUrl: string, timePeriod: TimePeriod): Promise<RepositoryFullData>
+    +getWorkspaceCommits(repoUrl: string): Promise<Commit[]>
+    +getHeatmapData(repoUrl: string, timePeriod: TimePeriod): Promise<CommitHeatmapData>
+  }
 }
 
-' Data interfaces
-interface Commit {
-  +sha: string
-  +message: string
-  +date: string
-  +authorName: string
-  +authorEmail: string
+package "External Dependencies" #Lavender {
+  ' Hook interfaces
+  interface UseStateHook<T> #White {
+    +state: T
+    +setState: (value: T) => void
+  }
+
+  ' External dependencies
+  class AxiosInstance #White {
+    +post(url: string, data: any): Promise<any>
+    +get(url: string, config?: any): Promise<any>
+  }
 }
 
-interface CommitHeatmapData {
-  +timePeriod: TimePeriod
-  +data: HeatmapEntry[]
-  +metadata: HeatmapMetadata
-}
-
-interface RepositoryFullData {
-  +commits: Commit[]
-  +heatmapData: CommitHeatmapData
-}
-
-interface HeatmapMetadata {
-  +maxCommitCount: number
-  +totalCommits: number
-}
-
-interface HeatmapEntry {
-  +date: string
-  +commitCount: number
-}
-
-' Enums and types
-enum TimePeriod {
-  DAY = "day"
-  WEEK = "week"
-  MONTH = "month"
-  YEAR = "year"
-}
-
-' Service classes
-class ApiService {
-  -apiClient: AxiosInstance
-  +getRepositoryFullData(repoUrl: string, timePeriod: TimePeriod): Promise<RepositoryFullData>
-  +getWorkspaceCommits(repoUrl: string): Promise<Commit[]>
-  +getHeatmapData(repoUrl: string, timePeriod: TimePeriod): Promise<CommitHeatmapData>
-}
-
-' Hook interfaces
-interface UseStateHook<T> {
-  +state: T
-  +setState: (value: T) => void
-}
-
-' External dependencies
-class AxiosInstance {
-  +post(url: string, data: any): Promise<any>
-  +get(url: string, config?: any): Promise<any>
-}
-
-' Relationships - Simplified and organized
+' Relationships - Organized by type
 React.FC <|-- MainPage
 React.FC <|-- RepoInput
 React.FC <|-- CommitList
@@ -139,20 +167,21 @@ CommitHeatmapData --> TimePeriod : uses
 CommitHeatmapData *-- HeatmapEntry : contains array of
 CommitHeatmapData *-- HeatmapMetadata : contains
 
-note top of MainPage
-  Main orchestrator component
+note top of MainPage #E8F5E8
+  **Main Orchestrator Component**
   Manages all state and coordinates
   between child components
 end note
 
-note right of ApiService
-  Singleton service for API calls
+note right of ApiService #FCF3CF
+  **Singleton Service**
   Handles HTTP communication
   with backend endpoints
 end note
 
-note bottom of Commit
-  Shared type from @gitray/shared-types
+note bottom of Commit #E3F2FD
+  **Shared Type**
+  From @gitray/shared-types
   Used across frontend and backend
 end note
 

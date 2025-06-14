@@ -1,14 +1,23 @@
 @startuml MainPage Object Diagram
 !theme plain
 skinparam linetype ortho
-skinparam nodesep 120
-skinparam ranksep 120
+skinparam nodesep 100
+skinparam ranksep 100
 skinparam objectBorderThickness 2
+skinparam defaultFontSize 10
+skinparam objectFontSize 9
+skinparam backgroundColor white
+skinparam objectBackgroundColor #F8F9FA
+skinparam objectBorderColor #6C757D
+skinparam noteBackgroundColor #E8F5E8
+skinparam noteBorderColor #28A745
+skinparam arrowColor #495057
+skinparam arrowThickness 2
 
 ' Layout direction
 !define DIRECTION top to bottom direction
 
-object "mainPageInstance : MainPage" as mainPage {
+object "mainPageInstance : MainPage" as mainPage #LightBlue {
   commits: Commit[]
   isLoading: boolean
   error: string | null
@@ -16,7 +25,7 @@ object "mainPageInstance : MainPage" as mainPage {
   showHeatmap: boolean
 }
 
-object "commit1 : Commit" as commit1 {
+object "commit1 : Commit" as commit1 #LightCyan {
   sha: "abc123def456"
   message: "Fix authentication bug"
   date: "2025-06-14T10:30:00Z"
@@ -24,7 +33,7 @@ object "commit1 : Commit" as commit1 {
   authorEmail: "john.doe@example.com"
 }
 
-object "commit2 : Commit" as commit2 {
+object "commit2 : Commit" as commit2 #LightCyan {
   sha: "def456ghi789"
   message: "Add new feature X"
   date: "2025-06-13T15:45:00Z"
@@ -32,7 +41,7 @@ object "commit2 : Commit" as commit2 {
   authorEmail: "jane.smith@example.com"
 }
 
-object "commit3 : Commit" as commit3 {
+object "commit3 : Commit" as commit3 #LightCyan {
   sha: "ghi789jkl012"
   message: "Refactor data processing"
   date: "2025-06-12T09:15:00Z"
@@ -40,29 +49,29 @@ object "commit3 : Commit" as commit3 {
   authorEmail: "bob.wilson@example.com"
 }
 
-object "repoInputInstance : RepoInput" as repoInput {
+object "repoInputInstance : RepoInput" as repoInput #LightGreen {
   onVisualize: handleVisualize
   placeholder: "Enter repository URL..."
 }
 
-object "commitListInstance : CommitList" as commitList {
+object "commitListInstance : CommitList" as commitList #LightYellow {
   commits: Commit[]
   visible: false
 }
 
-object "activityHeatmapInstance : ActivityHeatmap" as activityHeatmap {
+object "activityHeatmapInstance : ActivityHeatmap" as activityHeatmap #Wheat {
   repoUrl: string
   commits: Commit[]
   visible: true
 }
 
-object "riveLoaderInstance : RiveLoader" as riveLoader {
+object "riveLoaderInstance : RiveLoader" as riveLoader #Lavender {
   size: 120
   message: "Loading repository data..."
   visible: isLoading
 }
 
-' Simplified relationships with explicit layout
+' Relationships with better spacing
 mainPage ||--o commit1 : contains
 mainPage ||--o commit2 : contains  
 mainPage ||--o commit3 : contains
@@ -72,18 +81,19 @@ mainPage ||..o commitList : conditionally renders
 mainPage ||..o activityHeatmap : conditionally renders
 mainPage ||..o riveLoader : conditionally renders
 
-commitList ||..> mainPage : accesses commits from
-activityHeatmap ||..> mainPage : accesses commits from
+commitList ||.up.> mainPage : accesses commits from
+activityHeatmap ||.up.> mainPage : accesses commits from
 
-note top of mainPage
-  Runtime state during active visualization
+note top of mainPage #E8F5E8
+  **Runtime State During Active Visualization**
   repoUrl: "https://github.com/user/repo.git"
   isLoading: false
   error: null
   showHeatmap: true
 end note
 
-note right of commit1
+note right of commit1 #FCF3CF
+  **Sample Commit Data**
   Populated after successful
   API call to getRepositoryFullData
 end note
