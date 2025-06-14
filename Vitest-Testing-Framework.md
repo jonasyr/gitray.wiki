@@ -1,40 +1,108 @@
+```
+   ██████╗ ██╗████████╗██████╗  █████╗ ██╗   ██╗
+  ██╔════╝ ██║╚══██╔══╝██╔══██╗██╔══██╗╚██╗ ██╔╝
+  ██║  ███╗██║   ██║   ██████╔╝███████║ ╚████╔╝ 
+  ██║   ██║██║   ██║   ██╔══██╗██╔══██║  ╚██╔╝  
+  ╚██████╔╝██║   ██║   ██║  ██║██║  ██║   ██║   
+   ╚═════╝ ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   
+    Official Wiki of the GitRay Repository!
+```
 
-Table of Contents
-Description
-Implementation
-Structure
-Project path and file name
-Related files
-Technology
-Description
-Overview of Vitest Testing Framework:
+---
 
-Modern testing framework built on top of Vite for fast unit and integration testing
-Provides Jest-compatible API with better performance and ES modules support
-Configured for both frontend and backend testing in the monorepo
-Includes test coverage reporting and watch mode capabilities
-Supports TypeScript out of the box with proper type checking
-Implementation
-What does this feature exactly do? Vitest serves as the primary testing framework for the entire GitRay project. It runs unit tests, integration tests, and generates coverage reports for both frontend and backend applications.
+## Table of Contents
 
-What is the trigger of this feature?
+- [Description](#description)
+- [Implementation](#implementation)
+- [Structure](#structure)
+    - [Project path and file name](#project-path-and-file-name)
+    - [Related files](#related-files)
+    - [Technology](#technology)
+- [UML-Diagrams](#uml-diagrams)
+    - [Package diagram](#package-diagram)
+    - [Activity diagram](#activity-diagram)
+    - [Object diagram](#object-diagram)
+    - [Class diagram](#class-diagram)
 
-Triggered via npm/pnpm scripts (test, test:watch, test:coverage)
-Can be executed manually through command line
-Integrated into CI/CD pipelines for automated testing
-Watch mode triggers on file changes during development
-What happens with the GUI?
+## Description
 
-Terminal-based interface showing test results, pass/fail status, and coverage metrics
-In watch mode, provides interactive interface for filtering and re-running tests
-No graphical user interface, but integrates with VS Code testing extensions
-What happens in the background/Backend?
+**Overview of the Vite Testing Framework:**
+- Modern testing framework built on top of `Vite` for fast unit and integration testing.
+- Provides Jest-compatible API with better performance and ES modules support.
+- Configured for both frontend and backend testing in the monorepo.
+- Includes test coverage reporting and watch mode capabilities.
+- Supports `TypeScript` out of the box with proper type checking.
 
-Compiles TypeScript files on-the-fly using Vite's transformer
-Executes test suites in parallel for better performance
-Collects code coverage data using built-in coverage providers
-Manages test environment setup and teardown
-Handles mocking and stubbing of dependencies
+## Implementation
+
+**What does this feature exactly do:**
+- `Vitest` serves as the primary testing framework for the entire GitRay project.
+- It runs unit tests, integration tests, and generates coverage reports for both frontend and backend applications.
+
+**What is the trigger of this feature:**
+- Triggered via `npm/pnpm` scripts (`test`, `test:watch`, `test:coverage`).
+- Can be executed manually through command line.
+- Integrated into CI/CD pipelines for automated testing.
+- Watch mode triggers on file changes during development.
+
+**What happens with the GUI:**
+- Terminal-based interface showing test results, pass/fail status, and coverage metrics.
+- In watch mode, provides interactive interface for filtering and re-running tests.
+- No graphical user interface, but integrates with VS Code testing extensions.
+
+**What happens in the background/Backend:**
+- Compiles `TypeScript` files on-the-fly using Vite's transformer.
+- Executes test suites in parallel for better performance.
+- Collects code coverage data using built-in coverage providers.
+- Manages test environment setup and teardown.
+- Handles mocking and stubbing of dependencies.
+
+## Structure
+
+### Project path and file name
+
+**Vite Testing Framework:**
+- File name: `...`
+- Project path: `...`
+
+**Unit-Test:**
+- File name: `...`
+- Project path: `...`
+
+### Related files
+
+1. File name and project path: `...`
+2. `...`
+
+### Technology
+
+**List of Technologies:**
+- `Example: React, ...`
+
+## UML-Diagrams
+
+### Package diagram
+
+```plantuml
+```
+
+### Activity diagram
+
+```plantuml
+```
+
+### Object diagram
+
+```plantuml
+```
+
+### Class diagram
+
+```plantuml
+```
+
+---
+
 Structure
 Project path and file name
 Vitest Configuration:
