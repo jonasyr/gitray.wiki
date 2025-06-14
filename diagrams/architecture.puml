@@ -1,0 +1,46 @@
+@startuml
+!theme plain
+title GitRay Wiki Architecture
+
+package "GitRay Wiki" {
+  [Wiki Pages] as wiki
+  [PlantUML Diagrams] as puml
+  [Rendered Images] as images
+  [GitHub Actions] as actions
+}
+
+package "GitHub Repository" {
+  [Source Code] as src
+  [Documentation] as docs
+  [CI/CD Pipeline] as cicd
+}
+
+package "Rendering Process" {
+  [PlantUML Parser] as parser
+  [Image Generator] as generator
+  [File Watcher] as watcher
+}
+
+wiki --> puml : contains
+puml --> watcher : triggers
+watcher --> actions : activates
+actions --> parser : uses
+parser --> generator : processes
+generator --> images : creates
+images --> wiki : updates
+
+src --> docs : documents
+docs --> wiki : includes
+cicd --> actions : implements
+
+note right of actions
+  Automatically renders .puml files
+  when changes are detected
+end note
+
+note bottom of images
+  Generated PNG and SVG files
+  committed back to repository
+end note
+
+@enduml
