@@ -182,7 +182,67 @@ fi
 mkdir -p images/png
 mkdir -p images/svg
 
-# Find and render all PlantUML files
+# Check for command line arguments
+FORCE_RENDER=false
+if [ "$1" = "--force" ] || [ "$1" = "-f" ]; then
+    FORCE_RENDER=true
+    echo -e "${YELLOW}⚡ Force mode enabled - will render all diagrams${NC}"
+fi
+
+# Function to get the actual output filename from PlantUML file
+get_output_filename() {
+    local puml_file="$1"
+    
+    # Try to extract the title from @startuml directive
+    local title=$(grep -m1 "^@startuml" "$puml_file" | sed 's/^@startuml[[:space:]]*//')
+    
+    if [ -n "$title" ] && [ "$title" != "@startuml" ]; then
+        # Use the title from @startuml
+        echo "$title"
+    else
+        # Fallback to filename without extension
+        basename "$puml_file" | sed 's/\.[^.]*$//'
+    fi
+}
+
+# Function to check if file needs rendering
+needs_rendering() {
+    local puml_file="$1"
+    local filename=$(get_output_filename "$puml_file")
+    local png_file="images/png/$filename.png"
+    local svg_file="images/svg/$filename.svg"
+    
+    # Force render if --force flag is used
+    if [ "$FORCE_RENDER" = true ]; then
+        return 0
+    fi
+    
+    # Check if output files exist
+    if [ ! -f "$png_file" ] || [ ! -f "$svg_file" ]; then
+        echo -e "   ${YELLOW}📄 Missing output files${NC}"
+        return 0
+    fi
+    
+    # Check if source file is newer than output files
+    if [ "$puml_file" -nt "$png_file" ] || [ "$puml_file" -nt "$svg_file" ]; then
+        echo -e "   ${YELLOW}🕒 Source file is newer than outputs${NC}"
+        return 0
+    fi
+    
+    # Check if file is modified in git (if we're in a git repository)
+    if command -v git &> /dev/null && git rev-parse --git-dir > /dev/null 2>&1; then
+        # Check if file is in git status (modified, added, or untracked)
+        if git status --porcelain "$puml_file" 2>/dev/null | grep -q "^[AM?]"; then
+            echo -e "   ${YELLOW}📝 File has git changes${NC}"
+            return 0
+        fi
+    fi
+    
+    # No rendering needed
+    return 1
+}
+
+# Find and render PlantUML files
 echo -e "${PURPLE}🔍 Finding PlantUML files...${NC}"
 puml_files=$(find diagrams/ -name "*.puml" -o -name "*.plantuml" 2>/dev/null)
 
@@ -191,12 +251,48 @@ if [ -z "$puml_files" ]; then
     exit 1
 fi
 
-echo -e "${CYAN}📊 Rendering diagrams...${NC}"
+echo -e "${CYAN}📊 Checking which diagrams need rendering...${NC}"
+files_to_render=()
+skipped_files=()
+
 for file in $puml_files; do
+    echo -e "   ${DIM}Checking: ${WHITE}$file${NC}"
+    
+    if needs_rendering "$file"; then
+        files_to_render+=("$file")
+        echo -e "   ${GREEN}✓ Will render${NC}"
+    else
+        skipped_files+=("$file")
+        echo -e "   ${DIM}⏭ Skipping (up to date)${NC}"
+    fi
+done
+
+# Show summary
+total_files=$(echo "$puml_files" | wc -l)
+render_count=${#files_to_render[@]}
+skip_count=${#skipped_files[@]}
+
+echo ""
+echo -e "${BLUE}📋 Rendering Summary:${NC}"
+echo -e "   ${WHITE}Total files found: ${BOLD}$total_files${NC}"
+echo -e "   ${GREEN}Files to render: ${BOLD}$render_count${NC}"
+echo -e "   ${DIM}Files to skip: ${BOLD}$skip_count${NC}"
+
+if [ $render_count -eq 0 ]; then
+    echo ""
+    echo -e "${GREEN}🎉 ${BOLD}All diagrams are up to date!${NC}"
+    echo -e "${DIM}Use ${BOLD}--force${NC}${DIM} or ${BOLD}-f${NC}${DIM} to force render all files${NC}"
+    exit 0
+fi
+
+echo ""
+echo -e "${CYAN}🚀 Rendering $render_count diagram(s)...${NC}"
+
+for file in "${files_to_render[@]}"; do
     echo -e "   ${DIM}Processing: ${WHITE}$file${NC}"
     
-    # Get filename without extension
-    filename=$(basename "$file" | sed 's/\.[^.]*$//')
+    # Get the actual output filename that PlantUML will use
+    filename=$(get_output_filename "$file")
     
     # Render to PNG and SVG in separate directories
     java -jar plantuml.jar -tpng "$file" -o "$(pwd)/images/png/"
@@ -211,7 +307,16 @@ for file in $puml_files; do
 done
 
 echo ""
-echo -e "${GREEN}🎉 ${BOLD}Diagram rendering complete!${NC}"
+if [ $render_count -gt 0 ]; then
+    echo -e "${GREEN}🎉 ${BOLD}Diagram rendering complete!${NC}"
+    echo -e "   ${WHITE}Rendered: ${BOLD}$render_count${NC}${WHITE} file(s)${NC}"
+    if [ $skip_count -gt 0 ]; then
+        echo -e "   ${DIM}Skipped: ${BOLD}$skip_count${NC}${DIM} file(s) (up to date)${NC}"
+    fi
+else
+    echo -e "${GREEN}🎉 ${BOLD}All diagrams are already up to date!${NC}"
+fi
+
 echo ""
 echo -e "${YELLOW}📝 Next steps:${NC}"
 echo -e "${WHITE}1. Review the generated images:${NC}"
@@ -225,3 +330,5 @@ echo ""
 echo -e "${WHITE}3. Reference them in your wiki pages:${NC}"
 echo -e "   ${DIM}![Filename](images/png/Filename.png) ${BOLD}(for PNG)${NC}"
 echo -e "   ${DIM}![Filename](images/svg/Filename.svg) ${BOLD}(for SVG)${NC}"
+echo ""
+echo -e "${DIM}💡 Tip: Use ${BOLD}./render-diagrams.sh --force${NC}${DIM} to render all files regardless of status${NC}"
