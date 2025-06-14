@@ -42,15 +42,24 @@ sudo apt update && sudo apt install -y graphviz
 
 #### Step 1: Create PlantUML Files
 
-Create your diagrams in the `diagrams/` folder:
+Create your diagrams in the `diagrams/` folder following the naming convention:
 
+**Example: `diagrams/UserLoginSequenceDiagram.puml`**
 ```plantuml
-@startuml
-title My Diagram
-Alice -> Bob: Hello
-Bob -> Alice: Hi!
+@startuml User Login Sequence Diagram
+!theme plain
+title User Login Process
+
+Alice -> Bob: Authentication Request
+Bob -> Database: Validate Credentials
+Database -> Bob: Credentials Valid
+Bob -> Alice: Authentication Success
 @enduml
 ```
+
+**This will generate:**
+- `images/png/User Login Sequence Diagram.png`
+- `images/svg/User Login Sequence Diagram.svg`
 
 #### Step 2: Render Diagrams
 
@@ -125,6 +134,73 @@ Reference the generated images in your markdown using the new organized structur
 - Comment complex diagrams in the source
 - **PlantUML Naming**: The script automatically detects output filenames from `@startuml Title` directives
 
+### 📝 File Naming Best Practices
+
+**Follow the established naming convention for consistency:**
+
+#### 🗂️ **Source File Naming Pattern:**
+```
+[ComponentName][DiagramType]Diagram.puml
+```
+
+**Examples from this project:**
+- `MainPageActivityDiagram.puml`
+- `MainPageClassDiagram.puml`
+- `MainPageObjectDiagram.puml`
+- `MainPagePackageDiagram.puml`
+
+#### 🏷️ **@startuml Title Pattern:**
+```plantuml
+@startuml [Component Name] [Diagram Type] Diagram
+```
+
+**Examples from this project:**
+```plantuml
+@startuml MainPage Activity Diagram
+@startuml MainPage Class Diagram
+@startuml MainPage Object Diagram
+@startuml MainPage Package Diagram
+```
+
+#### 🎯 **Complete Example:**
+```plantuml
+# File: UserAuthenticationClassDiagram.puml
+@startuml User Authentication Class Diagram
+!theme plain
+skinparam defaultFontSize 11
+
+class User {
+  +username: String
+  +password: String
+  +login(): boolean
+}
+
+class AuthService {
+  +authenticate(User): boolean
+}
+
+User --> AuthService
+@enduml
+```
+
+**This creates:**
+- 📁 **Source:** `diagrams/UserAuthenticationClassDiagram.puml`
+- 🖼️ **Output:** `images/png/User Authentication Class Diagram.png`
+- 🖼️ **Output:** `images/svg/User Authentication Class Diagram.svg`
+
+#### ✅ **Naming Rules:**
+1. **Source filename**: PascalCase, no spaces, descriptive
+2. **@startuml title**: Human-readable with spaces
+3. **Component name**: What the diagram describes (MainPage, UserAuth, etc.)
+4. **Diagram type**: Activity, Class, Object, Package, Sequence, etc.
+5. **Always end source files with**: `Diagram.puml`
+
+#### ❌ **Avoid:**
+- Spaces in source filenames
+- Special characters in filenames (`/`, `\`, `:`, `*`, `?`, `"`, `<`, `>`, `|`)
+- Inconsistent casing patterns
+- Generic names like `diagram1.puml`
+
 ### 🧠 Smart Rendering Behavior
 
 The script is designed for **efficiency** and only renders diagrams when necessary:
@@ -178,7 +254,9 @@ The script is designed for **efficiency** and only renders diagrams when necessa
 **Wrong output filenames:**
 - The script uses the title from `@startuml Title` in your PlantUML files
 - Make sure your `@startuml` directive has the correct title
+- Follow the naming convention: `@startuml Component Name Diagram Type Diagram`
 - Example: `@startuml My Diagram Name` → `My Diagram Name.png`
+- See the **File Naming Best Practices** section for detailed guidelines
 
 ### 📚 Resources
 
