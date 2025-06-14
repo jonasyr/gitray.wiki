@@ -27,11 +27,11 @@
 ## Description
 
 **Overview of the Vitest Testing Framework:**
-- Modern testing framework built on top of `Vite` for fast unit and integration testing.
+- Modern testing framework built on top of Vite for fast unit and integration testing.
 - Provides Jest-compatible API with better performance and ES modules support.
 - Configured for both frontend and backend testing in the monorepo.
 - Includes test coverage reporting and watch mode capabilities.
-- Supports `TypeScript` out of the box with proper type checking.
+- Supports TypeScript out of the box with proper type checking.
 
 ## Implementation
 
@@ -51,7 +51,7 @@
 - No graphical user interface, but integrates with VS Code testing extensions.
 
 **What happens in the background/Backend:**
-- Compiles `TypeScript` files on-the-fly using Vite's transformer.
+- Compiles TypeScript files on-the-fly using Vite's transformer.
 - Executes test suites in parallel for better performance.
 - Collects code coverage data using built-in coverage providers.
 - Manages test environment setup and teardown.
@@ -62,22 +62,32 @@
 ### Project path and file name
 
 **Vitest Testing Framework:**
-- File name: `...`
-- Project path: `...`
-
-**Unit-Test:**
-- File name: `...`
-- Project path: `...`
+- File name: `vitest.config.ts`
+- Project path: `gitray/vitest.config.ts`
+    - root
+- Project path: `gitray/apps/backend/vitest.config.ts`
+    - Backend
+- Project path: `gitray/apps/frontend/vitest.config.ts`
+    - Frontend
 
 ### Related files
 
-1. File name and project path: `...`
-2. `...`
+1. File name and project path: `gitray/tsconfig.json`
+2. File name and project path: `gitray/package.json`
+3. File name and project path: `gitray/apps/frontend/src/test-setup.ts`
+4. File name and project path: `gitray/apps/backend/__tests__/**/*.test.ts`
+5. File name and project path: `gitray/apps/frontend/__tests__/**/*.test.tsx`
 
 ### Technology
 
 **List of Technologies:**
-- `Example: React, ...`
+- `Vitest` - Testing framework
+- TypeScript - Type-safe testing
+- Vite - Build tool and dev server
+- `Node.js` - Runtime environment
+- `JSDOM` - DOM environment simulation (frontend tests)
+- Coverage providers (c8/v8) - Code coverage analysis
+- ESM - ES Modules support
 
 ## UML-Diagrams
 
@@ -100,36 +110,3 @@
 
 ```plantuml
 ```
-
----
-
-Structure
-Project path and file name
-Vitest Configuration:
-
-File name: [vitest.config.ts](vscode-file://vscode-app/c:/Users/Skull/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html)
-Project path: [vitest.config.ts](vscode-file://vscode-app/c:/Users/Skull/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html) (root)
-Project path: [vitest.config.ts](vscode-file://vscode-app/c:/Users/Skull/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html) (backend)
-Project path: [vitest.config.ts](vscode-file://vscode-app/c:/Users/Skull/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html) (frontend)
-Unit-Tests:
-
-File name: *.test.ts, *.test.tsx
-Project path: [__tests__](vscode-file://vscode-app/c:/Users/Skull/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html) (backend tests)
-Project path: [__tests__](vscode-file://vscode-app/c:/Users/Skull/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html) (frontend tests)
-Related files
-File name and project path: [tsconfig.json](vscode-file://vscode-app/c:/Users/Skull/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html) - [tsconfig.json](vscode-file://vscode-app/c:/Users/Skull/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html)
-File name and project path: [package.json](vscode-file://vscode-app/c:/Users/Skull/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html) - [package.json](vscode-file://vscode-app/c:/Users/Skull/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html)
-File name and project path: test-setup.ts - [test-setup.ts](vscode-file://vscode-app/c:/Users/Skull/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html)
-File name and project path: VITEST_SETUP.md - [VITEST_SETUP.md](vscode-file://vscode-app/c:/Users/Skull/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html)
-File name and project path: Backend test files - /mnt/d/gitProjekte/gitray/apps/backend/__tests__/**/*.test.ts
-File name and project path: Frontend test files - /mnt/d/gitProjekte/gitray/apps/frontend/__tests__/**/*.test.tsx
-Technology
-List of Technologies:
-
-Vitest - Testing framework
-TypeScript - Type-safe testing
-Vite - Build tool and dev server
-Node.js - Runtime environment
-JSDOM - DOM environment simulation (frontend tests)
-Coverage providers (c8/v8) - Code coverage analysis
-ESM - ES Modules support
