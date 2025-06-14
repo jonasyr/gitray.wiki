@@ -8,6 +8,8 @@
     Official Wiki of the GitRay Repository!
 ```
 
+---
+
 # Overview of the GitRay‐Documentation
 
 ## Documentation of the structures
