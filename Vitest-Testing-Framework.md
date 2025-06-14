@@ -26,7 +26,7 @@
 
 ## Description
 
-**Overview of the Vite Testing Framework:**
+**Overview of the Vitest Testing Framework:**
 - Modern testing framework built on top of `Vite` for fast unit and integration testing.
 - Provides Jest-compatible API with better performance and ES modules support.
 - Configured for both frontend and backend testing in the monorepo.
@@ -61,7 +61,7 @@
 
 ### Project path and file name
 
-**Vite Testing Framework:**
+**Vitest Testing Framework:**
 - File name: `...`
 - Project path: `...`
 
