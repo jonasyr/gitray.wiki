@@ -96,8 +96,8 @@
 
 ### Object diagram
 
-![MainPage Object Diagram](images/MainPage%20Object%20Diagram.png)
+![MainPage Object Diagram](images/MainPage%20Object%20Diagram.svg)
 
 ### Class diagram
 
-![MainPage Class Diagram](images/MainPage%20Class%20Diagram.png)
+![MainPage Class Diagram](images/MainPage%20Class%20Diagram.svg)
