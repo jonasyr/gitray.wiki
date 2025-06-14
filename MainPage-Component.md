@@ -100,4 +100,4 @@
 
 ### Class diagram
 
-![MainPage Class Diagram](images/MainPageClassDiagram.png)
+![MainPage Class Diagram](images/MainPageClassDiagram.svg)
