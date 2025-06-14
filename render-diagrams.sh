@@ -178,8 +178,9 @@ if [ ! -f "plantuml.jar" ]; then
     fi
 fi
 
-# Create images directory if it doesn't exist
-mkdir -p images
+# Create images directory structure if it doesn't exist
+mkdir -p images/png
+mkdir -p images/svg
 
 # Find and render all PlantUML files
 echo -e "${PURPLE}🔍 Finding PlantUML files...${NC}"
@@ -197,13 +198,13 @@ for file in $puml_files; do
     # Get filename without extension
     filename=$(basename "$file" | sed 's/\.[^.]*$//')
     
-    # Render to PNG and SVG
-    java -jar plantuml.jar -tpng "$file" -o "$(pwd)/images/"
-    java -jar plantuml.jar -tsvg "$file" -o "$(pwd)/images/"
+    # Render to PNG and SVG in separate directories
+    java -jar plantuml.jar -tpng "$file" -o "$(pwd)/images/png/"
+    java -jar plantuml.jar -tsvg "$file" -o "$(pwd)/images/svg/"
     
     if [ $? -eq 0 ]; then
-        echo -e "   ${GREEN}✅ Generated: ${BOLD}images/$filename.png${NC}"
-        echo -e "   ${GREEN}✅ Generated: ${BOLD}images/$filename.svg${NC}"
+        echo -e "   ${GREEN}✅ Generated: ${BOLD}images/png/$filename.png${NC}"
+        echo -e "   ${GREEN}✅ Generated: ${BOLD}images/svg/$filename.svg${NC}"
     else
         echo -e "   ${RED}❌ Failed to render: $file${NC}"
     fi
@@ -213,11 +214,14 @@ echo ""
 echo -e "${GREEN}🎉 ${BOLD}Diagram rendering complete!${NC}"
 echo ""
 echo -e "${YELLOW}📝 Next steps:${NC}"
-echo -e "${WHITE}1. Review the generated images in the ${BOLD}'images/'${NC}${WHITE} folder${NC}"
+echo -e "${WHITE}1. Review the generated images:${NC}"
+echo -e "   ${DIM}• PNG files in: ${BOLD}images/png/${NC}"
+echo -e "   ${DIM}• SVG files in: ${BOLD}images/svg/${NC}"
 echo -e "${WHITE}2. Commit and push to update your wiki:${NC}"
-echo -e "   ${CYAN}git add .${NC}"
+echo -e "   ${CYAN}git add images/${NC}"
 echo -e "   ${CYAN}git commit -m 'Update PlantUML diagrams'${NC}"
 echo -e "   ${CYAN}git push${NC}"
 echo ""
 echo -e "${WHITE}3. Reference them in your wiki pages:${NC}"
-echo -e "   ${DIM}![imagename](images/imagename.svg)${NC}"
+echo -e "   ${DIM}![Architecture](images/png/architecture.png) ${BOLD}(for PNG)${NC}"
+echo -e "   ${DIM}![Architecture](images/svg/architecture.svg) ${BOLD}(for SVG)${NC}"
