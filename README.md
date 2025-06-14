@@ -59,14 +59,26 @@ Run the render script:
 ./render-diagrams.sh
 ```
 
-This will:
+**Smart Rendering Options:**
+```bash
+./render-diagrams.sh         # Only render changed/missing files (recommended)
+./render-diagrams.sh --force # Force render all files regardless of status
+./render-diagrams.sh -f      # Short form of --force
+```
+
+**What the script does:**
 - Display the GitRay logo with colorful output
 - Check for required dependencies (Java & Graphviz)
 - Offer interactive installation if dependencies are missing
 - Download PlantUML jar (first time only)
-- Find all `.puml` files in `diagrams/`
+- **🧠 Smart Detection**: Find all `.puml` and `.plantuml` files in `diagrams/`
+- **⚡ Intelligent Rendering**: Only process files that need updates:
+  - Files with missing PNG/SVG outputs
+  - Files newer than their generated images
+  - Files with uncommitted git changes
 - Generate PNG versions in `images/png/`
 - Generate SVG versions in `images/svg/`
+- **📊 Progress Reports**: Show rendering summary and skip notifications
 
 #### Step 3: Commit Images
 
@@ -95,7 +107,15 @@ Reference the generated images in your markdown using the new organized structur
 - **🔧 Interactive Setup**: Automatic dependency checking and installation
 - **📁 Organized Structure**: PNG and SVG files in separate directories
 - **⚡ Smart Detection**: Finds all `.puml` and `.plantuml` files
-- **🚀 Professional UI**: Progress indicators and clear status messages
+- **🧠 Intelligent Rendering**: Only renders files when needed:
+  - Missing output files (PNG/SVG don't exist)
+  - Source files newer than outputs (timestamp comparison)
+  - Files with git changes (modified, added, untracked)
+- **🚀 Force Mode**: `--force` flag to render all files regardless of status
+- **📊 Progress Indicators**: Clear status messages and rendering summaries
+- **🎯 Smart Filename Detection**: Handles PlantUML `@startuml` titles correctly
+- **⏭️ Skip Notifications**: Shows which files are up-to-date and skipped
+- **🔄 Git Integration**: Checks repository status for change detection
 
 ### 🎨 PlantUML Tips
 
@@ -103,6 +123,30 @@ Reference the generated images in your markdown using the new organized structur
 - Keep diagrams reasonably sized for web display
 - Use descriptive filenames
 - Comment complex diagrams in the source
+- **PlantUML Naming**: The script automatically detects output filenames from `@startuml Title` directives
+
+### 🧠 Smart Rendering Behavior
+
+The script is designed for **efficiency** and only renders diagrams when necessary:
+
+**Files will be rendered when:**
+- ✅ PNG or SVG output files are missing
+- ✅ Source `.puml` file is newer than existing outputs
+- ✅ Source file has uncommitted changes in git
+- ✅ Using `--force` flag
+
+**Files will be skipped when:**
+- ⏭️ Both PNG and SVG files exist and are up-to-date
+- ⏭️ No git changes detected
+- ⏭️ Source file is older than output files
+
+**Example output:**
+```
+📋 Rendering Summary:
+   Total files found: 4
+   Files to render: 1
+   Files to skip: 3
+```
 
 ### 🔧 Troubleshooting
 
@@ -122,9 +166,19 @@ Reference the generated images in your markdown using the new organized structur
 **No diagrams found:**
 - Make sure your `.puml` or `.plantuml` files are in the `diagrams/` folder
 
+**All diagrams are skipped:**
+- This is normal! It means all your diagrams are up-to-date
+- Use `./render-diagrams.sh --force` to render all files anyway
+- Check the summary to see which files were skipped and why
+
 **Rendering failed:**
 - Check PlantUML syntax in your diagrams
 - Ensure both Java and Graphviz are properly installed
+
+**Wrong output filenames:**
+- The script uses the title from `@startuml Title` in your PlantUML files
+- Make sure your `@startuml` directive has the correct title
+- Example: `@startuml My Diagram Name` → `My Diagram Name.png`
 
 ### 📚 Resources
 
