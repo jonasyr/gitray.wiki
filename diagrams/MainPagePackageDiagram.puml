@@ -1,5 +1,7 @@
 @startuml MainPage Package Diagram
 !theme plain
+skinparam packageStyle rectangle
+skinparam linetype ortho
 
 package "Frontend Application" {
   package "Pages" {

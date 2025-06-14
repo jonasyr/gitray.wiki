@@ -1,5 +1,8 @@
 @startuml MainPage Class Diagram
 !theme plain
+skinparam linetype ortho
+skinparam nodesep 100
+skinparam ranksep 100
 
 ' React base classes
 abstract class React.FC<T> {
@@ -106,31 +109,28 @@ class AxiosInstance {
   +get(url: string, config?: any): Promise<any>
 }
 
-' Relationships
-React.FC ||-- MainPage : extends
-React.FC ||-- RepoInput : extends
-React.FC ||-- CommitList : extends
-React.FC ||-- ActivityHeatmap : extends
-React.FC ||-- RiveLoader : extends
-React.FC ||-- RiveLogo : extends
+' Relationships - Simplified and organized
+React.FC <|-- MainPage
+React.FC <|-- RepoInput
+React.FC <|-- CommitList
+React.FC <|-- ActivityHeatmap
+React.FC <|-- RiveLoader
+React.FC <|-- RiveLogo
 
-MainPage *-- RepoInput : renders
-MainPage *-- CommitList : conditionally renders
-MainPage *-- ActivityHeatmap : conditionally renders
-MainPage *-- RiveLoader : conditionally renders
-MainPage *-- RiveLogo : renders
+MainPage *--> RepoInput : renders
+MainPage *--> CommitList : conditionally renders
+MainPage *--> ActivityHeatmap : conditionally renders
+MainPage *--> RiveLoader : conditionally renders
+MainPage *--> RiveLogo : renders
 
-MainPage --> ApiService : uses
+MainPage ..> ApiService : uses
 MainPage --> Commit : manages array of
-MainPage --> UseStateHook : uses for state management
 
 CommitList --> Commit : displays array of
 ActivityHeatmap --> Commit : visualizes array of
 
 ApiService --> AxiosInstance : uses
-ApiService --> RepositoryFullData : returns
-ApiService --> Commit : returns array of
-ApiService --> CommitHeatmapData : returns
+ApiService ..> RepositoryFullData : returns
 
 RepositoryFullData *-- Commit : contains array of
 RepositoryFullData *-- CommitHeatmapData : contains
@@ -138,8 +138,6 @@ RepositoryFullData *-- CommitHeatmapData : contains
 CommitHeatmapData --> TimePeriod : uses
 CommitHeatmapData *-- HeatmapEntry : contains array of
 CommitHeatmapData *-- HeatmapMetadata : contains
-
-RepoInput --> MainPage : calls handleVisualize
 
 note top of MainPage
   Main orchestrator component

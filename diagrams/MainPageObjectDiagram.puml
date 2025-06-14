@@ -1,5 +1,12 @@
 @startuml MainPage Object Diagram
 !theme plain
+skinparam linetype ortho
+skinparam nodesep 120
+skinparam ranksep 120
+skinparam objectBorderThickness 2
+
+' Layout direction
+!define DIRECTION top to bottom direction
 
 object "mainPageInstance : MainPage" as mainPage {
   commits: Commit[]
@@ -7,10 +14,6 @@ object "mainPageInstance : MainPage" as mainPage {
   error: string | null
   repoUrl: string
   showHeatmap: boolean
-}
-
-object "commitsState : Commit[]" as commits {
-  length: 3
 }
 
 object "commit1 : Commit" as commit1 {
@@ -31,10 +34,10 @@ object "commit2 : Commit" as commit2 {
 
 object "commit3 : Commit" as commit3 {
   sha: "ghi789jkl012"
-  message: "Update documentation"
+  message: "Refactor data processing"
   date: "2025-06-12T09:15:00Z"
-  authorName: "Bob Johnson"
-  authorEmail: "bob.johnson@example.com"
+  authorName: "Bob Wilson"
+  authorEmail: "bob.wilson@example.com"
 }
 
 object "repoInputInstance : RepoInput" as repoInput {
@@ -44,13 +47,13 @@ object "repoInputInstance : RepoInput" as repoInput {
 
 object "commitListInstance : CommitList" as commitList {
   commits: Commit[]
-  visible: !showHeatmap
+  visible: false
 }
 
 object "activityHeatmapInstance : ActivityHeatmap" as activityHeatmap {
   repoUrl: string
   commits: Commit[]
-  visible: showHeatmap
+  visible: true
 }
 
 object "riveLoaderInstance : RiveLoader" as riveLoader {
@@ -59,39 +62,18 @@ object "riveLoaderInstance : RiveLoader" as riveLoader {
   visible: isLoading
 }
 
-object "riveLogoInstance : RiveLogo" as riveLogo {
-  size: 50
-  className: "hover:scale-110 transition-transform duration-300"
-}
+' Simplified relationships with explicit layout
+mainPage ||--o commit1 : contains
+mainPage ||--o commit2 : contains  
+mainPage ||--o commit3 : contains
 
-object "apiResponse : RepositoryFullData" as apiResponse {
-  commits: Commit[]
-  heatmapData: CommitHeatmapData
-}
+mainPage ||..o repoInput : renders
+mainPage ||..o commitList : conditionally renders  
+mainPage ||..o activityHeatmap : conditionally renders
+mainPage ||..o riveLoader : conditionally renders
 
-object "heatmapData : CommitHeatmapData" as heatmapData {
-  timePeriod: "day"
-  data: HeatmapEntry[]
-  metadata: HeatmapMetadata
-}
-
-' Relationships
-mainPage ||--|| commits : "state contains"
-commits ||--|| commit1 : "contains"
-commits ||--|| commit2 : "contains"
-commits ||--|| commit3 : "contains"
-
-mainPage ||--|| repoInput : "renders"
-mainPage ||--|| commitList : "conditionally renders"
-mainPage ||--|| activityHeatmap : "conditionally renders"
-mainPage ||--|| riveLoader : "conditionally renders"
-mainPage ||--|| riveLogo : "renders"
-
-commitList ||--|| commits : "receives as props"
-activityHeatmap ||--|| commits : "receives as props"
-
-apiResponse ||--|| commits : "contains"
-apiResponse ||--|| heatmapData : "contains"
+commitList ||..> mainPage : accesses commits from
+activityHeatmap ||..> mainPage : accesses commits from
 
 note top of mainPage
   Runtime state during active visualization
@@ -101,24 +83,9 @@ note top of mainPage
   showHeatmap: true
 end note
 
-note right of commits
+note right of commit1
   Populated after successful
   API call to getRepositoryFullData
-end note
-
-note bottom of commitList
-  Rendered when showHeatmap = false
-  Displays commits in chronological order
-end note
-
-note bottom of activityHeatmap
-  Rendered when showHeatmap = true
-  Visualizes commit activity over time
-end note
-
-note left of riveLoader
-  Shown during API requests
-  Provides visual feedback to user
 end note
 
 @enduml
