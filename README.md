@@ -1,3 +1,15 @@
+```
+   ██████╗ ██╗████████╗██████╗  █████╗ ██╗   ██╗
+  ██╔════╝ ██║╚══██╔══╝██╔══██╗██╔══██╗╚██╗ ██╔╝
+  ██║  ███╗██║   ██║   ██████╔╝███████║ ╚████╔╝ 
+  ██║   ██║██║   ██║   ██╔══██╗██╔══██║  ╚██╔╝  
+  ╚██████╔╝██║   ██║   ██║  ██║██║  ██║   ██║   
+   ╚═════╝ ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   
+    Official Wiki of the GitRay Repository!
+```
+
+---
+
 ## PlantUML Integration for GitRay Wiki
 
 This wiki uses a simple local script approach to render PlantUML diagrams with enhanced features and colorful output.
