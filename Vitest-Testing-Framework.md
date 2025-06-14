@@ -112,16 +112,16 @@
 
 ### Package diagram
 
-![]()
+![Vitest Testing Framework Package Diagram](images/svg/Vitest%20Testing%20Framework%20Package%20Diagram.svg)
 
 ### Activity diagram
 
-![]()
+![Vitest Testing Framework Activity Diagram](images/svg/Vitest%20Testing%20Framework%20Activity%20Diagram.svg)
 
 ### Object diagram
 
-![]()
+![Vitest Testing Framework Object Diagram](images/svg/Vitest%20Testing%20Framework%20Object%20Diagram.svg)
 
 ### Class diagram
 
-![]()
+![Vitest Testing Framework Class Diagram](images/svg/Vitest%20Testing%20Framework%20Class%20Diagram.svg)
