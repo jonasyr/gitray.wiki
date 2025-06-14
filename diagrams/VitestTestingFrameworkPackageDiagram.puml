@@ -1,0 +1,179 @@
+@startuml Vitest Testing Framework Package Diagram
+!theme plain
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+' Color scheme for different package types
+skinparam package<<root>> {
+    BackgroundColor LightBlue
+    BorderColor DarkBlue
+}
+
+skinparam package<<app>> {
+    BackgroundColor LightGreen
+    BorderColor DarkGreen
+}
+
+skinparam package<<config>> {
+    BackgroundColor LightYellow
+    BorderColor Orange
+}
+
+skinparam package<<test>> {
+    BackgroundColor LightPink
+    BorderColor Red
+}
+
+skinparam package<<shared>> {
+    BackgroundColor LightGray
+    BorderColor DarkGray
+}
+
+' Root workspace package
+package "GitRay Workspace" <<root>> {
+    
+    ' Root configuration files
+    package "Root Configuration" <<config>> {
+        artifact "vitest.config.ts\n(Multi-project setup)" as rootVitest
+        artifact "package.json\n(Test scripts & deps)" as rootPackage
+        artifact "tsconfig.json" as rootTsconfig
+    }
+    
+    ' Shared types package
+    package "packages/shared-types" <<shared>> {
+        artifact "@gitray/shared-types\nindex.ts" as sharedTypes
+    }
+    
+    ' Backend application
+    package "apps/backend" <<app>> {
+        
+        package "Backend Config" <<config>> {
+            artifact "vitest.config.ts\n(Node.js env)" as backendVitest
+            artifact "package.json" as backendPackage
+        }
+        
+        package "Backend Tests" <<test>> {
+            artifact "__tests__/\nindex.test.ts" as backendIndexTest
+            artifact "__tests__/\naggregateCommits.test.ts" as backendAggregateTest
+            
+            package "Middleware Tests" <<test>> {
+                artifact "middlewares/\nerrorHandler.test.ts" as middlewareTests
+            }
+            
+            package "Route Tests" <<test>> {
+                artifact "routes/\ncommitRoutes.test.ts" as routeTests
+                artifact "routes/\nhealthRoutes.test.ts" as healthTests
+                artifact "routes/\nrepositoryRoutes.test.ts" as repoTests
+                artifact "routes/\nindex.test.ts" as routeIndexTests
+            }
+            
+            package "Service Tests" <<test>> {
+                artifact "services/\ngitService.test.ts" as serviceTests
+                artifact "services/\ncache.test.ts" as cacheTests
+            }
+            
+            package "Utility Tests" <<test>> {
+                artifact "utils/\ncleanupScheduler.test.ts" as utilTests
+                artifact "utils/\ngracefulShutdown.test.ts" as shutdownTests
+            }
+        }
+    }
+    
+    ' Frontend application
+    package "apps/frontend" <<app>> {
+        
+        package "Frontend Config" <<config>> {
+            artifact "vitest.config.ts\n(JSDOM + React)" as frontendVitest
+            artifact "package.json" as frontendPackage
+            artifact "src/test-setup.ts\n(DOM mocking)" as testSetup
+        }
+        
+        package "Frontend Tests" <<test>> {
+            artifact "__tests__/\nApp.test.tsx" as appTest
+            artifact "__tests__/\nmain.test.tsx" as mainTest
+            
+            package "Component Tests" <<test>> {
+                artifact "components/\nActivityHeatmap.test.tsx" as heatmapTest
+                artifact "components/\nCommitList.test.tsx" as commitListTest
+                artifact "components/\nRiveLoader.test.tsx" as riveLoaderTest
+                artifact "components/\nRiveLogo.test.tsx" as riveLogoTest
+            }
+            
+            package "Page Tests" <<test>> {
+                artifact "pages/\nMainPage.test.tsx" as pageTests
+            }
+            
+            package "Service Tests" <<test>> {
+                artifact "services/\napi.test.tsx" as apiTests
+                artifact "services/\napiExtended.test.tsx" as apiExtendedTests
+            }
+            
+            package "Utility Tests" <<test>> {
+                artifact "utils/\ndateUtils.test.tsx" as utilityTests
+            }
+        }
+    }
+    
+    ' External dependencies
+    package "External Dependencies" <<shared>> {
+        artifact "vitest ^3.2.3\n(Test framework)" as vitestDep
+        artifact "@vitest/ui ^3.2.3\n(Interactive UI)" as vitestUI
+        artifact "@vitest/coverage-v8 ^3.2.3\n(Coverage provider)" as coverageDep
+        artifact "nyc ^17.1.0\n(Coverage merging)" as nycDep
+        artifact "@testing-library/react\n(React testing)" as testingLibrary
+        artifact "@testing-library/jest-dom\n(DOM matchers)" as jestDom
+    }
+}
+
+' Relationships
+rootVitest --> backendVitest : "projects"
+rootVitest --> frontendVitest : "projects"
+
+backendVitest --> backendIndexTest : "runs"
+backendVitest --> middlewareTests : "runs"
+backendVitest --> routeTests : "runs"
+backendVitest --> serviceTests : "runs"
+backendVitest --> utilTests : "runs"
+
+frontendVitest --> appTest : "runs"
+frontendVitest --> heatmapTest : "runs"
+frontendVitest --> pageTests : "runs"
+frontendVitest --> apiTests : "runs"
+
+frontendVitest --> testSetup : "setupFiles"
+
+backendVitest --> sharedTypes : "alias resolve"
+frontendVitest --> sharedTypes : "alias resolve"
+
+rootPackage --> vitestDep : "dependency"
+rootPackage --> vitestUI : "dependency"
+rootPackage --> coverageDep : "dependency"
+rootPackage --> nycDep : "dependency"
+
+frontendVitest --> testingLibrary : "uses"
+frontendVitest --> jestDom : "uses"
+
+' Coverage flow
+backendVitest -.-> nycDep : "coverage merge"
+frontendVitest -.-> nycDep : "coverage merge"
+
+note top of rootVitest
+Multi-project configuration
+manages frontend & backend
+test execution
+end note
+
+note right of testSetup
+DOM API mocking
+@testing-library/jest-dom
+cleanup after each test
+end note
+
+note bottom of nycDep
+Merges coverage from
+frontend & backend
+Generates unified reports
+end note
+
+@enduml

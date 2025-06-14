@@ -1,0 +1,394 @@
+@startuml Vitest Testing Framework Class Diagram
+!theme plain
+skinparam defaultFontSize 11
+skinparam classFontSize 10
+skinparam noteFontSize 9
+
+' Color scheme for different class types
+skinparam class {
+    BackgroundColor LightBlue
+    BorderColor DarkBlue
+}
+
+skinparam class<<config>> {
+    BackgroundColor LightYellow
+    BorderColor Orange
+}
+
+skinparam class<<test>> {
+    BackgroundColor LightGreen
+    BorderColor DarkGreen
+}
+
+skinparam class<<coverage>> {
+    BackgroundColor LightPink
+    BorderColor Red
+}
+
+skinparam class<<environment>> {
+    BackgroundColor LightCyan
+    BorderColor DarkCyan
+}
+
+skinparam class<<utility>> {
+    BackgroundColor LightGray
+    BorderColor DarkGray
+}
+
+skinparam class<<external>> {
+    BackgroundColor Wheat
+    BorderColor Brown
+}
+
+title Vitest Testing Framework Class Structure
+
+' Core configuration classes
+abstract class VitestConfig <<config>> {
+    +test: TestOptions
+    +resolve: ResolveOptions
+    +plugins: Plugin[]
+    +root: string
+    +configFile: string
+    --
+    +defineConfig(options: UserConfig): VitestConfig
+    +mergeConfig(base: VitestConfig, override: VitestConfig): VitestConfig
+    +loadConfigFromFile(path: string): Promise<VitestConfig>
+}
+
+class RootVitestConfig <<config>> {
+    +test: MultiProjectTestOptions
+    --
+    +getProjects(): string[]
+    +validateProjectPaths(): boolean
+}
+
+class BackendVitestConfig <<config>> {
+    +test: NodeTestOptions
+    +resolve: BackendResolveOptions
+    --
+    +setupNodeEnvironment(): NodeTestEnvironment
+    +configureTypeScriptPaths(): void
+    +setupCoverage(): CoverageOptions
+}
+
+class FrontendVitestConfig <<config>> {
+    +test: JSDOMTestOptions
+    +plugins: ReactPlugin[]
+    +resolve: FrontendResolveOptions
+    --
+    +setupJSDOMEnvironment(): JSDOMTestEnvironment
+    +configureReactPlugin(): ReactPlugin
+    +setupTestFiles(): string[]
+}
+
+' Test environment classes
+abstract class TestEnvironment <<environment>> {
+    +name: string
+    +global: any
+    +setup(): Promise<void>
+    +teardown(): Promise<void>
+    --
+    +createContext(): TestContext
+    +cleanup(): void
+}
+
+class NodeTestEnvironment <<environment>> {
+    +global: NodeJS.Global
+    +process: NodeJS.Process
+    +console: Console
+    --
+    +setupNodeGlobals(): void
+    +mockNodeModules(): void
+    +createNodeContext(): NodeTestContext
+}
+
+class JSDOMTestEnvironment <<environment>> {
+    +window: Window
+    +document: Document
+    +navigator: Navigator
+    +location: Location
+    --
+    +setupDOMGlobals(): void
+    +mockBrowserAPIs(): void
+    +createDOMContext(): DOMTestContext
+    +loadTestSetup(): void
+}
+
+' Test execution classes
+abstract class TestSuite <<test>> {
+    +name: string
+    +files: string[]
+    +config: VitestConfig
+    +environment: TestEnvironment
+    +results: TestResult[]
+    --
+    +run(): Promise<TestResult[]>
+    +collectTests(): Promise<TestFile[]>
+    +executeTests(): Promise<void>
+    +generateReport(): TestReport
+}
+
+class BackendTestSuite <<test>> {
+    +serviceTests: ServiceTest[]
+    +routeTests: RouteTest[]
+    +middlewareTests: MiddlewareTest[]
+    +utilityTests: UtilityTest[]
+    --
+    +runUnitTests(): Promise<TestResult[]>
+    +runIntegrationTests(): Promise<TestResult[]>
+    +setupMockDependencies(): void
+}
+
+class FrontendTestSuite <<test>> {
+    +componentTests: ComponentTest[]
+    +pageTests: PageTest[]
+    +serviceTests: ServiceTest[]
+    +utilityTests: UtilityTest[]
+    --
+    +runComponentTests(): Promise<TestResult[]>
+    +runRenderTests(): Promise<TestResult[]>
+    +setupReactTestingLibrary(): void
+    +mockDOMAPIs(): void
+}
+
+' Individual test classes
+abstract class TestCase <<test>> {
+    +name: string
+    +filePath: string
+    +suite: TestSuite
+    +timeout: number
+    +status: TestStatus
+    --
+    +setup(): Promise<void>
+    +execute(): Promise<TestResult>
+    +teardown(): Promise<void>
+    +skip(): void
+    +only(): void
+}
+
+class ComponentTest <<test>> {
+    +component: React.Component
+    +props: any
+    +wrapper: ReactWrapper
+    --
+    +render(): ReactWrapper
+    +fireEvent(event: Event): void
+    +findByTestId(id: string): HTMLElement
+    +expectToBeInDocument(): void
+}
+
+class ServiceTest <<test>> {
+    +service: any
+    +dependencies: any[]
+    +mocks: Mock[]
+    --
+    +mockDependencies(): void
+    +setupService(): void
+    +testServiceMethods(): Promise<void>
+    +verifyMockCalls(): void
+}
+
+class RouteTest <<test>> {
+    +route: string
+    +handler: Function
+    +request: MockRequest
+    +response: MockResponse
+    --
+    +setupExpressApp(): void
+    +sendRequest(): Promise<Response>
+    +expectStatusCode(code: number): void
+    +expectResponseBody(body: any): void
+}
+
+' Coverage classes
+abstract class CoverageProvider <<coverage>> {
+    +name: string
+    +options: CoverageOptions
+    +reports: CoverageReport[]
+    --
+    +initialize(): Promise<void>
+    +collect(): Promise<CoverageData>
+    +generateReport(): Promise<CoverageReport>
+    +cleanup(): Promise<void>
+}
+
+class V8CoverageProvider <<coverage>> {
+    +inspector: Inspector
+    +session: InspectorSession
+    --
+    +startProfiling(): void
+    +stopProfiling(): Promise<CoverageData>
+    +takePreciseCoverage(): Promise<CoverageData>
+    +convertV8ToIstanbul(): IstanbulCoverage
+}
+
+class CoverageReport <<coverage>> {
+    +lines: CoverageMetrics
+    +functions: CoverageMetrics
+    +branches: CoverageMetrics
+    +statements: CoverageMetrics
+    +files: FileCoverage[]
+    --
+    +calculatePercentages(): void
+    +generateHTML(): string
+    +generateLCOV(): string
+    +generateJSON(): string
+    +merge(other: CoverageReport): CoverageReport
+}
+
+class CoverageMerger <<coverage>> {
+    +inputFiles: string[]
+    +outputFile: string
+    +format: string[]
+    --
+    +loadCoverageFiles(): Promise<CoverageData[]>
+    +mergeCoverageData(): Promise<CoverageData>
+    +generateReports(): Promise<void>
+    +cleanupTempFiles(): void
+}
+
+' Test setup and utilities
+class TestSetup <<utility>> {
+    +setupFiles: string[]
+    +globalSetup: Function[]
+    +globalTeardown: Function[]
+    --
+    +loadSetupFiles(): Promise<void>
+    +setupGlobalMocks(): void
+    +setupDOMMatchers(): void
+    +configureCleanup(): void
+}
+
+class MockFactory <<utility>> {
+    +mocks: Map<string, Mock>
+    +spies: Map<string, Spy>
+    --
+    +createMock(name: string): Mock
+    +createSpy(name: string): Spy
+    +mockModule(path: string): MockedModule
+    +restoreAllMocks(): void
+    +clearAllMocks(): void
+}
+
+class TestReporter <<utility>> {
+    +results: TestResult[]
+    +format: string
+    +outputPath: string
+    --
+    +generateSummary(): TestSummary
+    +printResults(): void
+    +writeToFile(): Promise<void>
+    +formatDuration(ms: number): string
+}
+
+' External dependencies
+class VitestFramework <<external>> {
+    +version: string
+    +runner: TestRunner
+    +reporter: TestReporter
+    --
+    +run(config: VitestConfig): Promise<void>
+    +watch(config: VitestConfig): Promise<void>
+    +runUI(config: VitestConfig): Promise<void>
+}
+
+class ReactTestingLibrary <<external>> {
+    +render: Function
+    +screen: Screen
+    +fireEvent: FireEvent
+    +waitFor: Function
+    --
+    +cleanup(): void
+    +configure(options: RTLOptions): void
+}
+
+class JestDOM <<external>> {
+    +matchers: CustomMatchers
+    --
+    +extend(expect: ExpectStatic): void
+    +toBeInTheDocument(): boolean
+    +toHaveClass(className: string): boolean
+    +toBeVisible(): boolean
+}
+
+class NYCCoverageMerger <<external>> {
+    +configFile: string
+    +reportDir: string
+    +tempDir: string
+    --
+    +merge(files: string[]): Promise<void>
+    +report(formats: string[]): Promise<void>
+    +instrument(code: string): string
+}
+
+' Relationships
+VitestConfig <|-- RootVitestConfig
+VitestConfig <|-- BackendVitestConfig
+VitestConfig <|-- FrontendVitestConfig
+
+TestEnvironment <|-- NodeTestEnvironment
+TestEnvironment <|-- JSDOMTestEnvironment
+
+TestSuite <|-- BackendTestSuite
+TestSuite <|-- FrontendTestSuite
+
+TestCase <|-- ComponentTest
+TestCase <|-- ServiceTest
+TestCase <|-- RouteTest
+
+CoverageProvider <|-- V8CoverageProvider
+
+RootVitestConfig --> BackendVitestConfig : "manages"
+RootVitestConfig --> FrontendVitestConfig : "manages"
+
+BackendVitestConfig --> NodeTestEnvironment : "uses"
+FrontendVitestConfig --> JSDOMTestEnvironment : "uses"
+
+BackendTestSuite --> BackendVitestConfig : "configured by"
+FrontendTestSuite --> FrontendVitestConfig : "configured by"
+
+TestSuite --> TestCase : "contains"
+TestSuite --> CoverageProvider : "uses"
+
+BackendTestSuite --> ServiceTest : "runs"
+BackendTestSuite --> RouteTest : "runs"
+FrontendTestSuite --> ComponentTest : "runs"
+
+CoverageProvider --> CoverageReport : "generates"
+CoverageMerger --> CoverageReport : "merges"
+
+FrontendVitestConfig --> TestSetup : "uses"
+TestSuite --> MockFactory : "uses"
+TestSuite --> TestReporter : "reports to"
+
+VitestFramework --> VitestConfig : "loads"
+VitestFramework --> TestSuite : "executes"
+
+JSDOMTestEnvironment --> ReactTestingLibrary : "uses"
+TestSetup --> JestDOM : "extends with"
+CoverageMerger --> NYCCoverageMerger : "delegates to"
+
+note top of RootVitestConfig
+Multi-project workspace configuration
+Orchestrates frontend & backend testing
+end note
+
+note right of TestSetup
+Configures test environment
+Loads setup files and mocks
+Extends expect with custom matchers
+end note
+
+note bottom of CoverageMerger
+Merges coverage from multiple projects
+Generates unified HTML/LCOV reports
+Uses nyc for Istanbul format compatibility
+end note
+
+note left of JSDOMTestEnvironment
+Simulates browser environment
+Provides DOM APIs for component testing
+Integrates with React Testing Library
+end note
+
+@enduml

@@ -1,0 +1,272 @@
+@startuml Vitest Testing Framework Object Diagram
+!theme plain
+skinparam defaultFontSize 11
+skinparam objectFontSize 10
+skinparam noteFontSize 9
+
+' Color scheme for different object types
+skinparam object {
+    BackgroundColor LightBlue
+    BorderColor DarkBlue
+}
+
+skinparam object<<config>> {
+    BackgroundColor LightYellow
+    BorderColor Orange
+}
+
+skinparam object<<test>> {
+    BackgroundColor LightGreen
+    BorderColor DarkGreen
+}
+
+skinparam object<<coverage>> {
+    BackgroundColor LightPink
+    BorderColor Red
+}
+
+skinparam object<<dependency>> {
+    BackgroundColor LightGray
+    BorderColor DarkGray
+}
+
+skinparam object<<environment>> {
+    BackgroundColor LightCyan
+    BorderColor DarkCyan
+}
+
+title Vitest Testing Framework Runtime Object Instance
+
+' Root configuration object
+object "rootConfig: VitestConfig" as rootConfig <<config>> {
+    test.projects = "./apps/frontend/vitest.config.ts, ./apps/backend/vitest.config.ts"
+    configFile = "vitest.config.ts"
+    root = "/mnt/d/gitProjekte/gitray"
+}
+
+' Backend configuration object
+object "backendConfig: VitestConfig" as backendConfig <<config>> {
+    test.globals = true
+    test.environment = "node"
+    test.include = "**/*.{test,spec}.{ts,js}"
+    test.exclude = "node_modules, dist, coverage"
+    test.testTimeout = 10000
+    test.coverage.provider = "v8"
+    test.coverage.include = "src/**"
+    test.coverage.extension = ".ts"
+    resolve.alias = "@gitray/shared-types -> ../../packages/shared-types/src"
+}
+
+' Frontend configuration object
+object "frontendConfig: VitestConfig" as frontendConfig <<config>> {
+    test.globals = true
+    test.environment = "jsdom"
+    test.setupFiles = "./src/test-setup.ts"
+    test.include = "**/*.{test,spec}.{ts,tsx}"
+    test.exclude = "node_modules, dist, coverage"
+    test.css = false
+    test.coverage.provider = "v8"
+    test.coverage.include = "src/**"
+    test.coverage.extension = ".ts, .tsx"
+    plugins = "react()"
+    resolve.alias = "@gitray/shared-types -> ../../packages/shared-types/src"
+}
+
+' Test environment objects
+object "backendEnv: NodeTestEnvironment" as backendEnv <<environment>> {
+    name = "node"
+    global = NodeJS.Global
+    console = console
+    setTimeout = setTimeout
+    clearTimeout = clearTimeout
+}
+
+object "frontendEnv: JSDOMTestEnvironment" as frontendEnv <<environment>> {
+    name = "jsdom"
+    window = Window
+    document = Document
+    localStorage = Storage
+    sessionStorage = Storage
+    navigator = Navigator
+    location = Location
+}
+
+' Test suite objects
+object "backendTestSuite: TestSuite" as backendTestSuite <<test>> {
+    name = "backend"
+    files = "index.test.ts, aggregateCommits.test.ts, middlewares/errorHandler.test.ts, routes/commitRoutes.test.ts, routes/healthRoutes.test.ts, routes/repositoryRoutes.test.ts, services/gitService.test.ts, services/cache.test.ts, utils/cleanupScheduler.test.ts, utils/gracefulShutdown.test.ts"
+    passed = 42
+    failed = 0
+    skipped = 3
+    duration = 2.5s
+}
+
+object "frontendTestSuite: TestSuite" as frontendTestSuite <<test>> {
+    name = "frontend"
+    files = "App.test.tsx, main.test.tsx, components/ActivityHeatmap.test.tsx, components/CommitList.test.tsx, components/RiveLoader.test.tsx, components/RiveLogo.test.tsx, pages/MainPage.test.tsx, services/api.test.tsx, services/apiExtended.test.tsx, utils/dateUtils.test.tsx"
+    passed = 38
+    failed = 0
+    skipped = 2
+    duration = 3.1s
+}
+
+' Coverage objects
+object "backendCoverage: CoverageReport" as backendCoverage <<coverage>> {
+    provider = "v8"
+    outputFile = "apps/backend/coverage/coverage-final.json"
+    lines_total = 245
+    lines_covered = 198
+    lines_pct = 80.8
+    functions_total = 87
+    functions_covered = 74
+    functions_pct = 85.1
+    branches_total = 56
+    branches_covered = 45
+    branches_pct = 80.4
+    statements_total = 245
+    statements_covered = 198
+    statements_pct = 80.8
+}
+
+object "frontendCoverage: CoverageReport" as frontendCoverage <<coverage>> {
+    provider = "v8"
+    outputFile = "apps/frontend/coverage/coverage-final.json"
+    lines_total = 189
+    lines_covered = 156
+    lines_pct = 82.5
+    functions_total = 64
+    functions_covered = 58
+    functions_pct = 90.6
+    branches_total = 42
+    branches_covered = 38
+    branches_pct = 90.5
+    statements_total = 189
+    statements_covered = 156
+    statements_pct = 82.5
+}
+
+object "mergedCoverage: CoverageReport" as mergedCoverage <<coverage>> {
+    outputFile = ".nyc_output/out.json"
+    reportDir = "./coverage"
+    formats = "html, lcov, text"
+    lines_total = 434
+    lines_covered = 354
+    lines_pct = 81.6
+    functions_total = 151
+    functions_covered = 132
+    functions_pct = 87.4
+    branches_total = 98
+    branches_covered = 83
+    branches_pct = 84.7
+    statements_total = 434
+    statements_covered = 354
+    statements_pct = 81.6
+}
+
+' Test setup object
+object "testSetup: TestSetup" as testSetup <<test>> {
+    setupFile = "apps/frontend/src/test-setup.ts"
+    imports = "@testing-library/jest-dom"
+    cleanup = "afterEach(() => cleanup())"
+    windowMatchMedia = "vi.fn().mockImplementation(...)"
+    windowResizeObserver = "vi.fn().mockImplementation(...)"
+}
+
+' External dependency objects
+object "vitest: VitestFramework" as vitest <<dependency>> {
+    version = "^3.2.3"
+    type = "testing-framework"
+    features = "globals, watch, coverage, ui"
+}
+
+object "vitestUI: VitestUI" as vitestUI <<dependency>> {
+    version = "^3.2.3"
+    type = "ui-interface"
+    port = 51204
+    url = "http://localhost:51204/__vitest__/"
+}
+
+object "coverageV8: CoverageProvider" as coverageV8 <<dependency>> {
+    version = "^3.2.3"
+    type = "coverage-provider"
+    engine = "v8"
+    formats = "json, html, lcov, text"
+}
+
+object "nyc: CoverageMerger" as nyc <<dependency>> {
+    version = "^17.1.0"
+    type = "coverage-merger"
+    inputDir = ".nyc_output"
+    outputDir = "./coverage"
+}
+
+object "testingLibrary: TestingUtility" as testingLibrary <<dependency>> {
+    package = "@testing-library/react"
+    features = "render, screen, fireEvent, waitFor"
+    environment = "jsdom"
+}
+
+object "jestDom: DOMMatchers" as jestDom <<dependency>> {
+    package = "@testing-library/jest-dom"
+    matchers = "toBeInTheDocument, toHaveClass, toBeVisible"
+    extends = "expect"
+}
+
+' Package.json script objects
+object "testScripts: PackageScripts" as testScripts {
+    "test" = "vitest run"
+    "test:ui" = "vitest --ui"
+    "test:frontend" = "vitest run --project frontend"
+    "test:backend" = "vitest run --project backend"
+    "test:watch" = "vitest"
+    "test:coverage" = "pnpm run clean:coverage-output && ..."
+}
+
+' Relationships
+rootConfig --> backendConfig : "projects backend"
+rootConfig --> frontendConfig : "projects frontend"
+
+backendConfig --> backendEnv : "environment"
+frontendConfig --> frontendEnv : "environment"
+
+backendConfig --> backendTestSuite : "executes"
+frontendConfig --> frontendTestSuite : "executes"
+
+frontendConfig --> testSetup : "setupFiles"
+
+backendTestSuite --> backendCoverage : "generates"
+frontendTestSuite --> frontendCoverage : "generates"
+
+backendCoverage --> mergedCoverage : "merges into"
+frontendCoverage --> mergedCoverage : "merges into"
+
+rootConfig --> vitest : "uses"
+frontendConfig --> vitestUI : "provides"
+backendConfig --> coverageV8 : "coverage.provider"
+frontendConfig --> coverageV8 : "coverage.provider"
+
+mergedCoverage --> nyc : "processed by"
+
+frontendEnv --> testingLibrary : "uses"
+testSetup --> jestDom : "imports"
+
+testScripts --> rootConfig : "executes"
+
+note top of rootConfig
+Multi-project workspace configuration
+Orchestrates frontend & backend testing
+end note
+
+note right of testSetup
+Configures JSDOM environment
+Mocks browser APIs
+Sets up cleanup hooks
+end note
+
+note bottom of mergedCoverage
+Unified coverage across projects
+Multiple output formats
+Workspace-level reporting
+end note
+
+@enduml

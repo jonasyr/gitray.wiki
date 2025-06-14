@@ -1,0 +1,207 @@
+@startuml Vitest Testing Framework Activity Diagram
+!theme plain
+skinparam defaultFontSize 11
+skinparam activityFontSize 10
+skinparam noteFontSize 9
+
+' Color scheme for different activity types
+skinparam activity {
+    BackgroundColor LightBlue
+    BorderColor DarkBlue
+    FontColor Black
+}
+
+skinparam activity<<config>> {
+    BackgroundColor LightYellow
+    BorderColor Orange
+}
+
+skinparam activity<<test>> {
+    BackgroundColor LightGreen
+    BorderColor DarkGreen
+}
+
+skinparam activity<<coverage>> {
+    BackgroundColor LightPink
+    BorderColor Red
+}
+
+skinparam activity<<background>> {
+    BackgroundColor LightGray
+    BorderColor DarkGray
+}
+
+title Vitest Testing Framework Execution Flow
+
+start
+
+:Developer triggers test command;
+note right: pnpm test, pnpm test:watch, etc.
+
+:Load root vitest.config.ts<<config>>;
+note right
+Multi-project configuration
+References frontend & backend configs
+end note
+
+fork
+    :Load backend/vitest.config.ts<<config>>;
+    note right
+    Node.js environment
+    Include backend test patterns
+    Configure v8 coverage
+    Set up shared-types alias
+    end note
+fork again
+    :Load frontend/vitest.config.ts<<config>>;
+    note right
+    JSDOM environment
+    React plugin enabled
+    Load test-setup.ts
+    Configure DOM mocking
+    end note
+end fork
+
+:Parse project configurations<<config>>;
+
+if (Coverage requested?) then (yes)
+    :Initialize coverage providers<<coverage>>;
+    note right: v8 provider for both projects
+else (no)
+endif
+
+fork
+    :Scan backend test files<<test>>;
+    note right
+    **/*.{test,spec}.{ts,js}
+    __tests__/**/*.test.ts
+    end note
+    
+    :Execute backend tests<<test>>;
+    fork
+        :Run unit tests<<test>>;
+        :Test services (gitService, cache)<<test>>;
+    fork again
+        :Test routes (commit, health, repository)<<test>>;
+    fork again
+        :Test middlewares (errorHandler)<<test>>;
+    fork again
+        :Test utilities (cleanup, shutdown)<<test>>;
+    end fork
+    
+    if (Backend tests pass?) then (yes)
+        if (Coverage enabled?) then (yes)
+            :Generate backend coverage<<coverage>>;
+            :Save coverage-final.json<<coverage>>;
+        else (no)
+        endif
+    else (no)
+        :Report backend test failures;
+        stop
+    endif
+
+fork again
+    :Scan frontend test files<<test>>;
+    note right
+    **/*.{test,spec}.{ts,tsx}
+    __tests__/**/*.test.tsx
+    end note
+    
+    :Setup test environment<<background>>;
+    :Load test-setup.ts<<background>>;
+    note right
+    Initialize @testing-library/jest-dom
+    Mock window.matchMedia
+    Setup cleanup after each test
+    end note
+    
+    :Execute frontend tests<<test>>;
+    fork
+        :Test React components<<test>>;
+        :Test ActivityHeatmap, CommitList, etc.<<test>>;
+    fork again
+        :Test pages (MainPage)<<test>>;
+    fork again
+        :Test services (api, apiExtended)<<test>>;
+    fork again
+        :Test utilities (dateUtils)<<test>>;
+    fork again
+        :Test main App component<<test>>;
+    end fork
+    
+    if (Frontend tests pass?) then (yes)
+        if (Coverage enabled?) then (yes)
+            :Generate frontend coverage<<coverage>>;
+            :Save coverage-final.json<<coverage>>;
+        else (no)
+        endif
+    else (no)
+        :Report frontend test failures;
+        stop
+    endif
+end fork
+
+:Aggregate test results;
+label aggregateResults
+
+if (All tests pass?) then (yes)
+    if (Coverage workflow requested?) then (yes)
+        :Clean previous coverage output<<coverage>>;
+        :Copy frontend coverage to .nyc_output<<coverage>>;
+        :Copy backend coverage to .nyc_output<<coverage>>;
+        :Merge coverage files with nyc<<coverage>>;
+        note right
+        nyc merge .nyc_output .nyc_output/out.json
+        end note
+        :Generate unified coverage report<<coverage>>;
+        note right
+        HTML, LCOV, and text formats
+        Output to ./coverage directory
+        end note
+    else (no)
+    endif
+    
+    if (Watch mode active?) then (yes)
+        :Watch for file changes<<background>>;
+        label watchFiles
+        note right
+        Monitor test files and source files
+        Re-run affected tests on changes
+        end note
+        :File changed?;
+        if (yes) then
+            :Re-run affected tests<<test>>;
+            goto aggregateResults;
+        else (no)
+            goto watchFiles;
+        endif
+    else (no)
+    endif
+    
+    :Display test summary;
+    note right
+    Pass/fail counts
+    Execution time
+    Coverage percentages (if enabled)
+    end note
+    
+else (no)
+    :Display test failures;
+    :Exit with error code;
+    stop
+endif
+
+if (UI mode active?) then (yes)
+    :Launch interactive UI<<background>>;
+    note right
+    @vitest/ui provides web interface
+    Test filtering and debugging
+    Real-time test execution
+    end note
+else (no)
+endif
+
+:Clean up test environment<<background>>;
+stop
+
+@enduml
