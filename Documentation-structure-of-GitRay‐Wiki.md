@@ -20,10 +20,6 @@
 **Overview of {{the feature/component}}:**
 - `...`
 
-**{{feature/component}} is a result of these Issues:**
-- `#"Issue-Nr" ("Issuename")`
-- `...`
-
 ## Implementation
 
 `What does this feature/component exactliy? What is the trigger of this feature/component? What happens with the GUI? What happens in the background/Backend?`
