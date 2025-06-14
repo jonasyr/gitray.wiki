@@ -88,7 +88,7 @@
 
 ### Package diagram
 
-![MainPage Package Diagram](images/MainPage%20Package%20Diagram.png)
+![MainPage Package Diagram](images/MainPage%20Package%20Diagram.svg)
 
 ### Activity diagram
 

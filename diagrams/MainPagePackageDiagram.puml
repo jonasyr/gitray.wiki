@@ -2,86 +2,144 @@
 !theme plain
 skinparam packageStyle rectangle
 skinparam linetype ortho
+skinparam defaultFontSize 12
+skinparam packageFontSize 14
+skinparam componentFontSize 11
+skinparam noteFontSize 10
+skinparam minClassWidth 100
+skinparam packageBorderThickness 2
+skinparam componentBorderThickness 1
+skinparam backgroundColor white
+skinparam packageBackgroundColor #F0F0F0
+skinparam componentBackgroundColor #FFFFFF
+skinparam packageBorderColor #333333
+skinparam componentBorderColor #666666
+skinparam arrowColor #333333
+skinparam arrowThickness 2
+skinparam nodesep 50
+skinparam ranksep 60
+skinparam padding 10
 
-package "Frontend Application" {
-  package "Pages" {
-    [MainPage]
+package "Frontend Application" #LightBlue {
+  
+  package "Pages" #LightGreen {
+    component [MainPage] #White
   }
   
-  package "Components" {
-    [RepoInput]
-    [CommitList]
-    [ActivityHeatmap]
-    [RiveLoader]
-    [RiveLogo]
+  package "Services" #LightCyan {
+    component [API Service] #White
   }
   
-  package "Services" {
-    [API Service]
+  package "Components" #LightYellow {
+    component [RepoInput] #White
+    component [CommitList] #White  
+    component [ActivityHeatmap] #White
+    [RepoInput] -[hidden]right- [CommitList]
+    [CommitList] -[hidden]right- [ActivityHeatmap]
   }
   
-  package "Types" {
-    [Local Types]
+  package "Animation Components" #Moccasin {
+    component [RiveLoader] #White
+    component [RiveLogo] #White
+    [RiveLoader] -[hidden]right- [RiveLogo]
+  }
+  
+  package "Types" #Lavender {
+    component [Local Types] #White
   }
 }
 
-package "Shared Packages" {
-  package "@gitray/shared-types" {
-    [Commit Interface]
-    [TimePeriod Type]
-    [CommitFilterOptions]
-    [CommitHeatmapData]
+package "Shared Types" #LightGray {
+  package "@gitray/shared-types" #MistyRose {
+    component [Commit Interface] #White
+    component [CommitHeatmapData] #White
+    [Commit Interface] -[hidden]down- [CommitHeatmapData]
+    
+    component [TimePeriod Type] #White  
+    component [CommitFilterOptions] #White
+    [TimePeriod Type] -[hidden]down- [CommitFilterOptions]
   }
 }
 
-package "External Libraries" {
-  [React]
-  [React Hooks]
-  [Axios]
-  [Rive]
+package "React Ecosystem" #Wheat {
+  component [React] #White
+  component [React Hooks] #White
+  [React] -[hidden]right- [React Hooks]
 }
 
-package "Backend API" {
-  [Repository Endpoint]
-  [Heatmap Endpoint]
+package "External Libraries" #PaleGreen {
+  component [Axios] #White
+  component [Rive] #White
+  [Axios] -[hidden]right- [Rive]
 }
 
-' Dependencies
-[MainPage] --> [RepoInput] : uses
-[MainPage] --> [CommitList] : uses
-[MainPage] --> [ActivityHeatmap] : uses
-[MainPage] --> [RiveLoader] : uses
-[MainPage] --> [RiveLogo] : uses
-[MainPage] --> [API Service] : calls getRepositoryFullData
-[MainPage] --> [React] : extends React.FC
-[MainPage] --> [React Hooks] : useState
+package "Backend API" #LightSalmon {
+  component [Repository Endpoint] #White
+  component [Heatmap Endpoint] #White
+  [Repository Endpoint] -[hidden]right- [Heatmap Endpoint]
+}
 
-[API Service] --> [Axios] : HTTP requests
-[API Service] --> [Repository Endpoint] : POST /api/repositories
-[API Service] --> [Heatmap Endpoint] : GET /api/heatmap
+' === LAYOUT HINTS ===
+"Frontend Application" -[hidden]down- "Shared Types"
+"React Ecosystem" -[hidden]right- "External Libraries" 
+"External Libraries" -[hidden]right- "Backend API"
 
-[MainPage] --> [Commit Interface] : uses for state typing
-[CommitList] --> [Commit Interface] : receives as props
-[ActivityHeatmap] --> [Commit Interface] : receives as props
-[API Service] --> [Commit Interface] : returns in response
-[API Service] --> [TimePeriod Type] : uses for parameters
-[API Service] --> [CommitHeatmapData] : returns in response
+' === MAIN PAGE CONNECTIONS ===
+' Component usage
+[MainPage] -down-> [RepoInput] 
+[MainPage] -down-> [CommitList] 
+[MainPage] -down-> [ActivityHeatmap]
+[MainPage] -down-> [RiveLoader]
+[MainPage] -down-> [RiveLogo]
 
-[RiveLoader] --> [Rive] : animation engine
-[RiveLogo] --> [Rive] : animation engine
+' Service connection
+[MainPage] ..> [API Service] : calls getRepositoryFullData
 
-note right of [MainPage]
-  Main orchestrator component
-  - Manages repository state
-  - Handles user interactions
-  - Controls view switching
-  - Error handling
+' React framework
+[MainPage] -up-> [React] : extends React.FC
+[MainPage] -up-> [React Hooks] : useState
+
+' === SERVICE CONNECTIONS ===
+[API Service] -right-> [Axios] : HTTP client
+[API Service] -down-> [Repository Endpoint] : POST /api/repositories  
+[API Service] -down-> [Heatmap Endpoint] : GET /api/heatmap
+
+' === TYPE DEPENDENCIES ===
+[MainPage] ..> [Commit Interface] : state typing
+[CommitList] ..> [Commit Interface] : props
+[ActivityHeatmap] ..> [Commit Interface] : props
+[API Service] ..> [Commit Interface] : response type
+[API Service] ..> [TimePeriod Type] : parameters
+[API Service] ..> [CommitHeatmapData] : response type
+
+' === ANIMATION CONNECTIONS ===
+[RiveLoader] -up-> [Rive] : engine
+[RiveLogo] -up-> [Rive] : engine
+
+note as N1 #LightYellow
+  **MainPage Component**
+  • Main orchestrator
+  • Manages repository state
+  • Handles user interactions  
+  • Controls view switching
+  • Error handling
 end note
+N1 .. [MainPage]
 
-note right of [API Service]
-  Optimized endpoint that fetches
-  both commits and heatmap data
-  in a single request
+note as N2 #LightCyan
+  **API Service**
+  Optimized endpoint that
+  fetches both commits and
+  heatmap data in one request
 end note
+N2 .. [API Service]
+
+note as N3 #PaleGreen
+  **Animation System**
+  Rive library provides
+  smooth loading animations
+  and interactive logos
+end note
+N3 .. [Rive]
 
 @enduml
