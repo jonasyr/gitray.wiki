@@ -87,8 +87,8 @@
 3. File name and project path: `gitray/apps/frontend/src/test-setup.ts` - Frontend test setup with DOM mocking
 4. File name and project path: `gitray/apps/backend/__tests__/**/*.test.ts` - Backend test files
 5. File name and project path: `gitray/apps/frontend/__tests__/**/*.test.tsx` - Frontend test files with React components
-6. File name and project path: `package.json` - Backend-specific dependencies
-7. File name and project path: `package.json` - Frontend-specific dependencies
+6. File name and project path: `gitray/apps/backend/package.json` - Backend-specific dependencies
+7. File name and project path: `gitray/apps/frontend/package.json` - Frontend-specific dependencies
 8. File name and project path: `gitray/packages/shared-types/src/index.ts` - Shared types package with alias resolution
 
 ### Technology
