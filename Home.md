@@ -10,7 +10,7 @@
 
 ## Documentation of the components
 
-- `Document-Link`
+- [MainPage Component](https://github.com/jonasyr/gitray/wiki/MainPage-Component)
 
 ## Documentation of the features
 
