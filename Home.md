@@ -26,4 +26,4 @@
 
 ## Documentation of the features
 
-- `Document-Link`
+- [Vitest Testing Framework](https://github.com/jonasyr/gitray/wiki/Vitest-Testing-Framework)
