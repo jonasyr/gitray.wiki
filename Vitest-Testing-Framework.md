@@ -34,6 +34,27 @@
 - Supports TypeScript out of the box with proper type checking and path aliases.
 - Features UI mode for interactive test running and debugging.
 
+**Test Commands:**
+```bash
+# Run all tests
+pnpm test
+
+# Run frontend tests only
+pnpm test:frontend
+
+# Run backend tests only
+pnpm test:backend
+
+# Run tests in watch mode
+pnpm test:watch
+
+# Run tests with coverage
+pnpm test:coverage
+
+# Run tests with UI
+pnpm test:ui
+```
+
 ## Implementation
 
 **What does this feature exactly do:**
