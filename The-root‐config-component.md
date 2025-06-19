@@ -17,6 +17,11 @@
 - [Structure](#structure)
     - [Project path and file name](#project-path-and-file-name)
     - [Related files](#related-files)
+- [UML-Diagrams](#uml-diagrams)
+    - [Package diagram](#package-diagram)
+    - [Activity diagram](#activity-diagram)
+    - [Object diagram](#object-diagram)
+    - [Class diagram](#class-diagram)
 
 ## Description
 
@@ -82,3 +87,25 @@
 6. File name and project path: `tsconfig.json` - `/tsconfig.json`
 7. File name and project path: `vitest.config.ts` - `/vitest.config.ts`
 8. File name and project path: `@gitray/shared-types` - `/packages/shared-types/`
+
+## UML-Diagrams
+
+### Package diagram
+
+```plantuml
+```
+
+### Activity diagram
+
+```plantuml
+```
+
+### Object diagram
+
+```plantuml
+```
+
+### Class diagram
+
+```plantuml
+```
