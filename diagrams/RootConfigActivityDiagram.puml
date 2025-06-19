@@ -1,25 +1,37 @@
 @startuml Root Config Activity Diagram
 !theme plain
 skinparam defaultFontSize 11
-skinparam activityDiagramTitleFontSize 14
+skinparam activityFontSize 10
+skinparam noteFontSize 9
+skinparam backgroundColor white
+skinparam activityBackgroundColor #E6F3FF
+skinparam activityBorderColor #4A90E2
+skinparam activityStartColor #5CB85C
+skinparam activityEndColor #D9534F
+skinparam activityDiamondBackgroundColor #FFF2CC
+skinparam activityDiamondBorderColor #F39C12
+skinparam noteBackgroundColor #FCF3CF
+skinparam noteBorderColor #F4D03F
+skinparam arrowColor #34495E
+skinparam arrowThickness 2
 
 title Root Config Activity Diagram - GitRay Development Workflow
 
 start
 
-:Developer starts development;
+#LightBlue:Developer starts development;
 
 if (First time setup?) then (yes)
-  :Install dependencies;
-  :Run **pnpm install**;
-  :Setup Husky hooks;
-  :Run **pnpm prepare**;
+  #LightGreen:Install dependencies;
+  #LightGreen:Run **pnpm install**;
+  #Orange:Setup Husky hooks;
+  #Orange:Run **pnpm prepare**;
 else (no)
 endif
 
-:Choose development mode;
+#LightCyan:Choose development mode;
 
-:Start development environment;
+#Wheat:Start development environment;
 note right
   Development options:
   - Full stack: pnpm dev
@@ -28,9 +40,9 @@ note right
   - Quick start: pnpm quick
 end note
 
-:Developer writes code;
+#LightYellow:Developer writes code;
 
-note right
+note right #FCF3CF
   Code changes trigger:
   - TypeScript compilation
   - Hot module replacement
@@ -38,24 +50,24 @@ note right
 end note
 
 if (Code formatting needed?) then (yes)
-  :Run **pnpm format**;
-  :Prettier formats all files;
+  #Lavender:Run **pnpm format**;
+  #Lavender:Prettier formats all files;
 endif
 
 if (Linting issues?) then (yes)
-  :Run **pnpm lint**;
+  #PaleGreen:Run **pnpm lint**;
   if (Auto-fixable?) then (yes)
-    :Run **pnpm lint:fix**;
-    :ESLint fixes issues;
+    #PaleGreen:Run **pnpm lint:fix**;
+    #PaleGreen:ESLint fixes issues;
   else (no)
-    :Manual fix required;
-    :Developer fixes issues;
+    #MistyRose:Manual fix required;
+    #MistyRose:Developer fixes issues;
   endif
 endif
 
-:Developer commits changes;
+#LightSalmon:Developer commits changes;
 
-note right
+note right #FCF3CF
   Pre-commit hooks trigger:
   1. Husky validation
   2. Lint-staged execution
@@ -64,17 +76,17 @@ note right
 end note
 
 if (Pre-commit checks pass?) then (no)
-  :Fix linting/formatting issues;
+  #MistyRose:Fix linting/formatting issues;
   detach
 else (yes)
 endif
 
-:Commit successful;
+#LightGreen:Commit successful;
 
 if (Run tests?) then (yes)
-  :Choose test scope;
-  :Run appropriate tests;
-  note right
+  #LightCyan:Choose test scope;
+  #LightCyan:Run appropriate tests;
+  note right #E8F5E8
     Test options:
     - All: pnpm test
     - Frontend: pnpm test:frontend
@@ -84,33 +96,33 @@ if (Run tests?) then (yes)
   end note
   
   if (Tests pass?) then (no)
-    :Fix failing tests;
+    #MistyRose:Fix failing tests;
     detach
   else (yes)
   endif
 endif
 
 if (Ready for production?) then (yes)
-  :Clean previous builds;
-  :Run **pnpm clean**;
-  :Remove dist folders;
-  :Clear caches;
+  #Orange:Clean previous builds;
+  #Orange:Run **pnpm clean**;
+  #Orange:Remove dist folders;
+  #Orange:Clear caches;
   
-  :Build applications;
-  :Run **pnpm build**;
-  :Build shared types first;
-  :Build frontend & backend;
+  #Wheat:Build applications;
+  #Wheat:Run **pnpm build**;
+  #Wheat:Build shared types first;
+  #Wheat:Build frontend & backend;
   
   if (Build successful?) then (no)
-    :Fix build errors;
+    #MistyRose:Fix build errors;
     detach
   else (yes)
   endif
 endif
 
 if (Environment management?) then (yes)
-  :Manage environment;
-  note right
+  #Moccasin:Manage environment;
+  note right #FDF2E9
     Environment options:
     - Status check: pnpm env:status
     - Stop services: pnpm env:stop
@@ -119,22 +131,22 @@ if (Environment management?) then (yes)
 endif
 
 if (Project maintenance?) then (yes)
-  :Choose maintenance type;
-  note right
+  #Lavender:Choose maintenance type;
+  note right #F0E6FF
     Maintenance options:
     - Clean all: pnpm clean:all
     - Rebuild: pnpm rebuild  
     - Clean modules: pnpm clean:node_modules
   end note
-  :Execute maintenance task;
+  #Lavender:Execute maintenance task;
 endif
 
-:Development cycle complete;
+#LightGray:Development cycle complete;
 
 if (Continue development?) then (yes)
-  :Return to development;
+  #LightBlue:Return to development;
 else (no)
-  :End development;
+  #LightGray:End development;
 endif
 
 stop

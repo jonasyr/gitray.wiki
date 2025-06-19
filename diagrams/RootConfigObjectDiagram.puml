@@ -1,13 +1,23 @@
 @startuml Root Config Object Diagram
 !theme plain
-skinparam defaultFontSize 11
-skinparam objectBorderColor Black
-skinparam objectBackgroundColor LightBlue
+skinparam linetype ortho
+skinparam nodesep 100
+skinparam ranksep 100
+skinparam objectBorderThickness 2
+skinparam defaultFontSize 10
+skinparam objectFontSize 9
+skinparam backgroundColor white
+skinparam objectBackgroundColor #F8F9FA
+skinparam objectBorderColor #6C757D
+skinparam noteBackgroundColor #E8F5E8
+skinparam noteBorderColor #28A745
+skinparam arrowColor #495057
+skinparam arrowThickness 2
 
 title Root Config Object Diagram - GitRay Configuration Instance
 
 ' Root Package Configuration Object
-object "gitray:PackageJson" as RootPackage {
+object "gitray:PackageJson" as RootPackage #LightBlue {
   name = "gitray"
   version = "1.0.0"
   type = "module"
@@ -17,14 +27,14 @@ object "gitray:PackageJson" as RootPackage {
 }
 
 ' PNPM Workspace Configuration
-object "workspace:PnpmWorkspace" as Workspace {
+object "workspace:PnpmWorkspace" as Workspace #LightGreen {
   packages = ["apps/*", "packages/*"]
   strategy = "monorepo"
   hoisting = true
 }
 
 ' ESLint Configuration Object
-object "eslint:EslintConfig" as EslintConf {
+object "eslint:EslintConfig" as EslintConf #LightCyan {
   extends = ["@eslint/js", "prettier"]
   parser = "@typescript-eslint/parser"
   plugins = ["react", "jsx-a11y", "react-hooks"]
@@ -32,7 +42,7 @@ object "eslint:EslintConfig" as EslintConf {
 }
 
 ' Prettier Configuration Object
-object "prettier:PrettierConfig" as PrettierConf {
+object "prettier:PrettierConfig" as PrettierConf #LightYellow {
   semi = true
   singleQuote = true
   tabWidth = 2
@@ -41,7 +51,7 @@ object "prettier:PrettierConfig" as PrettierConf {
 }
 
 ' TypeScript Configuration Object
-object "typescript:TsConfig" as TsConf {
+object "typescript:TsConfig" as TsConf #Wheat {
   target = "ES2022"
   module = "ESNext"
   moduleResolution = "bundler"
@@ -50,7 +60,7 @@ object "typescript:TsConfig" as TsConf {
 }
 
 ' Vitest Configuration Object
-object "vitest:VitestConfig" as VitestConf {
+object "vitest:VitestConfig" as VitestConf #Lavender {
   environment = "jsdom"
   coverage = "v8"
   globals = true
@@ -58,7 +68,7 @@ object "vitest:VitestConfig" as VitestConf {
 }
 
 ' Script Collections
-object "scripts:DevScripts" as DevScripts {
+object "scripts:DevScripts" as DevScripts #Moccasin {
   dev = "pnpm run build:shared-types && pnpm -r run dev"
   "dev:frontend" = "pnpm --filter frontend run dev"
   "dev:backend" = "pnpm --filter backend run dev"
@@ -66,13 +76,13 @@ object "scripts:DevScripts" as DevScripts {
   quick = "./start.sh quick"
 }
 
-object "scripts:BuildScripts" as BuildScripts {
+object "scripts:BuildScripts" as BuildScripts #Orange {
   build = "pnpm run build:shared-types && pnpm run build:apps"
   "build:shared-types" = "pnpm --filter @gitray/shared-types build"
   "build:apps" = "pnpm --filter backend build && pnpm --filter frontend build"
 }
 
-object "scripts:TestScripts" as TestScripts {
+object "scripts:TestScripts" as TestScripts #LightPink {
   test = "vitest run"
   "test:ui" = "vitest --ui"
   "test:frontend" = "vitest run --project frontend"
@@ -80,14 +90,14 @@ object "scripts:TestScripts" as TestScripts {
   "test:coverage" = "coverage pipeline"
 }
 
-object "scripts:LintScripts" as LintScripts {
+object "scripts:LintScripts" as LintScripts #PaleGreen {
   lint = "eslint . --ext .js,.ts,.jsx,.tsx,.cjs,.mjs"
   "lint:fix" = "eslint --fix"
   "lint:md" = "markdownlint-cli2"
   format = "prettier --write ."
 }
 
-object "scripts:CleanScripts" as CleanScripts {
+object "scripts:CleanScripts" as CleanScripts #LightGray {
   clean = "pnpm run clean:dist && pnpm run clean:cache"
   "clean:dist" = "rimraf packages/*/dist apps/*/dist"
   "clean:node_modules" = "find . -type d -name 'node_modules' -exec rm -rf {} +"
@@ -95,14 +105,14 @@ object "scripts:CleanScripts" as CleanScripts {
 }
 
 ' Lint-Staged Configuration
-object "husky:LintStaged" as LintStaged {
+object "husky:LintStaged" as LintStaged #MistyRose {
   "*.{ts,tsx,js,jsx}" = ["eslint --fix", "prettier --write"]
   "*.{md,markdown}" = ["markdownlint-cli2 --fix"]
   "*.{json,yml,yaml}" = ["prettier --write"]
 }
 
 ' Workspace Applications
-object "frontend:App" as Frontend {
+object "frontend:App" as Frontend #LightSalmon {
   name = "frontend"
   private = true
   type = "module"
@@ -110,7 +120,7 @@ object "frontend:App" as Frontend {
   dependencies = "@gitray/shared-types: workspace:*"
 }
 
-object "backend:App" as Backend {
+object "backend:App" as Backend #LightCoral {
   name = "backend"
   type = "module"
   runtime = "Node.js + Express"
@@ -118,7 +128,7 @@ object "backend:App" as Backend {
 }
 
 ' Shared Package
-object "shared:SharedTypes" as SharedTypes {
+object "shared:SharedTypes" as SharedTypes #Gainsboro {
   name = "@gitray/shared-types"
   version = "1.0.0"
   type = "module"
@@ -128,29 +138,29 @@ object "shared:SharedTypes" as SharedTypes {
 }
 
 ' Development Dependencies
-object "devDeps:EslintStack" as EslintStack {
+object "devDeps:EslintStack" as EslintStack #Khaki {
   "@eslint/js" = "^9.27.0"
   "eslint" = "^9.27.0"
   "eslint-config-prettier" = "^10.1.5"
   "typescript-eslint" = "^8.32.1"
 }
 
-object "devDeps:TestingStack" as TestingStack {
+object "devDeps:TestingStack" as TestingStack #Plum {
   "vitest" = "^3.2.3"
   "@vitest/ui" = "^3.2.3"
   "@vitest/coverage-v8" = "^3.2.3"
   "nyc" = "^17.1.0"
 }
 
-object "devDeps:QualityStack" as QualityStack {
-  "prettier" = "^3.5.3"
+object "devDeps:QualityStack" as QualityStack #LightSteelBlue {
+  "prettier" = "^3.5.3"  
   "husky" = "^8.0.0"
   "lint-staged" = "^15.5.2"
   "markdownlint-cli2" = "^0.17.2"
 }
 
 ' Environment Management
-object "env:StartScript" as StartScript {
+object "env:StartScript" as StartScript #PeachPuff {
   file = "./start.sh"
   commands = ["dev", "quick", "status", "stop", "clean"]
   purpose = "Environment lifecycle management"

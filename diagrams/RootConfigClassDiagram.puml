@@ -1,13 +1,27 @@
 @startuml Root Config Class Diagram
 !theme plain
-skinparam defaultFontSize 11
-skinparam classBorderColor Black
-skinparam classBackgroundColor LightBlue
+skinparam linetype ortho
+skinparam nodesep 80
+skinparam ranksep 80
+skinparam defaultFontSize 10
+skinparam classFontSize 11
+skinparam packageFontSize 12
+skinparam backgroundColor white
+skinparam classBackgroundColor #F8F9FA
+skinparam classBorderColor #6C757D
+skinparam abstractBackgroundColor #E9ECEF
+skinparam abstractBorderColor #495057
+skinparam interfaceBackgroundColor #E3F2FD
+skinparam interfaceBorderColor #1976D2
+skinparam enumBackgroundColor #FFF3E0
+skinparam enumBorderColor #F57C00
+skinparam arrowColor #495057
+skinparam arrowThickness 1
 
 title Root Config Class Diagram - GitRay Configuration Architecture
 
 ' Abstract Configuration Base
-abstract class ConfigurationFile {
+abstract class ConfigurationFile #LightGray {
   # filePath: string
   # content: object
   + load(): void
@@ -18,7 +32,7 @@ abstract class ConfigurationFile {
 }
 
 ' Package Configuration
-class PackageJson extends ConfigurationFile {
+class PackageJson #LightBlue {
   - name: string
   - version: string
   - type: string
@@ -38,7 +52,7 @@ class PackageJson extends ConfigurationFile {
 }
 
 ' Workspace Configuration
-class PnpmWorkspace extends ConfigurationFile {
+class PnpmWorkspace #LightGreen {
   - packages: string[]
   - strategy: string
   --
@@ -50,8 +64,8 @@ class PnpmWorkspace extends ConfigurationFile {
   + serialize(): string
 }
 
-' Linting Configuration
-class EslintConfig extends ConfigurationFile {
+' Linting Configuration  
+class EslintConfig #LightCyan {
   - extends: string[]
   - parser: string
   - plugins: string[]
@@ -67,7 +81,7 @@ class EslintConfig extends ConfigurationFile {
 }
 
 ' Formatting Configuration
-class PrettierConfig extends ConfigurationFile {
+class PrettierConfig #LightYellow {
   - semi: boolean
   - singleQuote: boolean
   - tabWidth: number
@@ -81,7 +95,7 @@ class PrettierConfig extends ConfigurationFile {
 }
 
 ' TypeScript Configuration
-class TypeScriptConfig extends ConfigurationFile {
+class TypeScriptConfig #Wheat {
   - compilerOptions: object
   - include: string[]
   - exclude: string[]
@@ -96,7 +110,7 @@ class TypeScriptConfig extends ConfigurationFile {
 }
 
 ' Test Configuration
-class VitestConfig extends ConfigurationFile {
+class VitestConfig #Lavender {
   - test: object
   - coverage: object
   - environment: string
@@ -110,7 +124,7 @@ class VitestConfig extends ConfigurationFile {
 }
 
 ' Script Management
-class ScriptManager {
+class ScriptManager #Moccasin {
   - scripts: Map<string, ScriptCommand>
   - packageJson: PackageJson
   --
@@ -121,7 +135,7 @@ class ScriptManager {
   + listAllScripts(): string[]
 }
 
-class ScriptCommand {
+class ScriptCommand #White {
   - name: string
   - command: string
   - group: string
@@ -134,7 +148,7 @@ class ScriptCommand {
 }
 
 ' Workspace Management
-class WorkspaceManager {
+class WorkspaceManager #PaleGreen {
   - workspace: PnpmWorkspace
   - packages: Map<string, WorkspacePackage>
   - rootPath: string
@@ -147,7 +161,7 @@ class WorkspaceManager {
   + executeInWorkspace(command: string): Promise<void>
 }
 
-class WorkspacePackage {
+class WorkspacePackage #LightSalmon {
   - name: string
   - path: string
   - packageJson: PackageJson
@@ -163,7 +177,7 @@ class WorkspacePackage {
 }
 
 ' Quality Gates
-class QualityGateManager {
+class QualityGateManager #MistyRose {
   - eslintConfig: EslintConfig
   - prettierConfig: PrettierConfig
   - huskyConfig: HuskyConfig
@@ -175,7 +189,7 @@ class QualityGateManager {
   + validateCommit(message: string): boolean
 }
 
-class LintResult {
+class LintResult #White {
   - files: string[]
   - errors: LintError[]
   - warnings: LintWarning[]
@@ -188,7 +202,7 @@ class LintResult {
   + canAutoFix(): boolean
 }
 
-class HuskyConfig extends ConfigurationFile {
+class HuskyConfig #Orange {
   - hooks: Map<string, string>
   --
   + addHook(name: string, command: string): void
@@ -198,7 +212,7 @@ class HuskyConfig extends ConfigurationFile {
   + serialize(): string
 }
 
-class LintStagedConfig extends ConfigurationFile {
+class LintStagedConfig #LightPink {
   - patterns: Map<string, string[]>
   --
   + addPattern(pattern: string, commands: string[]): void
@@ -209,7 +223,7 @@ class LintStagedConfig extends ConfigurationFile {
 }
 
 ' Build Management
-class BuildManager {
+class BuildManager #Khaki {
   - workspace: WorkspaceManager
   - tsConfig: TypeScriptConfig
   - buildOrder: string[]
@@ -223,7 +237,7 @@ class BuildManager {
 }
 
 ' Environment Management
-class EnvironmentManager {
+class EnvironmentManager #LightCoral {
   - processes: Map<string, Process>
   - startScript: string
   --
@@ -236,7 +250,7 @@ class EnvironmentManager {
 }
 
 ' Main Root Configuration Controller
-class RootConfigManager {
+class RootConfigManager #LightSteelBlue {
   - packageJson: PackageJson
   - workspace: WorkspaceManager
   - scriptManager: ScriptManager
@@ -253,7 +267,7 @@ class RootConfigManager {
 }
 
 ' Utility Classes
-class DependencyGraph {
+class DependencyGraph #Gainsboro {
   - nodes: Map<string, PackageNode>
   - edges: Edge[]
   --
@@ -264,7 +278,7 @@ class DependencyGraph {
   + getTopologicalSort(): string[]
 }
 
-class ProcessResult {
+class ProcessResult #White {
   - exitCode: number
   - stdout: string
   - stderr: string

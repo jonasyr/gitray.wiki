@@ -1,125 +1,142 @@
 @startuml Root Config Package Diagram
 !theme plain
-skinparam defaultFontSize 11
 skinparam packageStyle rectangle
 skinparam linetype ortho
+skinparam defaultFontSize 12
+skinparam packageFontSize 14
+skinparam componentFontSize 11
+skinparam noteFontSize 10
+skinparam minClassWidth 100
+skinparam packageBorderThickness 2
+skinparam componentBorderThickness 1
+skinparam backgroundColor white
+skinparam packageBackgroundColor #F0F0F0
+skinparam componentBackgroundColor #FFFFFF
+skinparam packageBorderColor #333333
+skinparam componentBorderColor #666666
+skinparam arrowColor #333333
+skinparam arrowThickness 2
+skinparam nodesep 50
+skinparam ranksep 60
+skinparam padding 10
 
 ' Root Configuration Package
-package "GitRay Root Configuration" as RootConfig {
+package "GitRay Root Configuration" #LightBlue {
     
     ' Core Configuration Files
-    package "Configuration Files" as ConfigFiles {
-        [package.json] as PackageJson
-        [eslint.config.mjs] as EslintConfig
-        [prettier.config.js] as PrettierConfig
-        [pnpm-workspace.yaml] as PnpmWorkspace
-        [tsconfig.json] as TsConfig
-        [vitest.config.ts] as VitestConfig
+    package "Configuration Files" #LightGreen {
+        component [package.json] #White
+        component [eslint.config.mjs] #White
+        component [prettier.config.js] #White
+        component [pnpm-workspace.yaml] #White
+        component [tsconfig.json] #White
+        component [vitest.config.ts] #White
     }
     
     ' Build and Development Tools
-    package "Development Tools" as DevTools {
-        [ESLint] as ESLintTool
-        [Prettier] as PrettierTool
-        [TypeScript] as TypeScriptTool
-        [Vitest] as VitestTool
-        [Husky] as HuskyTool
-        [Lint-Staged] as LintStagedTool
+    package "Development Tools" #LightCyan {
+        component [ESLint] #White
+        component [Prettier] #White
+        component [TypeScript] #White
+        component [Vitest] #White
+        component [Husky] #White
+        component [Lint-Staged] #White
     }
     
     ' Scripts and Automation
-    package "NPM Scripts" as Scripts {
-        [Development Scripts] as DevScripts
-        [Build Scripts] as BuildScripts
-        [Test Scripts] as TestScripts
-        [Lint Scripts] as LintScripts
-        [Clean Scripts] as CleanScripts
-        [Environment Scripts] as EnvScripts
+    package "NPM Scripts" #LightYellow {
+        component [Development Scripts] #White
+        component [Build Scripts] #White
+        component [Test Scripts] #White
+        component [Lint Scripts] #White
+        component [Clean Scripts] #White
+        component [Environment Scripts] #White
     }
 }
 
 ' Workspace Structure
-package "PNPM Workspace" as Workspace {
+package "PNPM Workspace" #Moccasin {
     
-    package "Applications" as Apps {
-        [Frontend App] as Frontend
-        [Backend App] as Backend
+    package "Applications" #Wheat {
+        component [Frontend App] #White
+        component [Backend App] #White
     }
     
-    package "Shared Packages" as SharedPkgs {
-        [@gitray/shared-types] as SharedTypes
+    package "Shared Packages" #Lavender {
+        component [@gitray/shared-types] #White
     }
 }
 
 ' External Dependencies
-package "External Tools" as External {
-    [Node.js Runtime] as NodeJS
-    [PNPM Package Manager] as PNPM
-    [Git Version Control] as Git
-    [Java Runtime (PlantUML)] as Java
-    [Graphviz] as Graphviz
+package "External Tools" #LightGray {
+    component [Node.js Runtime] #White
+    component [PNPM Package Manager] #White
+    component [Git Version Control] #White
+    component [Java Runtime (PlantUML)] #White
+    component [Graphviz] #White
 }
 
 ' Configuration Relationships
-PackageJson --> PnpmWorkspace : "defines workspace"
-PackageJson --> Scripts : "contains scripts"
-EslintConfig --> ESLintTool : "configures"
-PrettierConfig --> PrettierTool : "configures"
-TsConfig --> TypeScriptTool : "configures"
-VitestConfig --> VitestTool : "configures"
+[package.json] --> [pnpm-workspace.yaml] : "defines workspace"
+[package.json] --> [Development Scripts] : "contains scripts"
+[eslint.config.mjs] --> [ESLint] : "configures"
+[prettier.config.js] --> [Prettier] : "configures"
+[tsconfig.json] --> [TypeScript] : "configures"
+[vitest.config.ts] --> [Vitest] : "configures"
 
 ' Tool Dependencies
-ESLintTool --> HuskyTool : "pre-commit hooks"
-PrettierTool --> LintStagedTool : "staged files"
-ESLintTool --> LintStagedTool : "staged files"
+[ESLint] --> [Husky] : "pre-commit hooks"
+[Prettier] --> [Lint-Staged] : "staged files"
+[ESLint] --> [Lint-Staged] : "staged files"
 
 ' Script Categories
-DevScripts --> Frontend : "dev:frontend"
-DevScripts --> Backend : "dev:backend"
-DevScripts --> SharedTypes : "build:shared-types"
-BuildScripts --> Apps : "build:apps"
-BuildScripts --> SharedTypes : "build:shared-types"
-TestScripts --> Apps : "test suites"
-LintScripts --> ConfigFiles : "lint rules"
-CleanScripts --> Apps : "cleanup"
-EnvScripts --> External : "environment mgmt"
+[Development Scripts] --> [Frontend App] : "dev:frontend"
+[Development Scripts] --> [Backend App] : "dev:backend"
+[Development Scripts] --> [@gitray/shared-types] : "build:shared-types"
+[Build Scripts] --> [Frontend App] : "build:apps"
+[Build Scripts] --> [Backend App] : "build:apps"
+[Build Scripts] --> [@gitray/shared-types] : "build:shared-types"
+[Test Scripts] --> [Frontend App] : "test suites"
+[Test Scripts] --> [Backend App] : "test suites"
+[Lint Scripts] --> [package.json] : "lint rules"
+[Clean Scripts] --> [Frontend App] : "cleanup"
+[Clean Scripts] --> [Backend App] : "cleanup"
+[Environment Scripts] --> [Node.js Runtime] : "environment mgmt"
 
 ' Workspace Dependencies
-Workspace --> Apps : "contains"
-Workspace --> SharedPkgs : "contains"
-Frontend --> SharedTypes : "workspace:*"
-Backend --> SharedTypes : "workspace:*"
+[Frontend App] --> [@gitray/shared-types] : "workspace:*"
+[Backend App] --> [@gitray/shared-types] : "workspace:*"
 
 ' External Tool Dependencies
-RootConfig --> NodeJS : "runtime"
-RootConfig --> PNPM : "package manager"
-RootConfig --> Git : "version control"
-DevTools --> NodeJS : "execution"
-Scripts --> PNPM : "workspace commands"
+[Development Scripts] --> [Node.js Runtime] : "runtime"
+[Build Scripts] --> [PNPM Package Manager] : "package manager"
+[Lint Scripts] --> [Git Version Control] : "version control"
+[Development Scripts] --> [Node.js Runtime] : "execution"
+[Environment Scripts] --> [PNPM Package Manager] : "workspace commands"
 
 ' CI/CD and Quality Gates
-package "Quality Gates" as QualityGates {
-    [Pre-commit Hooks] as PreCommit
-    [Code Formatting] as Formatting
-    [Linting Rules] as LintingRules
-    [Test Coverage] as TestCoverage
+package "Quality Gates" #LightSalmon {
+    component [Pre-commit Hooks] #White
+    component [Code Formatting] #White
+    component [Linting Rules] #White
+    component [Test Coverage] #White
 }
 
-HuskyTool --> PreCommit : "triggers"
-PreCommit --> LintStagedTool : "runs"
-LintStagedTool --> Formatting : "prettier"
-LintStagedTool --> LintingRules : "eslint"
-TestScripts --> TestCoverage : "generates"
+[Husky] --> [Pre-commit Hooks] : "triggers"
+[Pre-commit Hooks] --> [Lint-Staged] : "runs"
+[Lint-Staged] --> [Code Formatting] : "prettier"
+[Lint-Staged] --> [Linting Rules] : "eslint"
+[Test Scripts] --> [Test Coverage] : "generates"
 
 ' Documentation and Maintenance
-package "Documentation & Maintenance" as Docs {
-    [Project Documentation] as ProjectDocs
-    [Code Quality Standards] as QualityStds
-    [Development Workflows] as DevWorkflows
+package "Documentation & Maintenance" #PaleGreen {
+    component [Project Documentation] #White
+    component [Code Quality Standards] #White
+    component [Development Workflows] #White
 }
 
-ConfigFiles --> QualityStds : "enforces"
-QualityGates --> QualityStds : "validates"
-Scripts --> DevWorkflows : "automates"
+[package.json] --> [Code Quality Standards] : "enforces"
+[Pre-commit Hooks] --> [Code Quality Standards] : "validates"
+[Development Scripts] --> [Development Workflows] : "automates"
 
 @enduml
