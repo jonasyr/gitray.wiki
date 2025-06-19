@@ -1,0 +1,125 @@
+@startuml Root Config Package Diagram
+!theme plain
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+' Root Configuration Package
+package "GitRay Root Configuration" as RootConfig {
+    
+    ' Core Configuration Files
+    package "Configuration Files" as ConfigFiles {
+        [package.json] as PackageJson
+        [eslint.config.mjs] as EslintConfig
+        [prettier.config.js] as PrettierConfig
+        [pnpm-workspace.yaml] as PnpmWorkspace
+        [tsconfig.json] as TsConfig
+        [vitest.config.ts] as VitestConfig
+    }
+    
+    ' Build and Development Tools
+    package "Development Tools" as DevTools {
+        [ESLint] as ESLintTool
+        [Prettier] as PrettierTool
+        [TypeScript] as TypeScriptTool
+        [Vitest] as VitestTool
+        [Husky] as HuskyTool
+        [Lint-Staged] as LintStagedTool
+    }
+    
+    ' Scripts and Automation
+    package "NPM Scripts" as Scripts {
+        [Development Scripts] as DevScripts
+        [Build Scripts] as BuildScripts
+        [Test Scripts] as TestScripts
+        [Lint Scripts] as LintScripts
+        [Clean Scripts] as CleanScripts
+        [Environment Scripts] as EnvScripts
+    }
+}
+
+' Workspace Structure
+package "PNPM Workspace" as Workspace {
+    
+    package "Applications" as Apps {
+        [Frontend App] as Frontend
+        [Backend App] as Backend
+    }
+    
+    package "Shared Packages" as SharedPkgs {
+        [@gitray/shared-types] as SharedTypes
+    }
+}
+
+' External Dependencies
+package "External Tools" as External {
+    [Node.js Runtime] as NodeJS
+    [PNPM Package Manager] as PNPM
+    [Git Version Control] as Git
+    [Java Runtime (PlantUML)] as Java
+    [Graphviz] as Graphviz
+}
+
+' Configuration Relationships
+PackageJson --> PnpmWorkspace : "defines workspace"
+PackageJson --> Scripts : "contains scripts"
+EslintConfig --> ESLintTool : "configures"
+PrettierConfig --> PrettierTool : "configures"
+TsConfig --> TypeScriptTool : "configures"
+VitestConfig --> VitestTool : "configures"
+
+' Tool Dependencies
+ESLintTool --> HuskyTool : "pre-commit hooks"
+PrettierTool --> LintStagedTool : "staged files"
+ESLintTool --> LintStagedTool : "staged files"
+
+' Script Categories
+DevScripts --> Frontend : "dev:frontend"
+DevScripts --> Backend : "dev:backend"
+DevScripts --> SharedTypes : "build:shared-types"
+BuildScripts --> Apps : "build:apps"
+BuildScripts --> SharedTypes : "build:shared-types"
+TestScripts --> Apps : "test suites"
+LintScripts --> ConfigFiles : "lint rules"
+CleanScripts --> Apps : "cleanup"
+EnvScripts --> External : "environment mgmt"
+
+' Workspace Dependencies
+Workspace --> Apps : "contains"
+Workspace --> SharedPkgs : "contains"
+Frontend --> SharedTypes : "workspace:*"
+Backend --> SharedTypes : "workspace:*"
+
+' External Tool Dependencies
+RootConfig --> NodeJS : "runtime"
+RootConfig --> PNPM : "package manager"
+RootConfig --> Git : "version control"
+DevTools --> NodeJS : "execution"
+Scripts --> PNPM : "workspace commands"
+
+' CI/CD and Quality Gates
+package "Quality Gates" as QualityGates {
+    [Pre-commit Hooks] as PreCommit
+    [Code Formatting] as Formatting
+    [Linting Rules] as LintingRules
+    [Test Coverage] as TestCoverage
+}
+
+HuskyTool --> PreCommit : "triggers"
+PreCommit --> LintStagedTool : "runs"
+LintStagedTool --> Formatting : "prettier"
+LintStagedTool --> LintingRules : "eslint"
+TestScripts --> TestCoverage : "generates"
+
+' Documentation and Maintenance
+package "Documentation & Maintenance" as Docs {
+    [Project Documentation] as ProjectDocs
+    [Code Quality Standards] as QualityStds
+    [Development Workflows] as DevWorkflows
+}
+
+ConfigFiles --> QualityStds : "enforces"
+QualityGates --> QualityStds : "validates"
+Scripts --> DevWorkflows : "automates"
+
+@enduml

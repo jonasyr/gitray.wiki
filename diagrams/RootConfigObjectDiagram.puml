@@ -1,0 +1,189 @@
+@startuml Root Config Object Diagram
+!theme plain
+skinparam defaultFontSize 11
+skinparam objectBorderColor Black
+skinparam objectBackgroundColor LightBlue
+
+title Root Config Object Diagram - GitRay Configuration Instance
+
+' Root Package Configuration Object
+object "gitray:PackageJson" as RootPackage {
+  name = "gitray"
+  version = "1.0.0"
+  type = "module"
+  packageManager = "pnpm@10.8.1"
+  main = "index.js"
+  description = "Git visualization tool"
+}
+
+' PNPM Workspace Configuration
+object "workspace:PnpmWorkspace" as Workspace {
+  packages = ["apps/*", "packages/*"]
+  strategy = "monorepo"
+  hoisting = true
+}
+
+' ESLint Configuration Object
+object "eslint:EslintConfig" as EslintConf {
+  extends = ["@eslint/js", "prettier"]
+  parser = "@typescript-eslint/parser"
+  plugins = ["react", "jsx-a11y", "react-hooks"]
+  rules = "typescript-eslint/recommended"
+}
+
+' Prettier Configuration Object
+object "prettier:PrettierConfig" as PrettierConf {
+  semi = true
+  singleQuote = true
+  tabWidth = 2
+  trailingComma = "es5"
+  printWidth = 80
+}
+
+' TypeScript Configuration Object
+object "typescript:TsConfig" as TsConf {
+  target = "ES2022"
+  module = "ESNext"
+  moduleResolution = "bundler"
+  strict = true
+  skipLibCheck = true
+}
+
+' Vitest Configuration Object
+object "vitest:VitestConfig" as VitestConf {
+  environment = "jsdom"
+  coverage = "v8"
+  globals = true
+  setupFiles = ["src/test-setup.ts"]
+}
+
+' Script Collections
+object "scripts:DevScripts" as DevScripts {
+  dev = "pnpm run build:shared-types && pnpm -r run dev"
+  "dev:frontend" = "pnpm --filter frontend run dev"
+  "dev:backend" = "pnpm --filter backend run dev"
+  start = "./start.sh dev"
+  quick = "./start.sh quick"
+}
+
+object "scripts:BuildScripts" as BuildScripts {
+  build = "pnpm run build:shared-types && pnpm run build:apps"
+  "build:shared-types" = "pnpm --filter @gitray/shared-types build"
+  "build:apps" = "pnpm --filter backend build && pnpm --filter frontend build"
+}
+
+object "scripts:TestScripts" as TestScripts {
+  test = "vitest run"
+  "test:ui" = "vitest --ui"
+  "test:frontend" = "vitest run --project frontend"
+  "test:backend" = "vitest run --project backend"
+  "test:coverage" = "coverage pipeline"
+}
+
+object "scripts:LintScripts" as LintScripts {
+  lint = "eslint . --ext .js,.ts,.jsx,.tsx,.cjs,.mjs"
+  "lint:fix" = "eslint --fix"
+  "lint:md" = "markdownlint-cli2"
+  format = "prettier --write ."
+}
+
+object "scripts:CleanScripts" as CleanScripts {
+  clean = "pnpm run clean:dist && pnpm run clean:cache"
+  "clean:dist" = "rimraf packages/*/dist apps/*/dist"
+  "clean:node_modules" = "find . -type d -name 'node_modules' -exec rm -rf {} +"
+  rebuild = "pnpm run clean && pnpm install && pnpm build"
+}
+
+' Lint-Staged Configuration
+object "husky:LintStaged" as LintStaged {
+  "*.{ts,tsx,js,jsx}" = ["eslint --fix", "prettier --write"]
+  "*.{md,markdown}" = ["markdownlint-cli2 --fix"]
+  "*.{json,yml,yaml}" = ["prettier --write"]
+}
+
+' Workspace Applications
+object "frontend:App" as Frontend {
+  name = "frontend"
+  private = true
+  type = "module"
+  framework = "React + Vite"
+  dependencies = "@gitray/shared-types: workspace:*"
+}
+
+object "backend:App" as Backend {
+  name = "backend"
+  type = "module"
+  runtime = "Node.js + Express"
+  dependencies = "@gitray/shared-types: workspace:*"
+}
+
+' Shared Package
+object "shared:SharedTypes" as SharedTypes {
+  name = "@gitray/shared-types"
+  version = "1.0.0"
+  type = "module"
+  main = "./dist/cjs/index.js"
+  module = "./dist/esm/index.js"
+  exports = "dual package (CJS/ESM)"
+}
+
+' Development Dependencies
+object "devDeps:EslintStack" as EslintStack {
+  "@eslint/js" = "^9.27.0"
+  "eslint" = "^9.27.0"
+  "eslint-config-prettier" = "^10.1.5"
+  "typescript-eslint" = "^8.32.1"
+}
+
+object "devDeps:TestingStack" as TestingStack {
+  "vitest" = "^3.2.3"
+  "@vitest/ui" = "^3.2.3"
+  "@vitest/coverage-v8" = "^3.2.3"
+  "nyc" = "^17.1.0"
+}
+
+object "devDeps:QualityStack" as QualityStack {
+  "prettier" = "^3.5.3"
+  "husky" = "^8.0.0"
+  "lint-staged" = "^15.5.2"
+  "markdownlint-cli2" = "^0.17.2"
+}
+
+' Environment Management
+object "env:StartScript" as StartScript {
+  file = "./start.sh"
+  commands = ["dev", "quick", "status", "stop", "clean"]
+  purpose = "Environment lifecycle management"
+}
+
+' Relationships
+RootPackage ||--|| Workspace : "defines"
+RootPackage ||--|| DevScripts : "contains"
+RootPackage ||--|| BuildScripts : "contains"
+RootPackage ||--|| TestScripts : "contains"
+RootPackage ||--|| LintScripts : "contains"
+RootPackage ||--|| CleanScripts : "contains"
+RootPackage ||--|| LintStaged : "configures"
+
+EslintConf ||--|| EslintStack : "uses"
+VitestConf ||--|| TestingStack : "uses"
+PrettierConf ||--|| QualityStack : "uses"
+
+Workspace ||--|| Frontend : "includes"
+Workspace ||--|| Backend : "includes"
+Workspace ||--|| SharedTypes : "includes"
+
+Frontend ||--|| SharedTypes : "depends on"
+Backend ||--|| SharedTypes : "depends on"
+
+DevScripts ||--|| StartScript : "uses"
+DevScripts ||--|| Frontend : "targets"
+DevScripts ||--|| Backend : "targets"
+BuildScripts ||--|| SharedTypes : "builds first"
+
+LintScripts ||--|| EslintConf : "executes"
+LintScripts ||--|| PrettierConf : "executes"
+LintStaged ||--|| EslintConf : "triggers"
+LintStaged ||--|| PrettierConf : "triggers"
+
+@enduml

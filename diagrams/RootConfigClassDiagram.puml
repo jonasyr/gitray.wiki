@@ -1,0 +1,314 @@
+@startuml Root Config Class Diagram
+!theme plain
+skinparam defaultFontSize 11
+skinparam classBorderColor Black
+skinparam classBackgroundColor LightBlue
+
+title Root Config Class Diagram - GitRay Configuration Architecture
+
+' Abstract Configuration Base
+abstract class ConfigurationFile {
+  # filePath: string
+  # content: object
+  + load(): void
+  + validate(): boolean
+  + save(): void
+  {abstract} + parse(): object
+  {abstract} + serialize(): string
+}
+
+' Package Configuration
+class PackageJson extends ConfigurationFile {
+  - name: string
+  - version: string
+  - type: string
+  - scripts: Map<string, string>
+  - dependencies: Map<string, string>
+  - devDependencies: Map<string, string>
+  - packageManager: string
+  - lintStaged: object
+  --
+  + addScript(name: string, command: string): void
+  + removeScript(name: string): void
+  + addDependency(name: string, version: string): void
+  + getScript(name: string): string
+  + hasScript(name: string): boolean
+  + parse(): object
+  + serialize(): string
+}
+
+' Workspace Configuration
+class PnpmWorkspace extends ConfigurationFile {
+  - packages: string[]
+  - strategy: string
+  --
+  + addPackage(pattern: string): void
+  + removePackage(pattern: string): void
+  + getPackages(): string[]
+  + isPackageIncluded(path: string): boolean
+  + parse(): object
+  + serialize(): string
+}
+
+' Linting Configuration
+class EslintConfig extends ConfigurationFile {
+  - extends: string[]
+  - parser: string
+  - plugins: string[]
+  - rules: Map<string, any>
+  - parserOptions: object
+  --
+  + addRule(rule: string, config: any): void
+  + removeRule(rule: string): void
+  + addPlugin(plugin: string): void
+  + getRules(): Map<string, any>
+  + parse(): object
+  + serialize(): string
+}
+
+' Formatting Configuration
+class PrettierConfig extends ConfigurationFile {
+  - semi: boolean
+  - singleQuote: boolean
+  - tabWidth: number
+  - trailingComma: string
+  - printWidth: number
+  --
+  + updateOption(key: string, value: any): void
+  + getOptions(): object
+  + parse(): object
+  + serialize(): string
+}
+
+' TypeScript Configuration
+class TypeScriptConfig extends ConfigurationFile {
+  - compilerOptions: object
+  - include: string[]
+  - exclude: string[]
+  - references: object[]
+  --
+  + addInclude(pattern: string): void
+  + addExclude(pattern: string): void
+  + updateCompilerOption(key: string, value: any): void
+  + getCompilerOptions(): object
+  + parse(): object
+  + serialize(): string
+}
+
+' Test Configuration
+class VitestConfig extends ConfigurationFile {
+  - test: object
+  - coverage: object
+  - environment: string
+  - setupFiles: string[]
+  --
+  + addSetupFile(file: string): void
+  + updateTestOption(key: string, value: any): void
+  + getCoverageConfig(): object
+  + parse(): object
+  + serialize(): string
+}
+
+' Script Management
+class ScriptManager {
+  - scripts: Map<string, ScriptCommand>
+  - packageJson: PackageJson
+  --
+  + addScript(name: string, command: string, group: string): void
+  + removeScript(name: string): void
+  + executeScript(name: string): Promise<void>
+  + getScriptsByGroup(group: string): ScriptCommand[]
+  + listAllScripts(): string[]
+}
+
+class ScriptCommand {
+  - name: string
+  - command: string
+  - group: string
+  - description: string
+  - isBackground: boolean
+  --
+  + execute(): Promise<ProcessResult>
+  + validate(): boolean
+  + getFullCommand(): string
+}
+
+' Workspace Management
+class WorkspaceManager {
+  - workspace: PnpmWorkspace
+  - packages: Map<string, WorkspacePackage>
+  - rootPath: string
+  --
+  + discoverPackages(): void
+  + addPackage(package: WorkspacePackage): void
+  + removePackage(name: string): void
+  + getPackage(name: string): WorkspacePackage
+  + buildDependencyGraph(): DependencyGraph
+  + executeInWorkspace(command: string): Promise<void>
+}
+
+class WorkspacePackage {
+  - name: string
+  - path: string
+  - packageJson: PackageJson
+  - dependencies: string[]
+  - devDependencies: string[]
+  --
+  + load(): void
+  + build(): Promise<void>
+  + test(): Promise<void>
+  + lint(): Promise<void>
+  + clean(): Promise<void>
+  + getDependencies(): string[]
+}
+
+' Quality Gates
+class QualityGateManager {
+  - eslintConfig: EslintConfig
+  - prettierConfig: PrettierConfig
+  - huskyConfig: HuskyConfig
+  - lintStaged: LintStagedConfig
+  --
+  + runPreCommitHooks(): Promise<boolean>
+  + lintCode(files: string[]): Promise<LintResult>
+  + formatCode(files: string[]): Promise<void>
+  + validateCommit(message: string): boolean
+}
+
+class LintResult {
+  - files: string[]
+  - errors: LintError[]
+  - warnings: LintWarning[]
+  - fixableErrors: number
+  --
+  + hasErrors(): boolean
+  + hasWarnings(): boolean
+  + getErrorCount(): number
+  + getWarningCount(): number
+  + canAutoFix(): boolean
+}
+
+class HuskyConfig extends ConfigurationFile {
+  - hooks: Map<string, string>
+  --
+  + addHook(name: string, command: string): void
+  + removeHook(name: string): void
+  + executeHook(name: string): Promise<boolean>
+  + parse(): object
+  + serialize(): string
+}
+
+class LintStagedConfig extends ConfigurationFile {
+  - patterns: Map<string, string[]>
+  --
+  + addPattern(pattern: string, commands: string[]): void
+  + removePattern(pattern: string): void
+  + getCommandsForFile(file: string): string[]
+  + parse(): object
+  + serialize(): string
+}
+
+' Build Management
+class BuildManager {
+  - workspace: WorkspaceManager
+  - tsConfig: TypeScriptConfig
+  - buildOrder: string[]
+  --
+  + buildAll(): Promise<void>
+  + buildPackage(name: string): Promise<void>
+  + buildSharedTypes(): Promise<void>
+  + buildApplications(): Promise<void>
+  + clean(): Promise<void>
+  + watch(): void
+}
+
+' Environment Management
+class EnvironmentManager {
+  - processes: Map<string, Process>
+  - startScript: string
+  --
+  + startDevelopment(): Promise<void>
+  + startProduction(): Promise<void>
+  + stopAll(): Promise<void>
+  + getStatus(): ProcessStatus[]
+  + cleanEnvironment(): Promise<void>
+  + restart(): Promise<void>
+}
+
+' Main Root Configuration Controller
+class RootConfigManager {
+  - packageJson: PackageJson
+  - workspace: WorkspaceManager
+  - scriptManager: ScriptManager
+  - qualityGate: QualityGateManager
+  - buildManager: BuildManager
+  - environmentManager: EnvironmentManager
+  --
+  + initialize(): Promise<void>
+  + loadConfigurations(): void
+  + setupWorkspace(): void
+  + validateConfiguration(): boolean
+  + executeCommand(command: string): Promise<void>
+  + getProjectInfo(): ProjectInfo
+}
+
+' Utility Classes
+class DependencyGraph {
+  - nodes: Map<string, PackageNode>
+  - edges: Edge[]
+  --
+  + addNode(package: WorkspacePackage): void
+  + addEdge(from: string, to: string): void
+  + getBuildOrder(): string[]
+  + detectCircularDependencies(): string[]
+  + getTopologicalSort(): string[]
+}
+
+class ProcessResult {
+  - exitCode: number
+  - stdout: string
+  - stderr: string
+  - duration: number
+  --
+  + isSuccess(): boolean
+  + hasErrors(): boolean
+  + getOutput(): string
+}
+
+' Relationships
+RootConfigManager "1" *-- "1" PackageJson
+RootConfigManager "1" *-- "1" WorkspaceManager
+RootConfigManager "1" *-- "1" ScriptManager
+RootConfigManager "1" *-- "1" QualityGateManager
+RootConfigManager "1" *-- "1" BuildManager
+RootConfigManager "1" *-- "1" EnvironmentManager
+
+WorkspaceManager "1" *-- "1" PnpmWorkspace
+WorkspaceManager "1" *-- "*" WorkspacePackage
+WorkspaceManager "1" *-- "1" DependencyGraph
+
+ScriptManager "1" *-- "*" ScriptCommand
+ScriptManager "1" o-- "1" PackageJson
+
+QualityGateManager "1" *-- "1" EslintConfig
+QualityGateManager "1" *-- "1" PrettierConfig
+QualityGateManager "1" *-- "1" HuskyConfig
+QualityGateManager "1" *-- "1" LintStagedConfig
+
+BuildManager "1" o-- "1" WorkspaceManager
+BuildManager "1" o-- "1" TypeScriptConfig
+
+WorkspacePackage "1" *-- "1" PackageJson
+ScriptCommand "1" ..> "1" ProcessResult : creates
+
+' Inheritance
+ConfigurationFile <|-- PackageJson
+ConfigurationFile <|-- PnpmWorkspace
+ConfigurationFile <|-- EslintConfig
+ConfigurationFile <|-- PrettierConfig
+ConfigurationFile <|-- TypeScriptConfig
+ConfigurationFile <|-- VitestConfig
+ConfigurationFile <|-- HuskyConfig
+ConfigurationFile <|-- LintStagedConfig
+
+@enduml
