@@ -10,19 +10,45 @@
 
 ---
 
+## Table of Contents
+
+- [Description](#description)
+- [Quick Start](#quick-start)
+- [Directory Structure](#directory-structure)
+- [Prerequisites](#prerequisites)
+- [Usage](#usage)
+    - [Step 1: Create PlantUML Files](#step-1-create-plantuml-files)
+    - [Step 2: Render Diagrams](#step-2-render-diagrams)
+    - [Step 3: Commit Images](#step-3-commit-images)
+    - [Step 4: Use in Wiki Pages](#step-4-use-in-wiki-pages)
+- [Enhanced Features](#enhanced-features)
+- [PlantUML Tips](#plantuml-tips)
+- [AI-Friendly Diagram Best Practices](#ai-friendly-diagram-best-practices)
+    - [General Diagram Standards](#general-diagram-standards)
+    - [Package Diagram Best Practices](#package-diagram-best-practices)
+    - [Class Diagram Best Practices](#class-diagram-best-practices)
+    - [Activity Diagram Best Practices](#activity-diagram-best-practices)
+    - [Object Diagram Best Practices](#object-diagram-best-practices)
+    - [Component-Specific Guidelines](#component-specific-guidelines)
+    - [AI Prompt Templates](#ai-prompt-templates)
+
+## Description
+
+This is the official wiki for the GitRay repository, featuring comprehensive PlantUML integration for documentation.
+
 ## PlantUML Integration for GitRay Wiki
 
 This wiki uses a simple local script approach to render PlantUML diagrams with enhanced features and colorful output.
 
-### 🚀 Quick Start
+## Quick Start
 
-1. _Create your PlantUML diagrams_ in the `diagrams/` folder with `.puml` extension
-2. _Run the render script:_ `./render-diagrams.sh`
-3. _Follow interactive prompts_ to install missing dependencies (Java/Graphviz)
-4. _Commit and push_ the generated images
-5. _Reference images_ in your wiki pages
+1. Create your PlantUML diagrams in the `diagrams/` folder with `.puml` extension
+2. Run the render script: `./render-diagrams.sh`
+3. Follow interactive prompts to install missing dependencies (Java/Graphviz)
+4. Commit and push the generated images
+5. Reference images in your wiki pages
 
-### 📁 Directory Structure
+## Directory Structure
 
 ```
 gitray.wiki/
@@ -34,12 +60,12 @@ gitray.wiki/
 └── README.md         # This file
 ```
 
-### 🛠️ Prerequisites
+## Prerequisites
 
 The script will automatically check for and offer to install missing dependencies:
 
-- _Java Runtime Environment_ (for PlantUML)
-- _Graphviz_ (for advanced UML diagram rendering)
+- Java Runtime Environment (for PlantUML)
+- Graphviz (for advanced UML diagram rendering)
 
 **Manual installation (if needed):**
 ```bash
@@ -50,7 +76,7 @@ sudo apt install default-jre
 sudo apt update && sudo apt install -y graphviz
 ```
 
-### 📝 Usage
+## Usage
 
 #### Step 1: Create PlantUML Files
 
@@ -92,14 +118,14 @@ Run the render script:
 - Check for required dependencies (Java & Graphviz)
 - Offer interactive installation if dependencies are missing
 - Download PlantUML jar (first time only)
-- **🧠 Smart Detection**: Find all `.puml` and `.plantuml` files in `diagrams/`
-- **⚡ Intelligent Rendering**: Only process files that need updates:
+- Smart Detection: Find all `.puml` and `.plantuml` files in `diagrams/`
+- Intelligent Rendering: Only process files that need updates:
   - Files with missing PNG/SVG outputs
   - Files newer than their generated images
   - Files with uncommitted git changes
 - Generate PNG versions in `images/png/`
 - Generate SVG versions in `images/svg/`
-- **📊 Progress Reports**: Show rendering summary and skip notifications
+- Progress Reports: Show rendering summary and skip notifications
 
 #### Step 3: Commit Images
 
@@ -122,35 +148,35 @@ Reference the generated images in your markdown using the new organized structur
 ![Filename](images/svg/Filename.svg)
 ```
 
-### ✨ Enhanced Features
+## Enhanced Features
 
-- **🎨 Colorful Output**: GitRay logo and color-coded messages
-- **🔧 Interactive Setup**: Automatic dependency checking and installation
-- **📁 Organized Structure**: PNG and SVG files in separate directories
-- **⚡ Smart Detection**: Finds all `.puml` and `.plantuml` files
-- **🧠 Intelligent Rendering**: Only renders files when needed:
+- Colorful Output: GitRay logo and color-coded messages
+- Interactive Setup: Automatic dependency checking and installation
+- Organized Structure: PNG and SVG files in separate directories
+- Smart Detection: Finds all `.puml` and `.plantuml` files
+- Intelligent Rendering: Only renders files when needed:
   - Missing output files (PNG/SVG don't exist)
   - Source files newer than outputs (timestamp comparison)
   - Files with git changes (modified, added, untracked)
-- **🚀 Force Mode**: `--force` flag to render all files regardless of status
-- **📊 Progress Indicators**: Clear status messages and rendering summaries
-- **🎯 Smart Filename Detection**: Handles PlantUML `@startuml` titles correctly
-- **⏭️ Skip Notifications**: Shows which files are up-to-date and skipped
-- **🔄 Git Integration**: Checks repository status for change detection
+- Force Mode: `--force` flag to render all files regardless of status
+- Progress Indicators: Clear status messages and rendering summaries
+- Smart Filename Detection: Handles PlantUML `@startuml` titles correctly
+- Skip Notifications: Shows which files are up-to-date and skipped
+- Git Integration: Checks repository status for change detection
 
-### 🎨 PlantUML Tips
+## PlantUML Tips
 
 - Use `!theme plain` for consistent styling
 - Keep diagrams reasonably sized for web display
 - Use descriptive filenames
 - Comment complex diagrams in the source
-- **PlantUML Naming**: The script automatically detects output filenames from `@startuml Title` directives
+- PlantUML Naming: The script automatically detects output filenames from `@startuml Title` directives
 
-### 🎯 **AI-Friendly Diagram Best Practices**
+## AI-Friendly Diagram Best Practices
 
 This section provides systematic templates and guidelines to help AI systems generate consistent, high-quality PlantUML diagrams on the first try for any component or feature.
 
-#### 📋 **General Diagram Standards**
+### General Diagram Standards
 
 **Required Header Pattern:**
 ```plantuml
@@ -162,14 +188,14 @@ skinparam backgroundColor white
 ```
 
 **Consistent Color Schemes:**
-- **Primary Elements**: `#LightBlue`, `#LightGreen`, `#LightYellow`
-- **Secondary Elements**: `#LightCyan`, `#Wheat`, `#Lavender`
-- **Error/Critical**: `#LightPink`, `#MistyRose`
-- **Utilities/External**: `#LightGray`, `#Gainsboro`
+- Primary Elements: `#LightBlue`, `#LightGreen`, `#LightYellow`
+- Secondary Elements: `#LightCyan`, `#Wheat`, `#Lavender`
+- Error/Critical: `#LightPink`, `#MistyRose`
+- Utilities/External: `#LightGray`, `#Gainsboro`
 
 ---
 
-#### 🏗️ **Package Diagram Best Practices**
+### Package Diagram Best Practices
 
 **Purpose**: Show high-level architecture and dependencies between modules, applications, and external systems.
 
@@ -220,7 +246,7 @@ package "External Dependencies" #LightGray {
 
 ---
 
-#### 🏛️ **Class Diagram Best Practices**
+### Class Diagram Best Practices
 
 **Purpose**: Define object-oriented structure, inheritance, and relationships between classes.
 
@@ -284,7 +310,7 @@ MainClass --> StatusEnum : uses
 
 ---
 
-#### ⚡ **Activity Diagram Best Practices**
+### Activity Diagram Best Practices
 
 **Purpose**: Show workflow, business processes, and user interactions step-by-step.
 
@@ -338,7 +364,7 @@ stop
 
 ---
 
-#### 🎯 **Object Diagram Best Practices**
+### Object Diagram Best Practices
 
 **Purpose**: Show runtime instances and their relationships at a specific moment in time.
 
@@ -392,7 +418,7 @@ end note
 
 ---
 
-#### 🔧 **Component-Specific Guidelines**
+### Component-Specific Guidelines
 
 **For React Components:**
 - Package Diagram: Show component hierarchy, hooks, and external libraries
@@ -414,7 +440,7 @@ end note
 
 ---
 
-#### 🚀 **AI Prompt Templates**
+### AI Prompt Templates
 
 **For Package Diagrams:**
 ```
