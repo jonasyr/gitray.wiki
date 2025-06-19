@@ -25,6 +25,15 @@
 - Provides consistent code quality standards, formatting rules, and build processes across all packages and applications
 - Enables shared development workflows through unified linting, testing, and build scripts
 
+**Scripts:**
+- **Development**: `dev`, `dev:frontend`, `dev:backend` - Start development servers
+- **Building**: `build`, `build:shared-types`, `build:apps` - Compile and build applications
+- **Testing**: `test`, `test:ui`, `test:coverage`, `test:watch` - Run test suites with various options
+- **Linting**: `lint`, `lint:fix`, `lint:md` - Code quality validation and auto-fixing
+- **Formatting**: `format` - Code formatting with Prettier
+- **Maintenance**: `clean`, `clean:dist`, `clean:cache`, `rebuild` - Project cleanup and rebuilding
+- **Environment**: `env:status`, `env:stop`, `env:clean` - Environment management via start.sh
+
 ## Implementation
 
 **What does this component exactly:**
@@ -73,14 +82,3 @@
 6. File name and project path: `tsconfig.json` - `/tsconfig.json`
 7. File name and project path: `vitest.config.ts` - `/vitest.config.ts`
 8. File name and project path: `@gitray/shared-types` - `/packages/shared-types/`
-
-### `package.json`
-
-**Scripts:**
-- **Development**: `dev`, `dev:frontend`, `dev:backend` - Start development servers
-- **Building**: `build`, `build:shared-types`, `build:apps` - Compile and build applications
-- **Testing**: `test`, `test:ui`, `test:coverage`, `test:watch` - Run test suites with various options
-- **Linting**: `lint`, `lint:fix`, `lint:md` - Code quality validation and auto-fixing
-- **Formatting**: `format` - Code formatting with Prettier
-- **Maintenance**: `clean`, `clean:dist`, `clean:cache`, `rebuild` - Project cleanup and rebuilding
-- **Environment**: `env:status`, `env:stop`, `env:clean` - Environment management via start.sh
