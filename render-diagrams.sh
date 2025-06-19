@@ -189,6 +189,50 @@ if [ "$1" = "--force" ] || [ "$1" = "-f" ]; then
     echo -e "${YELLOW}⚡ Force mode enabled - will render all diagrams${NC}"
 fi
 
+# Function to validate PlantUML syntax
+validate_plantuml_file() {
+    local file="$1"
+    local issues=()
+    
+    # Check if file exists and is readable
+    if [ ! -f "$file" ] || [ ! -r "$file" ]; then
+        echo "File not found or not readable"
+        return 1
+    fi
+    
+    # Check for @startuml and @enduml tags
+    if ! grep -q "^@startuml" "$file"; then
+        issues+=("Missing @startuml tag")
+    fi
+    
+    if ! grep -q "^@enduml" "$file"; then
+        issues+=("Missing @enduml tag")
+    fi
+    
+    # Check for basic structure issues
+    local startuml_count=$(grep -c "^@startuml" "$file")
+    local enduml_count=$(grep -c "^@enduml" "$file")
+    
+    if [ "$startuml_count" -ne "$enduml_count" ]; then
+        issues+=("Unmatched @startuml/@enduml tags (found $startuml_count start, $enduml_count end)")
+    fi
+    
+    # Check if file is empty or only contains whitespace
+    if [ ! -s "$file" ] || ! grep -q "[^[:space:]]" "$file"; then
+        issues+=("File is empty or contains only whitespace")
+    fi
+    
+    # Return validation results
+    if [ ${#issues[@]} -eq 0 ]; then
+        return 0
+    else
+        for issue in "${issues[@]}"; do
+            echo "  ⚠️  $issue"
+        done
+        return 1
+    fi
+}
+
 # Function to get the actual output filename from PlantUML file
 get_output_filename() {
     local puml_file="$1"
@@ -288,30 +332,114 @@ fi
 echo ""
 echo -e "${CYAN}🚀 Rendering $render_count diagram(s)...${NC}"
 
+# Track rendering results
+successful_renders=0
+failed_renders=0
+partial_renders=0
+
 for file in "${files_to_render[@]}"; do
     echo -e "   ${DIM}Processing: ${WHITE}$file${NC}"
+    
+    # Validate PlantUML file first
+    echo -e "      ${DIM}Validating syntax...${NC}"
+    if ! validate_plantuml_file "$file"; then
+        echo -e "      ${RED}❌ Syntax validation failed${NC}"
+        echo -e "   ${RED}❌ Skipping render due to validation errors: ${BOLD}$file${NC}"
+        ((failed_renders++))
+        echo ""
+        continue
+    fi
+    echo -e "      ${GREEN}✅ Syntax validation passed${NC}"
     
     # Get the actual output filename that PlantUML will use
     filename=$(get_output_filename "$file")
     
-    # Render to PNG and SVG in separate directories
-    java -jar plantuml.jar -tpng "$file" -o "$(pwd)/images/png/"
-    java -jar plantuml.jar -tsvg "$file" -o "$(pwd)/images/svg/"
+    # Create temporary files for capturing error output
+    png_error_file=$(mktemp)
+    svg_error_file=$(mktemp)
     
-    if [ $? -eq 0 ]; then
-        echo -e "   ${GREEN}✅ Generated: ${BOLD}images/png/$filename.png${NC}"
-        echo -e "   ${GREEN}✅ Generated: ${BOLD}images/svg/$filename.svg${NC}"
+    # Render to PNG with error capture
+    echo -e "      ${DIM}Generating PNG...${NC}"
+    if java -jar plantuml.jar -tpng "$file" -o "$(pwd)/images/png/" 2>"$png_error_file"; then
+        echo -e "      ${GREEN}✅ PNG: ${BOLD}images/png/$filename.png${NC}"
+        png_success=true
     else
-        echo -e "   ${RED}❌ Failed to render: $file${NC}"
+        echo -e "      ${RED}❌ PNG generation failed${NC}"
+        if [ -s "$png_error_file" ]; then
+            echo -e "      ${RED}PNG Error details:${NC}"
+            while IFS= read -r line; do
+                echo -e "         ${RED}$line${NC}"
+            done < "$png_error_file"
+        fi
+        png_success=false
     fi
+    
+    # Render to SVG with error capture
+    echo -e "      ${DIM}Generating SVG...${NC}"
+    if java -jar plantuml.jar -tsvg "$file" -o "$(pwd)/images/svg/" 2>"$svg_error_file"; then
+        echo -e "      ${GREEN}✅ SVG: ${BOLD}images/svg/$filename.svg${NC}"
+        svg_success=true
+    else
+        echo -e "      ${RED}❌ SVG generation failed${NC}"
+        if [ -s "$svg_error_file" ]; then
+            echo -e "      ${RED}SVG Error details:${NC}"
+            while IFS= read -r line; do
+                echo -e "         ${RED}$line${NC}"
+            done < "$svg_error_file"
+        fi
+        svg_success=false
+    fi
+    
+    # Clean up temporary files
+    rm -f "$png_error_file" "$svg_error_file"
+    
+    # Summary for this file
+    if [ "$png_success" = true ] && [ "$svg_success" = true ]; then
+        echo -e "   ${GREEN}✅ Successfully rendered: ${BOLD}$file${NC}"
+        ((successful_renders++))
+    elif [ "$png_success" = true ] || [ "$svg_success" = true ]; then
+        echo -e "   ${YELLOW}⚠️  Partially rendered: ${BOLD}$file${NC}"
+        echo -e "      ${DIM}(check error messages above for details)${NC}"
+        ((partial_renders++))
+    else
+        echo -e "   ${RED}❌ Failed to render: ${BOLD}$file${NC}"
+        echo -e "      ${RED}💡 Common issues:${NC}"
+        echo -e "         ${DIM}• Check PlantUML syntax in the file${NC}"
+        echo -e "         ${DIM}• Verify @startuml and @enduml tags${NC}"
+        echo -e "         ${DIM}• Ensure proper diagram type declaration${NC}"
+        echo -e "         ${DIM}• Check for missing dependencies or components${NC}"
+        ((failed_renders++))
+    fi
+    echo ""
 done
 
 echo ""
 if [ $render_count -gt 0 ]; then
-    echo -e "${GREEN}🎉 ${BOLD}Diagram rendering complete!${NC}"
-    echo -e "   ${WHITE}Rendered: ${BOLD}$render_count${NC}${WHITE} file(s)${NC}"
+    if [ $failed_renders -eq 0 ] && [ $partial_renders -eq 0 ]; then
+        echo -e "${GREEN}🎉 ${BOLD}All diagrams rendered successfully!${NC}"
+    elif [ $successful_renders -gt 0 ]; then
+        echo -e "${YELLOW}⚠️  ${BOLD}Diagram rendering completed with issues${NC}"
+    else
+        echo -e "${RED}❌ ${BOLD}Diagram rendering failed${NC}"
+    fi
+    
+    echo -e "${WHITE}📊 Rendering Results:${NC}"
+    echo -e "   ${GREEN}✅ Successful: ${BOLD}$successful_renders${NC}${GREEN} file(s)${NC}"
+    if [ $partial_renders -gt 0 ]; then
+        echo -e "   ${YELLOW}⚠️  Partial: ${BOLD}$partial_renders${NC}${YELLOW} file(s)${NC}"
+    fi
+    if [ $failed_renders -gt 0 ]; then
+        echo -e "   ${RED}❌ Failed: ${BOLD}$failed_renders${NC}${RED} file(s)${NC}"
+    fi
     if [ $skip_count -gt 0 ]; then
-        echo -e "   ${DIM}Skipped: ${BOLD}$skip_count${NC}${DIM} file(s) (up to date)${NC}"
+        echo -e "   ${DIM}⏭ Skipped: ${BOLD}$skip_count${NC}${DIM} file(s) (up to date)${NC}"
+    fi
+    
+    # Exit with non-zero status if there were failures
+    if [ $failed_renders -gt 0 ]; then
+        echo ""
+        echo -e "${RED}⚠️  ${BOLD}Warning: Some diagrams failed to render.${NC}"
+        echo -e "${RED}Please review the error messages above and fix the issues.${NC}"
     fi
 else
     echo -e "${GREEN}🎉 ${BOLD}All diagrams are already up to date!${NC}"
@@ -332,3 +460,10 @@ echo -e "   ${DIM}![Filename](images/png/Filename.png) ${BOLD}(for PNG)${NC}"
 echo -e "   ${DIM}![Filename](images/svg/Filename.svg) ${BOLD}(for SVG)${NC}"
 echo ""
 echo -e "${DIM}💡 Tip: Use ${BOLD}./render-diagrams.sh --force${NC}${DIM} to render all files regardless of status${NC}"
+
+# Exit with appropriate code
+if [ $failed_renders -gt 0 ]; then
+    exit 1
+else
+    exit 0
+fi
