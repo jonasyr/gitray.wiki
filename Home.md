@@ -23,6 +23,7 @@
 ## Documentation of the components
 
 - [MainPage Component](https://github.com/jonasyr/gitray/wiki/MainPage-Component)
+- [The root-config component](https://github.com/jonasyr/gitray/wiki/The-root%E2%80%90config-component)
 
 ## Documentation of the features
 
