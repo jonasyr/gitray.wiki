@@ -20,7 +20,6 @@
 - [Structure](#structure)
     - [Project path and file name](#project-path-and-file-name)
     - [Related files](#related-files)
-    - [Technology](#technology)
 - [UML-Diagrams](#uml-diagrams)
     - [Package diagram](#package-diagram)
     - [Activity diagram](#activity-diagram)
@@ -30,11 +29,21 @@
 ## Description
 
 **Overview of {{the feature/component}}:**
-- `...`
+- ...
 
 ## Implementation
 
-`What does this feature/component exactliy? What is the trigger of this feature/component? What happens with the GUI? What happens in the background/Backend?`
+**What does this feature/component exactly:**
+- ...
+
+**What is the trigger of this feature/component:**
+- ...
+
+**What happens with the GUI:**
+- ...
+
+**What happens in the background/Backend:**
+- ...
 
 ## Structure
 
@@ -52,11 +61,6 @@
 
 1. File name and project path: `...`
 2. `...`
-
-### Technology
-
-**List of Technologies:**
-- `Example: React, ...`
 
 ## UML-Diagrams
 
