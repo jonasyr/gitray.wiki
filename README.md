@@ -146,132 +146,312 @@ Reference the generated images in your markdown using the new organized structur
 - Comment complex diagrams in the source
 - **PlantUML Naming**: The script automatically detects output filenames from `@startuml Title` directives
 
-### 📝 File Naming Best Practices
+### 🎯 **AI-Friendly Diagram Best Practices**
 
-**Follow the established naming convention for consistency:**
+This section provides systematic templates and guidelines to help AI systems generate consistent, high-quality PlantUML diagrams on the first try for any component or feature.
 
-#### 🗂️ **Source File Naming Pattern:**
-```
-[ComponentName][DiagramType]Diagram.puml
-```
+#### 📋 **General Diagram Standards**
 
-**Examples from this project:**
-- `MainPageActivityDiagram.puml`
-- `MainPageClassDiagram.puml`
-- `MainPageObjectDiagram.puml`
-- `MainPagePackageDiagram.puml`
-
-#### 🏷️ **@startuml Title Pattern:**
+**Required Header Pattern:**
 ```plantuml
-@startuml [Component Name] [Diagram Type] Diagram
-```
-
-**Examples from this project:**
-```plantuml
-@startuml MainPage Activity Diagram
-@startuml MainPage Class Diagram
-@startuml MainPage Object Diagram
-@startuml MainPage Package Diagram
-```
-
-#### 🎯 **Complete Example:**
-```plantuml
-# File: UserAuthenticationClassDiagram.puml
-@startuml User Authentication Class Diagram
+@startuml [ComponentName] [DiagramType] Diagram
 !theme plain
 skinparam defaultFontSize 11
+skinparam backgroundColor white
+' ... specific styling parameters
+```
 
-class User {
-  +username: String
-  +password: String
-  +login(): boolean
+**Consistent Color Schemes:**
+- **Primary Elements**: `#LightBlue`, `#LightGreen`, `#LightYellow`
+- **Secondary Elements**: `#LightCyan`, `#Wheat`, `#Lavender`
+- **Error/Critical**: `#LightPink`, `#MistyRose`
+- **Utilities/External**: `#LightGray`, `#Gainsboro`
+
+---
+
+#### 🏗️ **Package Diagram Best Practices**
+
+**Purpose**: Show high-level architecture and dependencies between modules, applications, and external systems.
+
+**Template Structure:**
+```plantuml
+@startuml [ComponentName] Package Diagram
+!theme plain
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam defaultFontSize 12
+skinparam packageFontSize 14
+skinparam componentFontSize 11
+
+package "Main System" #LightBlue {
+    package "Core Logic" #LightGreen {
+        component [Primary Component] #White
+        component [Secondary Component] #White
+    }
+    
+    package "Services" #LightCyan {
+        component [Service A] #White
+        component [Service B] #White
+    }
+    
+    package "Data Layer" #LightYellow {
+        component [Data Access] #White
+        component [Cache] #White
+    }
 }
 
-class AuthService {
-  +authenticate(User): boolean
+package "External Dependencies" #LightGray {
+    component [External API] #White
+    component [Database] #White
 }
 
-User --> AuthService
+' Relationships
+[Primary Component] --> [Service A] : uses
+[Service A] --> [External API] : calls
 @enduml
 ```
 
-**This creates:**
-- 📁 **Source:** `diagrams/UserAuthenticationClassDiagram.puml`
-- 🖼️ **Output:** `images/png/User Authentication Class Diagram.png`
-- 🖼️ **Output:** `images/svg/User Authentication Class Diagram.svg`
+**Key Principles:**
+- Group related components in logical packages
+- Use consistent colors for similar layer types
+- Show dependencies with clear arrow directions
+- Include external dependencies as separate packages
+- Add notes for complex relationships
 
-#### ✅ **Naming Rules:**
-1. **Source filename**: PascalCase, no spaces, descriptive
-2. **@startuml title**: Human-readable with spaces
-3. **Component name**: What the diagram describes (MainPage, UserAuth, etc.)
-4. **Diagram type**: Activity, Class, Object, Package, Sequence, etc.
-5. **Always end source files with**: `Diagram.puml`
+---
 
-#### ❌ **Avoid:**
-- Spaces in source filenames
-- Special characters in filenames (`/`, `\`, `:`, `*`, `?`, `"`, `<`, `>`, `|`)
-- Inconsistent casing patterns
-- Generic names like `diagram1.puml`
+#### 🏛️ **Class Diagram Best Practices**
 
-### 🧠 Smart Rendering Behavior
+**Purpose**: Define object-oriented structure, inheritance, and relationships between classes.
 
-The script is designed for **efficiency** and only renders diagrams when necessary:
+**Template Structure:**
+```plantuml
+@startuml [ComponentName] Class Diagram
+!theme plain
+skinparam linetype ortho
+skinparam defaultFontSize 10
+skinparam classFontSize 11
+skinparam backgroundColor white
+skinparam classBackgroundColor #F8F9FA
+skinparam classBorderColor #6C757D
 
-**Files will be rendered when:**
-- ✅ PNG or SVG output files are missing
-- ✅ Source `.puml` file is newer than existing outputs
-- ✅ Source file has uncommitted changes in git
-- ✅ Using `--force` flag
+' Abstract base classes
+abstract class BaseClass #LightGray {
+    # protectedField: type
+    + publicMethod(): returnType
+    {abstract} + abstractMethod(): returnType
+}
 
-**Files will be skipped when:**
-- ⏭️ Both PNG and SVG files exist and are up-to-date
-- ⏭️ No git changes detected
-- ⏭️ Source file is older than output files
+package "Core Classes" #LightBlue {
+    class MainClass #White {
+        - privateField: type
+        + publicField: type
+        --
+        + constructor(params)
+        + publicMethod(): returnType
+        - privateMethod(): returnType
+    }
+}
 
-**Example output:**
+package "Data Interfaces" #LightCyan {
+    interface DataInterface #White {
+        + field: type
+        + method(): returnType
+    }
+}
+
+package "Types & Enums" #LightYellow {
+    enum StatusEnum #White {
+        ACTIVE = "active"
+        INACTIVE = "inactive"
+    }
+}
+
+' Relationships
+BaseClass <|-- MainClass
+MainClass --> DataInterface : implements
+MainClass --> StatusEnum : uses
+@enduml
 ```
-📋 Rendering Summary:
-   Total files found: 4
-   Files to render: 1
-   Files to skip: 3
+
+**Key Principles:**
+- Group classes by logical packages/namespaces
+- Use inheritance arrows (`<|--`) for extends/implements
+- Use composition arrows (`*--`, `o--`) for ownership
+- Use dependency arrows (`-->`, `..>`) for usage
+- Include method signatures and important fields
+- Color-code by responsibility (entities, services, utilities)
+
+---
+
+#### ⚡ **Activity Diagram Best Practices**
+
+**Purpose**: Show workflow, business processes, and user interactions step-by-step.
+
+**Template Structure:**
+```plantuml
+@startuml [ComponentName] Activity Diagram
+!theme plain
+skinparam defaultFontSize 11
+skinparam activityFontSize 10
+skinparam backgroundColor white
+skinparam activityBackgroundColor #E6F3FF
+skinparam activityBorderColor #4A90E2
+skinparam activityStartColor #5CB85C
+skinparam activityEndColor #D9534F
+
+start
+
+:User initiates action;
+#LightBlue:System receives request;
+
+if (Validation successful?) then (yes)
+    #LightGreen:Process request;
+    #LightYellow:Update data;
+    
+    fork
+        #LightCyan:Send notification;
+    fork again
+        #Wheat:Log activity;
+    end fork
+    
+else (no)
+    #LightPink:Display error message;
+    #MistyRose:Log error;
+endif
+
+:Return response;
+stop
+@enduml
 ```
 
-### 🔧 Troubleshooting
+**Key Principles:**
+- Use consistent color coding for different action types:
+  - `#LightBlue`: User actions
+  - `#LightGreen`: Successful system operations
+  - `#LightYellow`: Data operations
+  - `#LightPink/#MistyRose`: Error handling
+- Include decision points with clear yes/no paths
+- Use `fork`/`end fork` for parallel processes
+- Add notes for complex business rules
+- Show both happy path and error scenarios
 
-**Dependencies missing:**
-- The script will automatically detect missing Java or Graphviz
-- Choose `[j]` to install Java, `[g]` to install Graphviz, or `[a]` for both
-- Press `Ctrl+C` to exit if you prefer manual installation
+---
 
-**Java not found:**
-- Install Java with `sudo apt install default-jre`
-- Or use the script's interactive installation
+#### 🎯 **Object Diagram Best Practices**
 
-**Graphviz not found:**
-- Install Graphviz with `sudo apt update && sudo apt install -y graphviz`
-- Or use the script's interactive installation
+**Purpose**: Show runtime instances and their relationships at a specific moment in time.
 
-**No diagrams found:**
-- Make sure your `.puml` or `.plantuml` files are in the `diagrams/` folder
+**Template Structure:**
+```plantuml
+@startuml [ComponentName] Object Diagram
+!theme plain
+skinparam linetype ortho
+skinparam objectBorderThickness 2
+skinparam defaultFontSize 10
+skinparam objectFontSize 9
+skinparam backgroundColor white
+skinparam objectBackgroundColor #F8F9FA
 
-**All diagrams are skipped:**
-- This is normal! It means all your diagrams are up-to-date
-- Use `./render-diagrams.sh --force` to render all files anyway
-- Check the summary to see which files were skipped and why
+object "mainInstance : MainClass" as main #LightBlue {
+    id: "abc123"
+    status: "active"
+    timestamp: "2025-06-19T10:30:00Z"
+}
 
-**Rendering failed:**
-- Check PlantUML syntax in your diagrams
-- Ensure both Java and Graphviz are properly installed
+object "dataInstance : DataClass" as data #LightCyan {
+    value: "sample data"
+    isValid: true
+    lastModified: "2025-06-19T10:25:00Z"
+}
 
-**Wrong output filenames:**
-- The script uses the title from `@startuml Title` in your PlantUML files
-- Make sure your `@startuml` directive has the correct title
-- Follow the naming convention: `@startuml Component Name Diagram Type Diagram`
-- Example: `@startuml My Diagram Name` → `My Diagram Name.png`
-- See the **File Naming Best Practices** section for detailed guidelines
+object "configInstance : ConfigClass" as config #LightYellow {
+    setting1: "value1"
+    setting2: 42
+    enabled: true
+}
 
-### 📚 Resources
+' Relationships
+main ||--o data : contains
+main ||..o config : uses
 
-- [PlantUML Documentation](https://plantuml.com/)
-- [PlantUML Language Reference](https://plantuml.com/guide)
-- [Online PlantUML Editor](https://www.plantuml.com/plantuml/uml/)
+note top of main #E8F5E8
+  **Runtime State Example**
+  Shows actual values during
+  typical system operation
+end note
+@enduml
+```
+
+**Key Principles:**
+- Use realistic sample data that represents typical usage
+- Show object state at meaningful moments (after initialization, during processing, etc.)
+- Include timestamps and IDs to show temporal relationships
+- Use different line styles for different relationship types
+- Add notes explaining the context or significance of the state
+
+---
+
+#### 🔧 **Component-Specific Guidelines**
+
+**For React Components:**
+- Package Diagram: Show component hierarchy, hooks, and external libraries
+- Class Diagram: Include props interfaces, state management, and lifecycle
+- Activity Diagram: Focus on user interactions and state changes
+- Object Diagram: Show component instances with actual prop values
+
+**For Backend Services:**
+- Package Diagram: Show service layers, data access, and external APIs
+- Class Diagram: Include service classes, DTOs, and repository patterns
+- Activity Diagram: Focus on request processing and business logic flow
+- Object Diagram: Show service instances with configuration and dependencies
+
+**For Testing Frameworks:**
+- Package Diagram: Show test organization and configuration files
+- Class Diagram: Include test classes, mocks, and assertion utilities
+- Activity Diagram: Focus on test execution flow and setup/teardown
+- Object Diagram: Show test instances with actual test data and configurations
+
+---
+
+#### 🚀 **AI Prompt Templates**
+
+**For Package Diagrams:**
+```
+Create a PlantUML package diagram for [ComponentName] showing:
+- Main system packages and their components
+- External dependencies and integrations
+- Service layers and data flow
+- Use the GitRay wiki color scheme and styling
+- Follow the package diagram best practices template
+```
+
+**For Class Diagrams:**
+```
+Create a PlantUML class diagram for [ComponentName] showing:
+- Main classes with key methods and properties
+- Interfaces and abstract classes
+- Inheritance and composition relationships
+- Group related classes in packages
+- Use GitRay wiki styling and color conventions
+```
+
+**For Activity Diagrams:**
+```
+Create a PlantUML activity diagram for [ComponentName] showing:
+- User workflow from start to finish
+- Decision points and error handling
+- Parallel processes where applicable
+- Use color coding: blue for user actions, green for success, pink for errors
+- Include relevant notes for business logic
+```
+
+**For Object Diagrams:**
+```
+Create a PlantUML object diagram for [ComponentName] showing:
+- Runtime instances with realistic sample data
+- Object relationships and dependencies
+- State at a meaningful moment in execution
+- Include explanatory notes about the context
+- Use GitRay wiki object styling
+```
