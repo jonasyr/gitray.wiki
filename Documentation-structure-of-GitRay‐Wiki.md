@@ -91,6 +91,8 @@
 **Documentation of structures:**
 # Structure of {{Name of the structure}}
 
+>**Back to [Home](https://github.com/jonasyr/gitray/wiki)**
+
 ## Table of Contents
 
 - [Description](#description)
