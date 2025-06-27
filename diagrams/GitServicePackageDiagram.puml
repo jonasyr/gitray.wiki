@@ -1,0 +1,61 @@
+@startuml GitService Package Diagram
+!theme plain
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam defaultFontSize 12
+skinparam packageFontSize 14
+skinparam componentFontSize 11
+
+package "Backend Application" #LightBlue {
+    package "API Routes" #LightYellow {
+        component [CommitRoutes] #White
+        component [RepositoryRoutes] #White
+        component [HealthRoutes] #White
+    }
+    
+    package "Services" #LightGreen {
+        component [GitService] #White
+        component [RepositoryCache] #White
+        component [Cache] #White
+        component [RepositoryCoordinator] #White
+    }
+    
+    package "Utils" #LightCyan {
+        component [GitUtils] #White
+        component [MemoryPressureManager] #White
+        component [LockManager] #White
+        component [CleanupScheduler] #White
+    }
+    
+    package "Config" #Wheat {
+        component [Configuration] #White
+    }
+}
+
+package "External Dependencies" #LightGray {
+    component [SimpleGitLibrary] #White
+    component [Redis] #White
+    component [FileSystem] #White
+}
+
+package "Shared Types" #Lavender {
+    component [CommitTypes] #White
+    component [RepositoryTypes] #White
+}
+
+' Relationships
+[CommitRoutes] --> [GitService] : uses
+[RepositoryRoutes] --> [GitService] : uses
+[GitService] --> [SimpleGitLibrary] : wraps
+[GitService] --> [GitUtils] : uses
+[GitService] --> [MemoryPressureManager] : monitors
+[GitService] --> [CommitTypes] : returns
+[GitService] --> [RepositoryTypes] : returns
+[GitService] --> [Cache] : leverages
+[RepositoryCache] --> [GitService] : encapsulates
+[RepositoryCache] --> [Cache] : uses
+[Cache] --> [Redis] : connects to
+[GitService] --> [FileSystem] : manages repos
+[GitService] --> [Configuration] : reads settings
+[CleanupScheduler] --> [GitService] : cleanup
+@enduml

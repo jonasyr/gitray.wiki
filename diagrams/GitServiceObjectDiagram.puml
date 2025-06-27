@@ -1,0 +1,71 @@
+@startuml GitService Object Diagram
+!theme plain
+skinparam linetype ortho
+skinparam objectBorderThickness 2
+skinparam defaultFontSize 10
+skinparam objectFontSize 9
+skinparam backgroundColor white
+skinparam objectBackgroundColor #F8F9FA
+
+object "gitService : GitService" as gitService #LightBlue {
+    simpleGit: SimpleGit
+    cloneDepth: 100
+    streamingThreshold: 5000
+    maxConcurrency: 4
+}
+
+object "repositoryCache : RepositoryCache" as repoCache #LightCyan {
+    ttl: 3600
+    maxEntries: 50
+    activeCacheHits: 143
+    activeCacheMisses: 17
+}
+
+object "memoryManager : MemoryPressureManager" as memManager #LightYellow {
+    thresholdMB: 512
+    currentPressure: "LOW"
+    isUnderPressure: false
+}
+
+object "gitRepoInstance : GitRepository" as gitRepo #Wheat {
+    url: "https://github.com/org/repo.git"
+    path: "/tmp/gitray-123456"
+    isTemporary: true
+    lastAccessed: "2025-06-27T10:15:30Z"
+}
+
+object "commit : Commit" as commit #LightGreen {
+    hash: "a1b2c3d4e5f6..."
+    message: "Fix memory leak in cache service"
+    authorName: "Jane Developer"
+    authorEmail: "jane@example.com"
+    date: "2025-06-15T22:30:45Z"
+    stats: { insertions: 45, deletions: 12 }
+}
+
+object "cacheService : Cache" as cache #Lavender {
+    redisConnected: true
+    localCacheEnabled: true
+    distributedInvalidationEnabled: true
+}
+
+' Relationships
+gitService ||--o gitRepo : manages
+gitService ||--o memManager : monitors
+gitService ||--o cache : uses
+repoCache ||--o gitService : wraps
+gitService ||..> commit : produces
+cache ||--o repoCache : serves
+
+note top of gitRepo #E8F5E8
+  **Runtime Repository Instance**
+  Temporary cloned repository
+  being processed by GitService
+end note
+
+note bottom of commit #E8F5E8
+  **Sample Commit Object**
+  Transformed from Git data
+  into application domain object
+end note
+@enduml

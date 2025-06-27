@@ -1,0 +1,52 @@
+@startuml GitService Activity Diagram
+!theme plain
+skinparam defaultFontSize 11
+skinparam activityFontSize 10
+skinparam backgroundColor white
+skinparam activityBackgroundColor #E6F3FF
+skinparam activityBorderColor #4A90E2
+skinparam activityStartColor #5CB85C
+skinparam activityEndColor #D9534F
+
+start
+
+#LightBlue:API receives repository request;
+#LightYellow:Check cache for repository data;
+
+if (Cache hit?) then (yes)
+    #LightGreen:Retrieve from cache;
+else (no)
+    if (Repository already cloned?) then (yes)
+        #LightCyan:Use existing repository;
+    else (no)
+        #Wheat:Create temporary directory;
+        #LightYellow:Clone repository with depth limit;
+        
+        note right
+          GIT_CLONE_DEPTH from config
+          determines clone depth
+        end note
+    endif
+    
+    #LightGreen:Execute Git operations;
+    
+    if (Memory pressure detected?) then (yes)
+        #LightPink:Switch to streaming mode;
+    else (no)
+        #LightGreen:Load all commits;
+    endif
+    
+    #LightGreen:Transform Git data to app objects;
+    #LightCyan:Store in cache;
+    
+    fork
+        #Wheat:Schedule repository cleanup;
+    fork again 
+        #Wheat:Collect operation metrics;
+    end fork
+endif
+
+#LightBlue:Return processed Git data;
+
+stop
+@enduml

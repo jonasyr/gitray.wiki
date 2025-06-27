@@ -1,0 +1,131 @@
+@startuml GitService Class Diagram
+!theme plain
+skinparam linetype ortho
+skinparam defaultFontSize 10
+skinparam classFontSize 11
+skinparam backgroundColor white
+skinparam classBackgroundColor #F8F9FA
+skinparam classBorderColor #6C757D
+
+package "Service Layer" #LightBlue {
+    class GitService {
+        - simpleGit: SimpleGit
+        - logger: Logger
+        - metrics: MetricsService
+        - memoryPressureManager: MemoryPressureManager
+        - lockManager: LockManager
+        - cacheService: Cache
+        - repositoryCoordinator: RepositoryCoordinator
+        --
+        + cloneRepository(url: string): Promise<string>
+        + getCommits(url: string, options?: CommitOptions): Promise<Commit[]>
+        + getCommitStream(url: string, options?: CommitOptions): ReadableStream<Commit>
+        + cleanup(olderThan?: Date): Promise<void>
+        - transformCommitData(rawCommit: any): Commit
+        - handleMemoryPressure(): void
+    }
+    
+    class RepositoryCache {
+        - cache: Cache
+        - ttl: number
+        - gitService: GitService
+        --
+        + getCachedCommits(url: string): Promise<Commit[] | null>
+        + setCachedCommits(url: string, commits: Commit[]): Promise<void>
+        + invalidateCache(url: string): Promise<void>
+        + getRepositoryInfo(url: string): Promise<RepositoryInfo | null>
+    }
+
+    class Cache {
+        - redisClient: RedisClient
+        - localCache: Map<string, any>
+        --
+        + get<T>(key: string): Promise<T | null>
+        + set<T>(key: string, value: T, ttl?: number): Promise<void>
+        + invalidate(pattern: string): Promise<void>
+        + publishInvalidation(key: string): Promise<void>
+    }
+}
+
+package "Utils" #LightCyan {
+    class GitUtils {
+        + {static} shallowClone(url: string, dir: string, depth: number): Promise<void>
+        + {static} parseGitUrl(url: string): GitUrlInfo
+        + {static} cleanupRepo(dir: string): Promise<void>
+    }
+    
+    class MemoryPressureManager {
+        - threshold: number
+        - checkInterval: number
+        - isUnderPressure: boolean
+        --
+        + checkMemoryPressure(): boolean
+        + onPressureChange(callback: (isUnderPressure: boolean) => void): void
+        + startMonitoring(): void
+        + stopMonitoring(): void
+    }
+    
+    class LockManager {
+        - locks: Map<string, Semaphore>
+        --
+        + acquireLock(resourceId: string): Promise<void>
+        + releaseLock(resourceId: string): void
+        + isLocked(resourceId: string): boolean
+    }
+}
+
+package "Shared Types" #LightYellow {
+    class Commit {
+        + hash: string
+        + message: string
+        + authorName: string
+        + authorEmail: string
+        + date: Date
+        + stats: CommitStats
+        + files: CommitFile[]
+    }
+    
+    class RepositoryInfo {
+        + url: string
+        + name: string
+        + description: string
+        + defaultBranch: string
+        + lastUpdated: Date
+        + size: number
+    }
+    
+    interface CommitOptions {
+        + branch?: string
+        + since?: Date
+        + until?: Date
+        + author?: string
+        + maxCount?: number
+        + path?: string
+    }
+}
+
+package "External" #Gainsboro {
+    class SimpleGit {
+    }
+    
+    class RedisClient {
+    }
+    
+    class Logger {
+    }
+}
+
+' Relationships
+GitService --> SimpleGit : uses
+GitService --> MemoryPressureManager : monitors
+GitService --> LockManager : manages concurrency
+GitService --> Logger : logs activity
+GitService --> GitUtils : uses
+GitService --> "Commit[]" : produces
+GitService --> Cache : uses
+
+RepositoryCache --> GitService : encapsulates
+RepositoryCache --> Cache : uses
+Cache --> RedisClient : connects to
+
+@enduml
