@@ -19,7 +19,7 @@
 - [Structure of Naming conventions](https://github.com/jonasyr/gitray/wiki/Structure-of-Naming-conventions)
 - [Folder structure from GitRay](https://github.com/jonasyr/gitray/wiki/Folder-structure-from-GitRay)
 - [Structure of Unit Testing](https://github.com/jonasyr/gitray/wiki/Structure-of-Unit-Testing)
-- [Structure of packages/shared-types](https://github.com/jonasyr/gitray/wiki/Structure-of-packages-shared%E2%80%90types)
+- [Structure of packages shared-types](https://github.com/jonasyr/gitray/wiki/Structure-of-packages-shared%E2%80%90types)
 
 ## Documentation of the components
 
