@@ -26,6 +26,7 @@
 
 - [MainPage Component](https://github.com/jonasyr/gitray/wiki/MainPage-Component)
 - [The root-config component](https://github.com/jonasyr/gitray/wiki/The-root%E2%80%90config-component)
+- [Git Service](https://github.com/jonasyr/gitray/wiki/Git-Service)
 
 ## Documentation of the features
 
