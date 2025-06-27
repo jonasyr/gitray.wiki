@@ -21,6 +21,7 @@
 - [Structure of Unit Testing](https://github.com/jonasyr/gitray/wiki/Structure-of-Unit-Testing)
 - [Structure of packages shared-types](https://github.com/jonasyr/gitray/wiki/Structure-of-packages-shared%E2%80%90types)
 - [Structure of Frontend Configuration](https://github.com/jonasyr/gitray/wiki/Structure-of-Frontend-Configuration)
+- [Structure of Backend API](https://github.com/jonasyr/gitray/wiki/Structure-of-Backend-API)
 
 ## Documentation of the components
 
