@@ -13,7 +13,7 @@
 **Documentation of features or components:**
 # {{Name of the feature/component}}
 
-
+>**Back to [Home](https://github.com/jonasyr/gitray/wiki)**
 
 ## Table of Contents
 
