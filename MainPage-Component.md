@@ -29,31 +29,40 @@
 **Overview of `MainPage`:**
 - Main application page that serves as the central hub for GitRay's repository visualization functionality.
 - Orchestrates repository input and displays commit information with interactive visualizations.
-- Provides a responsive layout with header, main content area, and footer.
+- Provides a responsive layout with header (including logo and login/signup buttons), main content area, and footer.
 - Features dynamic switching between commit list and activity heatmap views.
 - Handles loading states, error management, and user interactions for repository data visualization.
+- Includes placeholder explanation buttons when no repository data is loaded.
 
 ## Implementation
 
 **What does this component exactly do:**
 - The MainPage component serves as the primary interface for users to analyze Git repositories.
-- A user can enter a repository URL.
+- A user can enter a repository URL through the RepoInput component.
+- The component manages authentication UI elements (login/signup buttons in the header).
+- Displays explanatory placeholder buttons when no data is loaded.
 
 **Trigger:**
 - User input of a repository URL through the RepoInput component, followed by clicking the "Visualize" button.
 
 **What happens with the GUI:**
-- Displays a loading animation (`RiveLoader`) while fetching data.
-- Shows error messages in red-bordered containers if requests fail.
-- Renders navigation buttons to switch between "Commit List" and "Activity Heatmap" views.
+- Displays a loading animation (`RiveLoader`) with message "Loading repository data..." while fetching data.
+- Shows error messages in red-bordered containers (red-900 background with red-700 border) if requests fail.
+- Renders navigation buttons to switch between "Commit List" and "Activity Heatmap" views with green styling for active state.
 - Dynamically displays either the `CommitList` or `ActivityHeatmap` component based on user selection.
-- Shows placeholder explanation buttons when no repository data is loaded.
+- Shows heatmap view by default after successful data fetch.
+- Displays placeholder explanation buttons (Explanation 1, 2, 3) when no repository data is loaded.
+- Header includes animated logo and login/signup buttons.
+- Footer contains placeholder text for impressum, privacy policy, and about us information.
 
 **What happens in the background/Backend:**
 - Calls the `getRepositoryFullData` API endpoint with the repository URL and 'day' time period.
-- Fetches comprehensive repository data including commits and heatmap information in a single optimized request.
+- Uses POST request to `/api/repositories/full-data` endpoint.
+- Fetches comprehensive repository data including both commits and heatmap information in a single optimized request.
+- Returns structured data with `commits` array and `heatmapData` object.
 - Updates component state with received commit data.
-- Handles error cases and displays appropriate user feedback.
+- Handles error cases with detailed error messages and displays appropriate user feedback.
+- Automatically enables heatmap view upon successful data fetch.
 
 ## Structure
 
