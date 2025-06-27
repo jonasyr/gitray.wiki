@@ -35,31 +35,39 @@ This is the structure of the `frontend` and `backend` technologies, as well as t
 
 ### Frontend Technologies
 
-- `React (v19)`
+- `React (v19.1)`
 	- Component‑based UI library.
 	- Chosen for its ecosystem, TypeScript support and seamless HMR via Vite.
-- `Vite (v6)`
+- `Vite (v6.3)`
 	- Next‑gen build tool with native ES module support and ultra‑fast cold starts.
 - `TypeScript (~5.7)`
 	- Static typing for early error detection, better refactoring and IDE integration.
-- `Tailwind CSS (v4)`
+- `Tailwind CSS (v4.1)`
 	- Utility‑first CSS framework for rapid, consistent styling without leaving markup.
 - `ESLint + Prettier`
 	- Enforces code quality and consistent formatting across the team.
 
 ### Backend Technologies
 
-- `Node.js + Express (v5)`
+- `Node.js + Express (v5.1)`
 	- Minimal, flexible HTTP server framework.
 	- Chosen for low boilerplate and rich middleware ecosystem.
-- `TypeScript`
+- `TypeScript (~5.7)`
 	- Ensures type safety end‑to‑end, aligning with front‑end stack.
-- `simple‑git`
+- `simple‑git (v3.27)`
 	- Programmatic Git operations with familiar API.
-- `dotenv`
+- `dotenv (v16.5)`
 	- Manages environment variables securely.
-- `cors`
+- `cors (v2.8)`
 	- Enables cross‑origin API access.
+- `winston (v3.17)`
+	- Professional logging with multiple transports and log rotation.
+- `helmet (v8.1)`
+	- Security middleware for Express.
+- `express-rate-limit (v7.5)`
+	- Rate limiting middleware.
+- `ioredis (v5.6)`
+	- Redis client for caching and distributed operations.
 
 ### Unit Testing Technologies
 
@@ -74,7 +82,7 @@ This is the structure of the `frontend` and `backend` technologies, as well as t
 - _Test Runner_
     - `Vitest` with `React` support
 - _Testing Environment_
-    - `jsdom` for DOM simulation
+    - `jsdom` (v26.1) for DOM simulation
 - _React Testing_
     - `@testing-library/react` (v14.3.1) - Component testing utilities
     - `@testing-library/user-event` (v14.6.1) - User interaction simulation
@@ -84,6 +92,8 @@ This is the structure of the `frontend` and `backend` technologies, as well as t
         - Automatic cleanup after each test
         - Mock for `window.matchMedia`
     - `React 19` compatibility configuration
+- _Performance Optimization_
+    - Thread pool with 80% of available CPU cores
 
 #### Backend Testing Stack
 
@@ -95,6 +105,8 @@ This is the structure of the `frontend` and `backend` technologies, as well as t
     - Pure `Node.js` environment
 - _Timeout_
     - 10-second test timeout configuration
+- _Performance Optimization_
+    - Thread pool with 80% of available CPU cores
 
 #### Additional Testing Tools
 
@@ -112,7 +124,7 @@ This is the structure of the `frontend` and `backend` technologies, as well as t
 - _Multi-project coverage_
     - Separate coverage for frontend and backend
 - _Coverage merging_
-    - Uses `nyc` to merge coverage reports from both projects
+    - Uses `nyc` (v17.1) to merge coverage reports from both projects
 - _Output formats_
     - HTML, LCOV, and text reports
 - _Exclusions_
@@ -125,23 +137,56 @@ This is the structure of the `frontend` and `backend` technologies, as well as t
 - _Features_
     - Custom metrics tracking
     - Multiple test scenarios (smoke, stress)
-    - HTML reporting capability
+    - HTML reporting capability via `k6-html-reporter`
 
 ### Package Manager
 
-- `pnpm (v10)`
+- `pnpm (v10.12)`
 	- Disk‑efficient installs, strict workspace management and fast CLI.
 
 ### Other Tools and Libraries
 
-- `nodemon`, `ts-node`
-	- for live‑reload development.
-- `husky`, `lint-staged`
+#### Development Tools
+- `nodemon (v3.1)`, `tsx (v4.20)`
+	- for live‑reload development with TypeScript support.
+- `husky (v8.0)`, `lint-staged (v15.5)`
 	- for pre‑commit linting & formatting.
-- `@eslint/js`, `eslint-plugin-react-hooks`, `jsx-a11y`
+
+#### Linting and Code Quality
+- `@eslint/js (v9.27)`, `eslint-plugin-react-hooks (v5.2)`, `eslint-plugin-jsx-a11y (v6.10)`
 	- for advanced lint rules.
-- `D3.js` / `visx` (planned)
-	- for data visualizations.
+- `eslint-plugin-sonarjs (v3.0)`
+	- for SonarJS code quality rules.
+- `markdownlint-cli2 (v0.17)`
+	- for Markdown linting.
+
+#### Frontend Libraries
+- `axios (v1.9)`
+	- HTTP client for API requests.
+- `apexcharts (v4.7)` / `react-apexcharts (v1.7)`
+	- for data visualizations and charts.
+- `react-calendar-heatmap (v1.10)`
+	- for calendar-based data visualization.
+- `react-select (v5.10)`
+	- enhanced select components.
+- `date-fns (v4.1)`
+	- date utility library.
+- `@rive-app/react-canvas (v4.21)`
+	- for interactive animations.
+
+#### Backend Libraries
+- `express-validator (v7.2)`
+	- request validation middleware.
+- `prom-client (v15.1)`
+	- Prometheus metrics collection.
+- `nanoid (v5.1)`
+	- unique ID generation.
+- `zod (v3.25)`
+	- TypeScript-first schema validation.
+
+#### Shared Packages
+- `@gitray/shared-types`
+	- workspace package for shared TypeScript types between frontend and backend.
 
 ## Explanation
 
@@ -149,3 +194,5 @@ This is the structure of the `frontend` and `backend` technologies, as well as t
 - _Performance & DX:_ `Vite` & `pnpm` speed up feedback loops.
 - _Type Safety:_ `TypeScript` prevents a whole class of runtime errors.
 - _Ecosystem:_ `React` & `Express` have vast community support.
+- _Monitoring:_ Integrated logging, metrics, and performance testing.
+- _Security:_ Helmet, rate limiting, and input validation.
