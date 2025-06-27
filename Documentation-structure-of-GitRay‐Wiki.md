@@ -7,13 +7,11 @@
    ╚═════╝ ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   
     Official Wiki of the GitRay Repository!
 ```
-
+>**Back to [Home](https://github.com/jonasyr/gitray/wiki)**
 ---
 
 **Documentation of features or components:**
 # {{Name of the feature/component}}
-
->**Back to [Home](https://github.com/jonasyr/gitray/wiki)**
 
 ## Table of Contents
 
@@ -90,8 +88,6 @@
 
 **Documentation of structures:**
 # Structure of {{Name of the structure}}
-
->**Back to [Home](https://github.com/jonasyr/gitray/wiki)**
 
 ## Table of Contents
 
