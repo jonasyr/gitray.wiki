@@ -20,6 +20,7 @@
 - [Folder structure from GitRay](https://github.com/jonasyr/gitray/wiki/Folder-structure-from-GitRay)
 - [Structure of Unit Testing](https://github.com/jonasyr/gitray/wiki/Structure-of-Unit-Testing)
 - [Structure of packages shared-types](https://github.com/jonasyr/gitray/wiki/Structure-of-packages-shared%E2%80%90types)
+- [Structure of Frontend Configuration](https://github.com/jonasyr/gitray/wiki/Structure-of-Frontend-Configuration)
 
 ## Documentation of the components
 
