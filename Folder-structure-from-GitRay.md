@@ -7,8 +7,10 @@
    ╚═════╝ ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   
     Official Wiki of the GitRay Repository!
 ```
-
+>**Back to [Home](https://github.com/jonasyr/gitray/wiki)**
 ---
+
+>**Back to [Home](https://github.com/jonasyr/gitray/wiki)**
 
 ## Table of Contents
 
