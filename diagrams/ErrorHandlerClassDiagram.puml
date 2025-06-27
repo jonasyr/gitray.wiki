@@ -1,0 +1,128 @@
+@startuml ErrorHandler Class Diagram
+!theme plain
+skinparam linetype ortho
+skinparam defaultFontSize 10
+skinparam classFontSize 11
+skinparam backgroundColor white
+skinparam classBackgroundColor #F8F9FA
+skinparam classBorderColor #6C757D
+
+package "Express Framework" #LightGray {
+    interface ErrorRequestHandler #White {
+        + (err: Error, req: Request, res: Response, next: NextFunction): void
+    }
+    
+    class Request #White {
+        + path: string
+        + method: string
+        + headers: Record<string, string>
+    }
+    
+    class Response #White {
+        + status(code: number): Response
+        + json(body: object): Response
+    }
+}
+
+package "Error Handler Module" #LightBlue {
+    class ErrorHandler #White {
+        - logger: Logger
+        + errorHandler(err: Error, req: Request, res: Response, next: NextFunction): void
+        - handleGitrayError(err: GitrayError, res: Response): void
+        - handleUnknownError(err: Error, res: Response): void
+    }
+}
+
+package "Shared Types" #LightCyan {
+    abstract class GitrayError #White {
+        + message: string
+        + statusCode: number
+        + code?: string
+        + name: string
+        + stack?: string
+        + constructor(message: string, statusCode?: number, code?: string)
+    }
+    
+    class ValidationError #White {
+        + errors?: any[]
+        + constructor(message: string, errors?: any[])
+    }
+    
+    class RepositoryError #White {
+        + repoUrl?: string
+        + constructor(message: string, repoUrl?: string)
+    }
+    
+    class TransactionRollbackError #White {
+        + transactionId?: string
+        + failedOperations?: string[]
+        + constructor(message: string, transactionId?: string, failedOperations?: string[])
+    }
+    
+    enum HTTP_STATUS #White {
+        OK = 200
+        BAD_REQUEST = 400
+        NOT_FOUND = 404
+        INTERNAL_SERVER_ERROR = 500
+    }
+}
+
+package "Services" #LightYellow {
+    interface Logger #White {
+        + error(message: string, context: object): void
+    }
+    
+    class MetricsService #White {
+        + recordDetailedError(component: string, error: Error, context: object): void
+        + updateServiceHealthScore(service: string, metrics: object): void
+        + getUserType(req: Request): string
+        + recordFeatureUsage(feature: string, userType: string, success: boolean, action: string): void
+    }
+}
+
+package "Types & Interfaces" #Wheat {
+    interface ErrorContext #White {
+        + userImpact?: 'blocking' | 'degraded' | 'none'
+        + recoveryAction?: 'retry' | 'fallback' | 'manual'
+        + severity?: 'critical' | 'warning' | 'info'
+    }
+    
+    interface ServiceHealthMetrics #White {
+        + errorRate: number
+        + responseTime: number
+    }
+}
+
+' Inheritance relationships
+GitrayError <|-- ValidationError
+GitrayError <|-- RepositoryError
+GitrayError <|-- TransactionRollbackError
+
+' Implementation relationships
+ErrorHandler ..|> ErrorRequestHandler : implements
+ErrorHandler --> Logger : uses
+ErrorHandler --> MetricsService : uses
+ErrorHandler --> GitrayError : handles
+ErrorHandler --> HTTP_STATUS : uses
+
+' Dependency relationships
+MetricsService --> ErrorContext : uses
+MetricsService --> ServiceHealthMetrics : uses
+ErrorHandler --> Request : processes
+ErrorHandler --> Response : modifies
+
+note top of ErrorHandler #E8F5E8
+  **Central Error Processing**
+  - Implements Express ErrorRequestHandler
+  - Differentiates GitrayError types
+  - Integrates logging and metrics
+  - Returns structured responses
+end note
+
+note bottom of GitrayError #FFE4B5
+  **Structured Error Hierarchy**
+  - Base class for known application errors
+  - Includes HTTP status codes and error codes
+  - Enables specific error handling strategies
+end note
+@enduml

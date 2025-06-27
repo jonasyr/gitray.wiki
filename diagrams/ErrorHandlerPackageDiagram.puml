@@ -1,0 +1,58 @@
+@startuml ErrorHandler Package Diagram
+!theme plain
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam defaultFontSize 12
+skinparam packageFontSize 14
+skinparam componentFontSize 11
+
+package "GitRay Backend Application" #LightBlue {
+    package "Middleware Layer" #LightGreen {
+        component [Error Handler] #White
+        component [Request ID] #White
+        component [Validation] #White
+        component [Memory Pressure] #White
+    }
+    
+    package "Services" #LightCyan {
+        component [Logger Service] #White
+        component [Metrics Service] #White
+    }
+    
+    package "Routing Layer" #LightYellow {
+        component [Commit Routes] #White
+        component [Repository Routes] #White
+        component [Health Routes] #White
+    }
+}
+
+package "Shared Types Package" #Wheat {
+    component [GitrayError Classes] #White
+    component [HTTP Status Constants] #White
+    component [Interface Definitions] #White
+}
+
+package "External Monitoring" #LightGray {
+    component [Prometheus Metrics] #White
+    component [Log Aggregation] #White
+}
+
+' Relationships
+[Error Handler] --> [Logger Service] : logs error details
+[Error Handler] --> [Metrics Service] : records error metrics
+[Error Handler] --> [GitrayError Classes] : handles known errors
+[Error Handler] --> [HTTP Status Constants] : uses status codes
+[Commit Routes] --> [Error Handler] : throws errors
+[Repository Routes] --> [Error Handler] : throws errors
+[Health Routes] --> [Error Handler] : throws errors
+[Metrics Service] --> [Prometheus Metrics] : exports metrics
+[Logger Service] --> [Log Aggregation] : sends logs
+
+note bottom of [Error Handler] #E8F5E8
+  **Central Error Processing**
+  - Catches all unhandled errors
+  - Differentiates GitrayError from unknown errors
+  - Provides structured JSON responses
+  - Integrates with monitoring systems
+end note
+@enduml

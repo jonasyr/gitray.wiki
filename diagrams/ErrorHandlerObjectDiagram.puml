@@ -1,0 +1,87 @@
+@startuml ErrorHandler Object Diagram
+!theme plain
+skinparam linetype ortho
+skinparam objectBorderThickness 2
+skinparam defaultFontSize 10
+skinparam objectFontSize 9
+skinparam backgroundColor white
+skinparam objectBackgroundColor #F8F9FA
+
+object "gitrayError : GitrayError" as gitrayErr #LightPink {
+    message: "Repository not found"
+    statusCode: 404
+    code: "REPOSITORY_ERROR"
+    name: "RepositoryError"
+    stack: "RepositoryError: Repository not found\n    at /src/services/gitService.js:42:11"
+}
+
+object "request : Request" as req #LightBlue {
+    path: "/api/repositories/invalid-repo"
+    method: "GET"
+    userAgent: "Mozilla/5.0 (Chrome)"
+    apiKey: undefined
+}
+
+object "response : Response" as res #LightCyan {
+    statusCode: 404
+    errorMessage: "Repository not found"
+    errorCode: "REPOSITORY_ERROR"
+}
+
+object "logEntry : LogEntry" as log #LightYellow {
+    level: "error"
+    message: "Error occurred"
+    errorDetails: "Repository not found"
+    path: "/api/repositories/invalid-repo"
+    method: "GET"
+    userType: "ui"
+    timestamp: "2025-06-27T14:30:15.123Z"
+}
+
+object "metricRecord : ErrorMetric" as metric #Wheat {
+    component: "api"
+    error_category: "validation"
+    error_severity: "warning"
+    user_impact: "degraded"
+    recovery_action: "retry"
+    repo_type: "unknown"
+    timestamp: "2025-06-27T14:30:15.125Z"
+}
+
+object "healthScore : ServiceHealth" as health #Lavender {
+    service: "api"
+    errorRate: 1
+    responseTime: 0
+    timestamp: "2025-06-27T14:30:15.126Z"
+}
+
+object "featureUsage : FeatureMetric" as feature #LightGray {
+    feature: "repositories"
+    userType: "ui"
+    success: false
+    action: "api_call"
+    timestamp: "2025-06-27T14:30:15.127Z"
+}
+
+' Relationships
+req ||--o gitrayErr : triggers
+gitrayErr ||--o res : generates
+gitrayErr ||--o log : creates
+gitrayErr ||--o metric : records
+req ||--o health : updates
+req ||--o feature : tracks
+
+note top of gitrayErr #FFE4B5
+  **Runtime Error Instance**
+  Shows actual GitrayError during
+  repository lookup failure with
+  structured error response
+end note
+
+note bottom of metric #E8F5E8
+  **Comprehensive Metrics**
+  Parallel recording of error details,
+  service health, and feature usage
+  for monitoring and analytics
+end note
+@enduml

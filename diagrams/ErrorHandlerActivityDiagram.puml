@@ -1,0 +1,76 @@
+@startuml ErrorHandler Activity Diagram
+!theme plain
+skinparam defaultFontSize 11
+skinparam activityFontSize 10
+skinparam backgroundColor white
+skinparam activityBackgroundColor #E6F3FF
+skinparam activityBorderColor #4A90E2
+skinparam activityStartColor #5CB85C
+skinparam activityEndColor #D9534F
+
+start
+
+#LightBlue:Express middleware chain throws error;
+#LightBlue:Error Handler receives error object;
+
+:Determine user type from request headers;
+note right
+  Uses getUserType() to categorize:
+  - api, ui, admin, unknown
+end note
+
+#LightYellow:Log error details with context;
+note right
+  Logs: message, stack trace,
+  path, method, user type
+end note
+
+fork
+    #LightCyan:Record detailed error metrics;
+    note right
+      - Severity: warning/critical
+      - User Impact: degraded/blocking
+      - Recovery Action: retry
+    end note
+fork again
+    #Wheat:Update service health score;
+    note right
+      - Increment error rate
+      - Set response time to 0ms
+    end note
+fork again
+    #Lavender:Record failed feature usage;
+    note right
+      Extract feature from URL path
+      Track usage analytics
+    end note
+end fork
+
+if (Error is GitrayError instance?) then (yes)
+    #LightGreen:Extract status code and error code;
+    #LightGreen:Return structured JSON response;
+    note right
+      Returns error message
+      and error code as JSON
+    end note
+else (no)
+    #LightPink:Set HTTP 500 status;
+    #MistyRose:Return generic error message;
+    note right
+      Returns generic error
+      message as JSON
+    end note
+endif
+
+:Send response to client;
+
+note right
+  Error Processing Flow:
+  Comprehensive logging and metrics,
+  parallel metric recording,
+  structured error responses,
+  user type analytics
+end note
+
+stop
+@enduml
