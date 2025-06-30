@@ -45,6 +45,25 @@ package "Service Layer" #LightBlue {
         + invalidate(pattern: string): Promise<void>
         + publishInvalidation(key: string): Promise<void>
     }
+    
+    class RepositoryCoordinator {
+        - gitService: GitService
+        - activeOperations: Map<string, Operation>
+        --
+        + coordinateOperation(url: string, operation: GitOperation): Promise<any>
+        + isOperationActive(url: string): boolean
+        + cancelOperation(url: string): Promise<void>
+    }
+    
+    class MetricsService {
+        - operationMetrics: Map<string, OperationMetric>
+        - performanceData: PerformanceData
+        --
+        + recordOperation(type: string, duration: number): void
+        + recordError(error: GitError): void
+        + getMetrics(): GitServiceMetrics
+        + exportMetrics(): Promise<void>
+    }
 }
 
 package "Utils" #LightCyan {
@@ -85,6 +104,19 @@ package "Shared Types" #LightYellow {
         + files: CommitFile[]
     }
     
+    class CommitStats {
+        + insertions: number
+        + deletions: number
+        + total: number
+    }
+    
+    class CommitFile {
+        + filename: string
+        + status: string
+        + additions: number
+        + deletions: number
+    }
+    
     class RepositoryInfo {
         + url: string
         + name: string
@@ -101,6 +133,15 @@ package "Shared Types" #LightYellow {
         + author?: string
         + maxCount?: number
         + path?: string
+        + streaming?: boolean
+    }
+    
+    class GitUrlInfo {
+        + protocol: string
+        + host: string
+        + owner: string
+        + repo: string
+        + path: string
     }
 }
 
@@ -123,9 +164,15 @@ GitService --> Logger : logs activity
 GitService --> GitUtils : uses
 GitService --> "Commit[]" : produces
 GitService --> Cache : uses
+GitService --> RepositoryCoordinator : coordinates
+GitService --> MetricsService : collects metrics
 
 RepositoryCache --> GitService : encapsulates
 RepositoryCache --> Cache : uses
 Cache --> RedisClient : connects to
+
+Commit --> CommitStats : contains
+Commit --> CommitFile : contains array of
+GitUtils --> GitUrlInfo : returns
 
 @enduml

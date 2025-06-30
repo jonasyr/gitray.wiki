@@ -11,38 +11,37 @@ skinparam activityEndColor #D9534F
 start
 
 #LightBlue:API receives repository request;
-#LightYellow:Check cache for repository data;
+#LightYellow:Check intelligent cache for repository data;
 
 if (Cache hit?) then (yes)
     #LightGreen:Retrieve from cache;
 else (no)
-    if (Repository already cloned?) then (yes)
-        #LightCyan:Use existing repository;
-    else (no)
-        #Wheat:Create temporary directory;
-        #LightYellow:Clone repository with depth limit;
-        
-        note right
-          GIT_CLONE_DEPTH from config
-          determines clone depth
-        end note
-    endif
+    #Wheat:Create temporary directory;
+    #LightYellow:Clone repository with configurable depth;
+    
+    note right
+      GIT_CLONE_DEPTH from config
+      determines clone depth for optimization
+    end note
     
     #LightGreen:Execute Git operations;
     
-    if (Memory pressure detected?) then (yes)
+    if (Large repository detected OR Memory pressure?) then (yes)
         #LightPink:Switch to streaming mode;
+        #LightPink:Process commits in chunks;
     else (no)
-        #LightGreen:Load all commits;
+        #LightGreen:Load all commits in memory;
     endif
     
-    #LightGreen:Transform Git data to app objects;
-    #LightCyan:Store in cache;
+    #LightGreen:Transform Git data to typed objects;
+    #LightCyan:Store in distributed cache;
     
     fork
         #Wheat:Schedule repository cleanup;
     fork again 
-        #Wheat:Collect operation metrics;
+        #Wheat:Collect detailed performance metrics;
+    fork again
+        #Wheat:Update memory pressure indicators;
     end fork
 endif
 

@@ -12,6 +12,8 @@ object "gitService : GitService" as gitService #LightBlue {
     cloneDepth: 100
     streamingThreshold: 5000
     maxConcurrency: 4
+    streamingEnabled: true
+    memoryProtectionEnabled: true
 }
 
 object "repositoryCache : RepositoryCache" as repoCache #LightCyan {
@@ -49,13 +51,32 @@ object "cacheService : Cache" as cache #Lavender {
     distributedInvalidationEnabled: true
 }
 
+object "metricsService : MetricsService" as metrics #Orange {
+    totalOperations: 1247
+    averageCloneTime: "3.2s"
+    cacheHitRate: 0.89
+    streamingOperations: 23
+    errorRate: 0.02
+}
+
+object "repositoryCoordinator : RepositoryCoordinator" as coordinator #LightSalmon {
+    activeOperations: 3
+    queuedOperations: 1
+    maxConcurrentOps: 4
+    operationTimeout: "300s"
+}
+
 ' Relationships
 gitService ||--o gitRepo : manages
 gitService ||--o memManager : monitors
 gitService ||--o cache : uses
+gitService ||--o metrics : collects from
+gitService ||--o coordinator : coordinates with
 repoCache ||--o gitService : wraps
 gitService ||..> commit : produces
 cache ||--o repoCache : serves
+gitService ||--o metrics : collects
+gitService ||--o coordinator : coordinates
 
 note top of gitRepo #E8F5E8
   **Runtime Repository Instance**

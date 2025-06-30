@@ -10,7 +10,6 @@ package "Backend Application" #LightBlue {
     package "API Routes" #LightYellow {
         component [CommitRoutes] #White
         component [RepositoryRoutes] #White
-        component [HealthRoutes] #White
     }
     
     package "Services" #LightGreen {
@@ -18,6 +17,7 @@ package "Backend Application" #LightBlue {
         component [RepositoryCache] #White
         component [Cache] #White
         component [RepositoryCoordinator] #White
+        component [MetricsService] #White
     }
     
     package "Utils" #LightCyan {
@@ -49,6 +49,8 @@ package "Shared Types" #Lavender {
 [GitService] --> [SimpleGitLibrary] : wraps
 [GitService] --> [GitUtils] : uses
 [GitService] --> [MemoryPressureManager] : monitors
+[GitService] --> [MetricsService] : collects metrics
+[GitService] --> [RepositoryCoordinator] : coordinates
 [GitService] --> [CommitTypes] : returns
 [GitService] --> [RepositoryTypes] : returns
 [GitService] --> [Cache] : leverages
