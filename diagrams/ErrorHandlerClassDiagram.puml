@@ -27,9 +27,15 @@ package "Express Framework" #LightGray {
 package "Error Handler Module" #LightBlue {
     class ErrorHandler #White {
         - logger: Logger
+        - metricsService: MetricsService
         + errorHandler(err: Error, req: Request, res: Response, next: NextFunction): void
-        - handleGitrayError(err: GitrayError, res: Response): void
-        - handleUnknownError(err: Error, res: Response): void
+        + handleGitrayError(err: GitrayError, req: Request, res: Response): void
+        + handleUnknownError(err: Error, req: Request, res: Response): void
+        - logErrorDetails(err: Error, req: Request, userType: string): void
+        - recordErrorMetrics(err: Error, req: Request, userType: string): void
+        - updateServiceHealth(req: Request): void
+        - recordFailedFeatureUsage(req: Request, userType: string): void
+        - extractFeatureName(path: string): string
     }
 }
 
@@ -69,27 +75,47 @@ package "Shared Types" #LightCyan {
 
 package "Services" #LightYellow {
     interface Logger #White {
-        + error(message: string, context: object): void
+        + error(message: string, context: LogContext): void
+        + warn(message: string, context: LogContext): void
+        + info(message: string, context: LogContext): void
     }
     
     class MetricsService #White {
-        + recordDetailedError(component: string, error: Error, context: object): void
-        + updateServiceHealthScore(service: string, metrics: object): void
-        + getUserType(req: Request): string
+        + recordDetailedError(component: string, error: Error, context: ErrorContext): void
+        + updateServiceHealthScore(service: string, metrics: ServiceHealthMetrics): void
+        + getUserType(req: Request): 'api' | 'ui' | 'admin' | 'unknown'
         + recordFeatureUsage(feature: string, userType: string, success: boolean, action: string): void
+        - extractErrorSeverity(error: Error): 'critical' | 'warning'
+        - determineUserImpact(error: Error): 'blocking' | 'degraded'
+        - getDefaultRecoveryAction(): 'retry'
     }
 }
 
 package "Types & Interfaces" #Wheat {
     interface ErrorContext #White {
-        + userImpact?: 'blocking' | 'degraded' | 'none'
-        + recoveryAction?: 'retry' | 'fallback' | 'manual'
-        + severity?: 'critical' | 'warning' | 'info'
+        + userImpact: 'blocking' | 'degraded' | 'none'
+        + recoveryAction: 'retry' | 'fallback' | 'manual'
+        + severity: 'critical' | 'warning' | 'info'
+        + errorCategory?: string
+        + repoType?: string
+        + userType: string
+        + path: string
+        + method: string
     }
     
     interface ServiceHealthMetrics #White {
         + errorRate: number
         + responseTime: number
+        + timestamp?: Date
+    }
+    
+    interface LogContext #White {
+        + errorDetails?: string
+        + path: string
+        + method: string
+        + userType: string
+        + stackTrace?: string
+        + timestamp: Date
     }
 }
 
@@ -108,6 +134,7 @@ ErrorHandler --> HTTP_STATUS : uses
 ' Dependency relationships
 MetricsService --> ErrorContext : uses
 MetricsService --> ServiceHealthMetrics : uses
+Logger --> LogContext : uses
 ErrorHandler --> Request : processes
 ErrorHandler --> Response : modifies
 
@@ -115,8 +142,10 @@ note top of ErrorHandler #E8F5E8
   **Central Error Processing**
   - Implements Express ErrorRequestHandler
   - Differentiates GitrayError types
-  - Integrates logging and metrics
-  - Returns structured responses
+  - Integrates comprehensive logging and metrics
+  - Records user analytics and service health
+  - Returns structured JSON responses
+  - Parallel metric recording for monitoring
 end note
 
 note bottom of GitrayError #FFE4B5

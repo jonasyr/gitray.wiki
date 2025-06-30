@@ -35,16 +35,20 @@ object "logEntry : LogEntry" as log #LightYellow {
     path: "/api/repositories/invalid-repo"
     method: "GET"
     userType: "ui"
+    stackTrace: "RepositoryError: Repository not found\n    at /src/services/gitService.js:42:11"
     timestamp: "2025-06-27T14:30:15.123Z"
 }
 
 object "metricRecord : ErrorMetric" as metric #Wheat {
     component: "api"
-    error_category: "validation"
+    error_category: "repository"
     error_severity: "warning"
     user_impact: "degraded"
     recovery_action: "retry"
     repo_type: "unknown"
+    user_type: "ui"
+    path: "/api/repositories/invalid-repo"
+    method: "GET"
     timestamp: "2025-06-27T14:30:15.125Z"
 }
 
@@ -79,9 +83,10 @@ note top of gitrayErr #FFE4B5
 end note
 
 note bottom of metric #E8F5E8
-  **Comprehensive Metrics**
-  Parallel recording of error details,
-  service health, and feature usage
-  for monitoring and analytics
+  **Comprehensive Error Analytics**
+  Parallel recording of detailed error metrics,
+  service health scores, feature usage tracking,
+  and user type analytics for comprehensive
+  monitoring, alerting, and system reliability
 end note
 @enduml

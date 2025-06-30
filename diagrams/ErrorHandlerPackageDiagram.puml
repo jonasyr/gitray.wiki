@@ -9,9 +9,6 @@ skinparam componentFontSize 11
 package "GitRay Backend Application" #LightBlue {
     package "Middleware Layer" #LightGreen {
         component [Error Handler] #White
-        component [Request ID] #White
-        component [Validation] #White
-        component [Memory Pressure] #White
     }
     
     package "Services" #LightCyan {
@@ -22,7 +19,6 @@ package "GitRay Backend Application" #LightBlue {
     package "Routing Layer" #LightYellow {
         component [Commit Routes] #White
         component [Repository Routes] #White
-        component [Health Routes] #White
     }
 }
 
@@ -44,7 +40,6 @@ package "External Monitoring" #LightGray {
 [Error Handler] --> [HTTP Status Constants] : uses status codes
 [Commit Routes] --> [Error Handler] : throws errors
 [Repository Routes] --> [Error Handler] : throws errors
-[Health Routes] --> [Error Handler] : throws errors
 [Metrics Service] --> [Prometheus Metrics] : exports metrics
 [Logger Service] --> [Log Aggregation] : sends logs
 
