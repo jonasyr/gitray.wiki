@@ -74,9 +74,7 @@ package "External Libraries" #PaleGreen {
 }
 
 package "Backend API" #LightSalmon {
-  component [Repository Endpoint] #White
-  component [Heatmap Endpoint] #White
-  [Repository Endpoint] -[hidden]right- [Heatmap Endpoint]
+  component [Repository Full Data Endpoint] #White
 }
 
 ' === LAYOUT HINTS ===
@@ -101,8 +99,7 @@ package "Backend API" #LightSalmon {
 
 ' === SERVICE CONNECTIONS ===
 [API Service] -right-> [Axios] : HTTP client
-[API Service] -down-> [Repository Endpoint] : POST /api/repositories  
-[API Service] -down-> [Heatmap Endpoint] : GET /api/heatmap
+[API Service] -down-> [Repository Full Data Endpoint] : POST /api/repositories/full-data
 
 ' === TYPE DEPENDENCIES ===
 [MainPage] ..> [Commit Interface] : state typing
@@ -128,7 +125,7 @@ N1 .. [MainPage]
 
 note as N2 #LightCyan
   **API Service**
-  Optimized endpoint that
+  Single optimized endpoint that
   fetches both commits and
   heatmap data in one request
 end note
