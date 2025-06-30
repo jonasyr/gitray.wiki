@@ -64,6 +64,12 @@ end fork
 
 :Parse project configurations<<config>>;
 
+:Optimize thread allocation<<background>>;
+note right
+Allocate 80% of available CPU cores
+for efficient resource utilization
+end note
+
 if (Coverage requested?) then (yes)
     :Initialize coverage providers<<coverage>>;
     note right: v8 provider for both projects
@@ -78,6 +84,7 @@ fork
     end note
     
     :Execute backend tests<<test>>;
+    :Utilize thread pools for parallel execution<<test>>;
     fork
         :Run unit tests<<test>>;
         :Test services (gitService, cache)<<test>>;
@@ -116,6 +123,7 @@ fork again
     end note
     
     :Execute frontend tests<<test>>;
+    :Utilize thread pools for parallel execution<<test>>;
     fork
         :Test React components<<test>>;
         :Test ActivityHeatmap, CommitList, etc.<<test>>;

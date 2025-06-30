@@ -281,6 +281,17 @@ class TestReporter <<utility>> {
     +formatDuration(ms: number): string
 }
 
+class ThreadPoolManager <<utility>> {
+    +maxThreads: number
+    +activeThreads: number
+    +cpuCores: number
+    --
+    +optimizeThreadAllocation(): void
+    +calculateOptimalThreads(): number
+    +allocateThreads(percentage: number): number
+    +monitorThreadUsage(): ThreadUsageMetrics
+}
+
 ' External dependencies
 class VitestFramework <<external>> {
     +version: string
@@ -349,6 +360,7 @@ FrontendTestSuite --> FrontendVitestConfig : "configured by"
 
 TestSuite --> TestCase : "contains"
 TestSuite --> CoverageProvider : "uses"
+TestSuite --> ThreadPoolManager : "optimizes with"
 
 BackendTestSuite --> ServiceTest : "runs"
 BackendTestSuite --> RouteTest : "runs"

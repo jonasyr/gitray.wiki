@@ -51,6 +51,8 @@ object "backendConfig: VitestConfig" as backendConfig <<config>> {
     test.include = "**/*.{test,spec}.{ts,js}"
     test.exclude = "node_modules, dist, coverage"
     test.testTimeout = 10000
+    test.pool = "threads"
+    test.poolOptions.threads.maxThreads = "80%"
     test.coverage.provider = "v8"
     test.coverage.include = "src/**"
     test.coverage.extension = ".ts"
@@ -65,6 +67,8 @@ object "frontendConfig: VitestConfig" as frontendConfig <<config>> {
     test.include = "**/*.{test,spec}.{ts,tsx}"
     test.exclude = "node_modules, dist, coverage"
     test.css = false
+    test.pool = "threads"
+    test.poolOptions.threads.maxThreads = "80%"
     test.coverage.provider = "v8"
     test.coverage.include = "src/**"
     test.coverage.extension = ".ts, .tsx"
@@ -114,6 +118,7 @@ object "frontendTestSuite: TestSuite" as frontendTestSuite <<test>> {
 object "backendCoverage: CoverageReport" as backendCoverage <<coverage>> {
     provider = "v8"
     outputFile = "apps/backend/coverage/coverage-final.json"
+    exclusionPatterns = "node_modules, dist, __tests__, *.d.ts"
     lines_total = 245
     lines_covered = 198
     lines_pct = 80.8
@@ -131,6 +136,7 @@ object "backendCoverage: CoverageReport" as backendCoverage <<coverage>> {
 object "frontendCoverage: CoverageReport" as frontendCoverage <<coverage>> {
     provider = "v8"
     outputFile = "apps/frontend/coverage/coverage-final.json"
+    exclusionPatterns = "node_modules, dist, __tests__, *.d.ts, test-setup.ts"
     lines_total = 189
     lines_covered = 156
     lines_pct = 82.5
@@ -176,7 +182,8 @@ object "testSetup: TestSetup" as testSetup <<test>> {
 object "vitest: VitestFramework" as vitest <<dependency>> {
     version = "^3.2.3"
     type = "testing-framework"
-    features = "globals, watch, coverage, ui"
+    features = "globals, watch, coverage, ui, threads"
+    threadOptimization = "80% CPU cores"
 }
 
 object "vitestUI: VitestUI" as vitestUI <<dependency>> {
