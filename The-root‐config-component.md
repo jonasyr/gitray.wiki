@@ -25,7 +25,7 @@
 
 ## Description
 
-**Overview of the root-config component:**
+**Overview of `root-config component`:**
 - Centralized configuration system for the GitRay monorepo that manages ESLint, Prettier, TypeScript, and PNPM workspace settings
 - Provides consistent code quality standards, formatting rules, and build processes across all packages and applications
 - Enables shared development workflows through unified linting, testing, and build scripts
@@ -53,7 +53,7 @@
 
 ## Implementation
 
-**What does this component exactly:**
+**What does this component exactly do:**
 - Defines monorepo structure and workspace configuration via `pnpm-workspace.yaml`
 - Configures modern code quality tools with ESLint 9.x flat config, Prettier 3.x, and TypeScript 5.7.x
 - Provides comprehensive npm scripts for development, building, testing, and maintenance tasks

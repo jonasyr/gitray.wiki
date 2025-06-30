@@ -42,7 +42,7 @@
 - The component manages authentication UI elements (login/signup buttons in the header).
 - Displays explanatory placeholder buttons when no data is loaded.
 
-**Trigger:**
+**What is the trigger of this component:**
 - User input of a repository URL through the RepoInput component, followed by clicking the "Visualize" button.
 
 **What happens with the GUI:**

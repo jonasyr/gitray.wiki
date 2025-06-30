@@ -26,7 +26,7 @@
 
 ## Description
 
-**Overview of the Vitest Testing Framework:**
+**Overview of `Vitest Testing Framework`:**
 - Modern testing framework built on top of Vite for fast unit and integration testing.
 - Provides Jest-compatible API with better performance and ES modules support.
 - Configured for both frontend and backend testing in the monorepo using project-based configuration.
@@ -60,13 +60,13 @@ pnpm test:watch:changed
 
 ## Implementation
 
-**What does this feature exactly do:**
+**What does this feature/component exactly do:**
 - `Vitest` serves as the primary testing framework for the entire GitRay project.
 - It runs unit tests, integration tests, and generates coverage reports for both frontend and backend applications.
 - Uses a multi-project setup with separate configurations for frontend (React/JSDOM) and backend (Node.js) environments.
 - Provides coverage merging capabilities to generate unified coverage reports across the monorepo.
 
-**What is the trigger of this feature:**
+**What is the trigger of this feature/component:**
 - Triggered via pnpm scripts with granular control:
   - `test` - Run all tests across projects
   - `test:frontend` / `test:backend` - Run tests for specific projects

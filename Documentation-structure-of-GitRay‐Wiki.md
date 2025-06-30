@@ -28,14 +28,14 @@
 
 ## Description
 
-**Overview of {{the feature/component}}:**
+**Overview of `{{the feature/component}}`:**
 - Brief description of what this component/feature does
 - Key responsibilities and purpose
 - How it fits into the overall application
 
 ## Implementation
 
-**What does this feature/component exactly:**
+**What does this feature/component exactly do:**
 - Detailed explanation of primary functions
 - Key operations and processes
 
@@ -55,7 +55,7 @@
 
 ### Project path and file name
 
-**{{feature/component}}:**
+**`{{feature/component}}`:**
 - File name: `{{filename}}`
 - Project path: `{{path}}`
 
@@ -66,7 +66,7 @@
 ### Related files
 
 1. File name and project path: `{{file-path}}` - {{description}}
-2. `{{file-path}}` - {{description}}
+2. File name and project path: `{{file-path}}` - {{description}}
 
 ## UML-Diagrams
 

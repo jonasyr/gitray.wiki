@@ -25,7 +25,7 @@
 
 ## Description
 
-**Overview of Error Handler Middleware:**
+**Overview of `Error Handler Middleware`:**
 - Central error handling middleware for the Express.js backend application
 - Catches and processes all unhandled errors in the middleware chain
 - Provides structured error responses with appropriate HTTP status codes
@@ -34,7 +34,7 @@
 
 ## Implementation
 
-**What does this feature/component exactly:**
+**What does this feature/component exactly do:**
 - Logs detailed error information including stack traces, request paths, method, and user types using the logger service
 - Records detailed error metrics with severity classification (warning for GitrayError, critical for unknown errors)
 - Tracks user impact assessment (degraded for known errors, blocking for unknown errors)

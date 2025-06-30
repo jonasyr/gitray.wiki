@@ -25,7 +25,7 @@
 
 ## Description
 
-**Overview of Git Service:**
+**Overview of `Git Service`:**
 - A service component that encapsulates Git operations using `simple-git` library
 - Handles repository cloning, commit history retrieval, and cleanup operations
 - Isolates Git functionality from the rest of the application
@@ -35,7 +35,7 @@
 
 ## Implementation
 
-**What does this component exactly:**
+**What does this component exactly do:**
 - Manages Git repositories in temporary directories
 - Clones repositories with limited depth (configurable via `GIT_CLONE_DEPTH`)
 - Retrieves and transforms commit history into application-specific objects
