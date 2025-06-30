@@ -29,59 +29,81 @@
 ## Description
 
 **Overview of {{the feature/component}}:**
-- ...
+- Brief description of what this component/feature does
+- Key responsibilities and purpose
+- How it fits into the overall application
 
 ## Implementation
 
 **What does this feature/component exactly:**
-- ...
+- Detailed explanation of primary functions
+- Key operations and processes
 
 **What is the trigger of this feature/component:**
-- ...
+- User actions, events, or conditions that activate this component
+- Input requirements and prerequisites
 
 **What happens with the GUI:**
-- ...
+- UI changes and user experience
+- Visual feedback and interactions
 
 **What happens in the background/Backend:**
-- ...
+- Server-side processing and operations
+- Database interactions and API calls
 
 ## Structure
 
 ### Project path and file name
 
 **{{feature/component}}:**
-- File name: `...`
-- Project path: `...`
+- File name: `{{filename}}`
+- Project path: `{{path}}`
 
 **Unit-Test:**
-- File name: `...`
-- Project path: `...`
+- File name: `{{test-filename}}`
+- Project path: `{{test-path}}`
 
 ### Related files
 
-1. File name and project path: `...`
-2. `...`
+1. File name and project path: `{{file-path}}` - {{description}}
+2. `{{file-path}}` - {{description}}
 
 ## UML-Diagrams
 
 ### Package diagram
 
 ```plantuml
+@startuml
+' Package diagram showing component relationships
+' TODO: Add actual package diagram content
+@enduml
 ```
 
 ### Activity diagram
 
 ```plantuml
+@startuml
+' Activity diagram showing process flow
+' TODO: Add actual activity diagram content
+@enduml
 ```
 
 ### Object diagram
 
 ```plantuml
+@startuml
+' Object diagram showing runtime instances
+' TODO: Add actual object diagram content
+@enduml
 ```
 
 ### Class diagram
 
 ```plantuml
+@startuml
+' Class diagram showing structure
+' TODO: Add actual class diagram content
+@enduml
 ```
 
 ---
@@ -97,7 +119,7 @@
 
 ## Description
 
-This is a structure of `...`
+This is a structure of `{{structure topic}}`
 
 ## Structure
 
