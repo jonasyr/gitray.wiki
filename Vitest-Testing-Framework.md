@@ -53,6 +53,9 @@ pnpm test:coverage
 
 # Run tests with UI
 pnpm test:ui
+
+# Run tests in watch mode for changed files only
+pnpm test:watch:changed
 ```
 
 ## Implementation
@@ -68,6 +71,7 @@ pnpm test:ui
   - `test` - Run all tests across projects
   - `test:frontend` / `test:backend` - Run tests for specific projects
   - `test:watch` - Watch mode for development
+  - `test:watch:changed` - Watch mode for changed files only
   - `test:ui` - Interactive UI mode
   - `test:coverage` - Full coverage workflow with merging and reporting
 - Can be executed manually through command line.
@@ -82,7 +86,8 @@ pnpm test:ui
 
 **What happens in the background/Backend:**
 - Compiles TypeScript files on-the-fly using Vite's transformer with path alias resolution.
-- Executes test suites in parallel for better performance across multiple projects.
+- Executes test suites in parallel for better performance across multiple projects using thread pools.
+- Optimizes thread usage to 80% of available CPU cores for efficient resource utilization.
 - Collects code coverage data using v8 provider with comprehensive exclusion patterns.
 - Manages separate test environments (Node.js for backend, JSDOM for frontend).
 - Handles mocking and stubbing of dependencies including DOM APIs.
@@ -115,17 +120,19 @@ pnpm test:ui
 ### Technology
 
 **List of Technologies:**
-- `Vitest` ^3.2.3 - Testing framework with multi-project support
-- `@vitest/ui` ^3.2.3 - Interactive UI for test management
-- `@vitest/coverage-v8` ^3.2.3 - Code coverage provider
+- `Vitest` ^3.2.3 - Testing framework with multi-project support
+- `@vitest/ui` ^3.2.3 - Interactive UI for test management
+- `@vitest/coverage-v8` ^3.2.3 - Code coverage provider
 - TypeScript ~5.7.3 - Type-safe testing with full ES modules support
-- Vite - Build tool and dev server with fast HMR
-- `Node.js` - Runtime environment for backend tests
-- `JSDOM` - DOM environment simulation for frontend tests
-- `@testing-library/react` - React component testing utilities
-- `@testing-library/jest-dom` - Additional DOM matchers
-- `@vitejs/plugin-react` - React support in Vite
-- `nyc` ^17.1.0 - Coverage report merging and formatting
+- Vite ^6.3.5 - Build tool and dev server with fast HMR
+- `Node.js` - Runtime environment for backend tests
+- `JSDOM` ^26.1.0 - DOM environment simulation for frontend tests
+- `@testing-library/react` ^14.3.1 - React component testing utilities
+- `@testing-library/jest-dom` ^6.6.3 - Additional DOM matchers
+- `@testing-library/user-event` ^14.6.1 - User interaction simulation
+- `@vitejs/plugin-react` ^4.4.1 - React support in Vite
+- `nyc` ^17.1.0 - Coverage report merging and formatting
+- `supertest` ^7.1.0 - HTTP assertion testing for backend APIs
 - ESM - ES Modules support throughout the project
 - Path aliases - @gitray/shared-types for cross-package imports
 
