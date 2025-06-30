@@ -7,10 +7,20 @@
    ╚═════╝ ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   
     Official Wiki of the GitRay Repository!
 ```
+[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue.svg)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-blue.svg)](https://reactjs.org/)
+[![Test Coverage](https://img.shields.io/badge/Coverage-86.4%25-brightgreen.svg)](coverage/index.html)
 
 ---
 
 # Overview of the GitRay‐Documentation
+
+A professional Git visualization tool that transforms repository commit history into
+beautiful, interactive heatmaps and activity calendars. Built with performance and
+scalability in mind, GitRay provides deep insights into development patterns and team
+collaboration.
 
 ## Documentation of the structures
 
