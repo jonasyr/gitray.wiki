@@ -72,8 +72,10 @@ package "External Tools" #LightGray {
     component [Node.js Runtime] #White
     component [PNPM Package Manager] #White
     component [Git Version Control] #White
-    component [Java Runtime (PlantUML)] #White
-    component [Graphviz] #White
+}
+
+package "Environment Orchestration" #LightSalmon {
+    component [start.sh Script] #White
 }
 
 ' Configuration Relationships
@@ -102,6 +104,7 @@ package "External Tools" #LightGray {
 [Clean Scripts] --> [Frontend App] : "cleanup"
 [Clean Scripts] --> [Backend App] : "cleanup"
 [Environment Scripts] --> [Node.js Runtime] : "environment mgmt"
+[Environment Scripts] --> [start.sh Script] : "orchestrates services"
 
 ' Workspace Dependencies
 [Frontend App] --> [@gitray/shared-types] : "workspace:*"

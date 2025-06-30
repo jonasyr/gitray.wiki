@@ -9,8 +9,6 @@ skinparam packageFontSize 12
 skinparam backgroundColor white
 skinparam classBackgroundColor #F8F9FA
 skinparam classBorderColor #6C757D
-skinparam abstractBackgroundColor #E9ECEF
-skinparam abstractBorderColor #495057
 skinparam interfaceBackgroundColor #E3F2FD
 skinparam interfaceBorderColor #1976D2
 skinparam enumBackgroundColor #FFF3E0
@@ -18,311 +16,206 @@ skinparam enumBorderColor #F57C00
 skinparam arrowColor #495057
 skinparam arrowThickness 1
 
-title Root Config Class Diagram - GitRay Configuration Architecture
+title Root Config Class Diagram - GitRay Configuration Structure
 
-' Abstract Configuration Base
-abstract class ConfigurationFile #LightGray {
-  # filePath: string
-  # content: object
-  + load(): void
-  + validate(): boolean
-  + save(): void
-  {abstract} + parse(): object
-  {abstract} + serialize(): string
+package "Configuration Objects" #LightBlue {
+  
+  class PackageJsonConfig #LightGreen {
+    +name: string = "gitray"
+    +version: string = "1.0.0"
+    +type: string = "module"
+    +packageManager: string = "pnpm@10.8.1"
+    +scripts: ScriptCollection
+    +dependencies: DependencyMap
+    +devDependencies: DependencyMap
+    +workspaces: string[]
+    +lintStaged: LintStagedConfig
+  }
+  
+  class PnpmWorkspaceConfig #LightCyan {
+    +packages: string[] = ["apps/*", "packages/*"]
+    +strategy: string = "monorepo"
+  }
+  
+  class ESLintFlatConfig #LightYellow {
+    +languageOptions: LanguageOptions
+    +plugins: PluginMap
+    +rules: RuleMap
+    +ignores: string[]
+  }
+  
+  class PrettierConfig #Wheat {
+    +semi: boolean = true
+    +singleQuote: boolean = true
+    +tabWidth: number = 2
+    +trailingComma: string = "es5"
+    +printWidth: number = 80
+  }
+  
+  class TypeScriptConfig #Lavender {
+    +compilerOptions: CompilerOptions
+    +include: string[]
+    +exclude: string[]
+    +references: ProjectReference[]
+  }
+  
+  class VitestConfig #Moccasin {
+    +test: TestOptions
+    +coverage: CoverageOptions
+    +projects: ProjectConfig[]
+  }
 }
 
-' Package Configuration
-class PackageJson #LightBlue {
-  - name: string
-  - version: string
-  - type: string
-  - scripts: Map<string, string>
-  - dependencies: Map<string, string>
-  - devDependencies: Map<string, string>
-  - packageManager: string
-  - lintStaged: object
-  --
-  + addScript(name: string, command: string): void
-  + removeScript(name: string): void
-  + addDependency(name: string, version: string): void
-  + getScript(name: string): string
-  + hasScript(name: string): boolean
-  + parse(): object
-  + serialize(): string
+package "Script Categories" #LightSalmon {
+  
+  class EnvironmentScripts #Orange {
+    +app: string = "./start.sh app"
+    +start: string = "./start.sh dev"
+    +quick: string = "./start.sh quick"
+    +"env:status": string = "./start.sh status"
+    +"env:stop": string = "./start.sh stop"
+    +"env:clean": string = "./start.sh clean"
+  }
+  
+  class DevelopmentScripts #LightPink {
+    +dev: string = "pnpm run build:shared-types && pnpm -r run dev"
+    +"dev:frontend": string = "pnpm --filter frontend run dev"
+    +"dev:backend": string = "pnpm --filter backend run dev"
+  }
+  
+  class BuildScripts #PaleGreen {
+    +build: string = "pnpm run build:shared-types && pnpm run build:apps"
+    +"build:shared-types": string = "pnpm --filter @gitray/shared-types build"
+    +"build:apps": string = "pnpm --filter backend build && pnpm --filter frontend build"
+  }
+  
+  class TestScripts #Khaki {
+    +test: string = "vitest run"
+    +"test:ui": string = "vitest --ui"
+    +"test:frontend": string = "vitest run --project frontend"
+    +"test:backend": string = "vitest run --project backend"
+    +"test:coverage": string = "coverage pipeline"
+  }
+  
+  class QualityScripts #Plum {
+    +lint: string = "eslint . --ext .js,.ts,.jsx,.tsx,.cjs,.mjs"
+    +"lint:fix": string = "eslint --fix"
+    +"lint:md": string = "markdownlint-cli2"
+    +format: string = "prettier --write ."
+  }
+  
+  class MaintenanceScripts #LightGray {
+    +clean: string = "pnpm run clean:dist && pnpm run clean:cache"
+    +"clean:dist": string = "rimraf packages/*/dist apps/*/dist"
+    +"clean:node_modules": string = "find . -type d -name 'node_modules' -exec rm -rf {} +"
+    +"clean:all": string = "comprehensive cleanup utilities"
+    +rebuild: string = "pnpm run clean && pnpm install && pnpm build"
+  }
 }
 
-' Workspace Configuration
-class PnpmWorkspace #LightGreen {
-  - packages: string[]
-  - strategy: string
-  --
-  + addPackage(pattern: string): void
-  + removePackage(pattern: string): void
-  + getPackages(): string[]
-  + isPackageIncluded(path: string): boolean
-  + parse(): object
-  + serialize(): string
+package "Workspace Packages" #LightCoral {
+  
+  class FrontendApp #MistyRose {
+    +name: string = "frontend"
+    +private: boolean = true
+    +type: string = "module"
+    +framework: string = "React + Vite"
+    +dependencies: AppDependencies
+  }
+  
+  class BackendApp #LightSalmon {
+    +name: string = "backend"
+    +type: string = "module"
+    +runtime: string = "Node.js + Express"
+    +dependencies: AppDependencies
+  }
+  
+  class SharedTypesPackage #Gainsboro {
+    +name: string = "@gitray/shared-types"
+    +version: string = "1.0.0"
+    +type: string = "module"
+    +main: string = "./dist/cjs/index.js"
+    +module: string = "./dist/esm/index.js"
+    +exports: ExportMap
+  }
 }
 
-' Linting Configuration  
-class EslintConfig #LightCyan {
-  - extends: string[]
-  - parser: string
-  - plugins: string[]
-  - rules: Map<string, any>
-  - parserOptions: object
-  --
-  + addRule(rule: string, config: any): void
-  + removeRule(rule: string): void
-  + addPlugin(plugin: string): void
-  + getRules(): Map<string, any>
-  + parse(): object
-  + serialize(): string
+package "Quality Gate Configuration" #PeachPuff {
+  
+  class HuskyConfig #Bisque {
+    +hooks: HookMap
+    +"pre-commit": string = "lint-staged"
+  }
+  
+  class LintStagedConfig #Linen {
+    +"*.{ts,tsx,js,jsx}": string[] = ["eslint --fix", "prettier --write"]
+    +"*.{md,markdown}": string[] = ["markdownlint-cli2 --fix"]
+    +"*.{json,yml,yaml}": string[] = ["prettier --write"]
+  }
 }
 
-' Formatting Configuration
-class PrettierConfig #LightYellow {
-  - semi: boolean
-  - singleQuote: boolean
-  - tabWidth: number
-  - trailingComma: string
-  - printWidth: number
-  --
-  + updateOption(key: string, value: any): void
-  + getOptions(): object
-  + parse(): object
-  + serialize(): string
+package "Environment Orchestration" #LightSteelBlue {
+  
+  class StartShellScript #AliceBlue {
+    +file: string = "./start.sh"
+    +commands: string[] = ["app", "dev", "start", "quick", "status", "stop", "clean"]
+    +purpose: string = "Professional service orchestration"
+  }
 }
 
-' TypeScript Configuration
-class TypeScriptConfig #Wheat {
-  - compilerOptions: object
-  - include: string[]
-  - exclude: string[]
-  - references: object[]
-  --
-  + addInclude(pattern: string): void
-  + addExclude(pattern: string): void
-  + updateCompilerOption(key: string, value: any): void
-  + getCompilerOptions(): object
-  + parse(): object
-  + serialize(): string
-}
+' Configuration Relationships
+PackageJsonConfig *-- EnvironmentScripts : contains
+PackageJsonConfig *-- DevelopmentScripts : contains
+PackageJsonConfig *-- BuildScripts : contains
+PackageJsonConfig *-- TestScripts : contains
+PackageJsonConfig *-- QualityScripts : contains
+PackageJsonConfig *-- MaintenanceScripts : contains
+PackageJsonConfig *-- LintStagedConfig : configures
 
-' Test Configuration
-class VitestConfig #Lavender {
-  - test: object
-  - coverage: object
-  - environment: string
-  - setupFiles: string[]
-  --
-  + addSetupFile(file: string): void
-  + updateTestOption(key: string, value: any): void
-  + getCoverageConfig(): object
-  + parse(): object
-  + serialize(): string
-}
+PnpmWorkspaceConfig *-- FrontendApp : includes
+PnpmWorkspaceConfig *-- BackendApp : includes
+PnpmWorkspaceConfig *-- SharedTypesPackage : includes
 
-' Script Management
-class ScriptManager #Moccasin {
-  - scripts: Map<string, ScriptCommand>
-  - packageJson: PackageJson
-  --
-  + addScript(name: string, command: string, group: string): void
-  + removeScript(name: string): void
-  + executeScript(name: string): Promise<void>
-  + getScriptsByGroup(group: string): ScriptCommand[]
-  + listAllScripts(): string[]
-}
+' Dependencies
+FrontendApp --> SharedTypesPackage : depends on
+BackendApp --> SharedTypesPackage : depends on
 
-class ScriptCommand #White {
-  - name: string
-  - command: string
-  - group: string
-  - description: string
-  - isBackground: boolean
-  --
-  + execute(): Promise<ProcessResult>
-  + validate(): boolean
-  + getFullCommand(): string
-}
-
-' Workspace Management
-class WorkspaceManager #PaleGreen {
-  - workspace: PnpmWorkspace
-  - packages: Map<string, WorkspacePackage>
-  - rootPath: string
-  --
-  + discoverPackages(): void
-  + addPackage(package: WorkspacePackage): void
-  + removePackage(name: string): void
-  + getPackage(name: string): WorkspacePackage
-  + buildDependencyGraph(): DependencyGraph
-  + executeInWorkspace(command: string): Promise<void>
-}
-
-class WorkspacePackage #LightSalmon {
-  - name: string
-  - path: string
-  - packageJson: PackageJson
-  - dependencies: string[]
-  - devDependencies: string[]
-  --
-  + load(): void
-  + build(): Promise<void>
-  + test(): Promise<void>
-  + lint(): Promise<void>
-  + clean(): Promise<void>
-  + getDependencies(): string[]
-}
+' Tool Configuration
+ESLintFlatConfig --> QualityScripts : configures
+PrettierConfig --> QualityScripts : configures
+TypeScriptConfig --> BuildScripts : configures
+VitestConfig --> TestScripts : configures
 
 ' Quality Gates
-class QualityGateManager #MistyRose {
-  - eslintConfig: EslintConfig
-  - prettierConfig: PrettierConfig
-  - huskyConfig: HuskyConfig
-  - lintStaged: LintStagedConfig
-  --
-  + runPreCommitHooks(): Promise<boolean>
-  + lintCode(files: string[]): Promise<LintResult>
-  + formatCode(files: string[]): Promise<void>
-  + validateCommit(message: string): boolean
-}
-
-class LintResult #White {
-  - files: string[]
-  - errors: LintError[]
-  - warnings: LintWarning[]
-  - fixableErrors: number
-  --
-  + hasErrors(): boolean
-  + hasWarnings(): boolean
-  + getErrorCount(): number
-  + getWarningCount(): number
-  + canAutoFix(): boolean
-}
-
-class HuskyConfig #Orange {
-  - hooks: Map<string, string>
-  --
-  + addHook(name: string, command: string): void
-  + removeHook(name: string): void
-  + executeHook(name: string): Promise<boolean>
-  + parse(): object
-  + serialize(): string
-}
-
-class LintStagedConfig #LightPink {
-  - patterns: Map<string, string[]>
-  --
-  + addPattern(pattern: string, commands: string[]): void
-  + removePattern(pattern: string): void
-  + getCommandsForFile(file: string): string[]
-  + parse(): object
-  + serialize(): string
-}
-
-' Build Management
-class BuildManager #Khaki {
-  - workspace: WorkspaceManager
-  - tsConfig: TypeScriptConfig
-  - buildOrder: string[]
-  --
-  + buildAll(): Promise<void>
-  + buildPackage(name: string): Promise<void>
-  + buildSharedTypes(): Promise<void>
-  + buildApplications(): Promise<void>
-  + clean(): Promise<void>
-  + watch(): void
-}
+HuskyConfig --> LintStagedConfig : triggers
+LintStagedConfig --> ESLintFlatConfig : executes
+LintStagedConfig --> PrettierConfig : executes
 
 ' Environment Management
-class EnvironmentManager #LightCoral {
-  - processes: Map<string, Process>
-  - startScript: string
-  --
-  + startDevelopment(): Promise<void>
-  + startProduction(): Promise<void>
-  + stopAll(): Promise<void>
-  + getStatus(): ProcessStatus[]
-  + cleanEnvironment(): Promise<void>
-  + restart(): Promise<void>
-}
+EnvironmentScripts --> StartShellScript : uses
+DevelopmentScripts --> StartShellScript : uses
 
-' Main Root Configuration Controller
-class RootConfigManager #LightSteelBlue {
-  - packageJson: PackageJson
-  - workspace: WorkspaceManager
-  - scriptManager: ScriptManager
-  - qualityGate: QualityGateManager
-  - buildManager: BuildManager
-  - environmentManager: EnvironmentManager
-  --
-  + initialize(): Promise<void>
-  + loadConfigurations(): void
-  + setupWorkspace(): void
-  + validateConfiguration(): boolean
-  + executeCommand(command: string): Promise<void>
-  + getProjectInfo(): ProjectInfo
-}
+' Build Dependencies
+BuildScripts --> SharedTypesPackage : builds first
+BuildScripts --> FrontendApp : then builds
+BuildScripts --> BackendApp : then builds
 
-' Utility Classes
-class DependencyGraph #Gainsboro {
-  - nodes: Map<string, PackageNode>
-  - edges: Edge[]
-  --
-  + addNode(package: WorkspacePackage): void
-  + addEdge(from: string, to: string): void
-  + getBuildOrder(): string[]
-  + detectCircularDependencies(): string[]
-  + getTopologicalSort(): string[]
-}
+note top of PackageJsonConfig #E8F5E8
+  **Root Package Configuration**
+  Central configuration defining
+  monorepo structure and scripts
+end note
 
-class ProcessResult #White {
-  - exitCode: number
-  - stdout: string
-  - stderr: string
-  - duration: number
-  --
-  + isSuccess(): boolean
-  + hasErrors(): boolean
-  + getOutput(): string
-}
+note right of StartShellScript #FCF3CF
+  **Environment Orchestration**
+  Professional service management
+  for development environment
+end note
 
-' Relationships
-RootConfigManager "1" *-- "1" PackageJson
-RootConfigManager "1" *-- "1" WorkspaceManager
-RootConfigManager "1" *-- "1" ScriptManager
-RootConfigManager "1" *-- "1" QualityGateManager
-RootConfigManager "1" *-- "1" BuildManager
-RootConfigManager "1" *-- "1" EnvironmentManager
-
-WorkspaceManager "1" *-- "1" PnpmWorkspace
-WorkspaceManager "1" *-- "*" WorkspacePackage
-WorkspaceManager "1" *-- "1" DependencyGraph
-
-ScriptManager "1" *-- "*" ScriptCommand
-ScriptManager "1" o-- "1" PackageJson
-
-QualityGateManager "1" *-- "1" EslintConfig
-QualityGateManager "1" *-- "1" PrettierConfig
-QualityGateManager "1" *-- "1" HuskyConfig
-QualityGateManager "1" *-- "1" LintStagedConfig
-
-BuildManager "1" o-- "1" WorkspaceManager
-BuildManager "1" o-- "1" TypeScriptConfig
-
-WorkspacePackage "1" *-- "1" PackageJson
-ScriptCommand "1" ..> "1" ProcessResult : creates
-
-' Inheritance
-ConfigurationFile <|-- PackageJson
-ConfigurationFile <|-- PnpmWorkspace
-ConfigurationFile <|-- EslintConfig
-ConfigurationFile <|-- PrettierConfig
-ConfigurationFile <|-- TypeScriptConfig
-ConfigurationFile <|-- VitestConfig
-ConfigurationFile <|-- HuskyConfig
-ConfigurationFile <|-- LintStagedConfig
+note bottom of SharedTypesPackage #E3F2FD
+  **Shared Types Package**
+  Dual CJS/ESM build output
+  Used across all applications
+end note
 
 @enduml
