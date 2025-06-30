@@ -93,18 +93,19 @@
 - File name: `eslint.config.mjs`
 - File name: `prettier.config.js`
 - File name: `pnpm-workspace.yaml`
+- File name: `vitest.config.ts`
 - Project path: `/` (root directory)
 
 ### Related files
 
-1. File name and project path: `package.json` - `/package.json`
-2. File name and project path: `eslint.config.mjs` - `/eslint.config.mjs`
-3. File name and project path: `prettier.config.js` - `/prettier.config.js`
-4. File name and project path: `pnpm-workspace.yaml` - `/pnpm-workspace.yaml`
-5. File name and project path: `pnpm-lock.yaml` - `/pnpm-lock.yaml`
-6. File name and project path: `tsconfig.json` - `/tsconfig.json`
-7. File name and project path: `vitest.config.ts` - `/vitest.config.ts`
-8. File name and project path: `@gitray/shared-types` - `/packages/shared-types/`
+1. File name and project path: `/package.json`
+2. File name and project path: `/eslint.config.mjs`
+3. File name and project path: `/prettier.config.js`
+4. File name and project path: `/pnpm-workspace.yaml`
+5. File name and project path: `/pnpm-lock.yaml`
+6. File name and project path: `/tsconfig.json`
+7. File name and project path: `/vitest.config.ts`
+8. File name and project path: `/packages/shared-types/`
 
 ## UML-Diagrams
 
